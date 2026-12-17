@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cronaca Quotidiana &amp; AC Monza Live — Brianza, Lombardia, Mondo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #faf9f6;
+      --bg-card: #ffffff;
+      --bg-subtle: #f2f0ea;
+      --text-main: #18181b;
+      --text-muted: #52525b;
+      --border: #e4e2dc;
+      --accent-brianza: #059669;
+      --accent-brianza-bg: #ecfdf5;
+      --accent-lombardia: #2563eb;
+      --accent-lombardia-bg: #eff6ff;
+      --accent-mondo: #d97706;
+      --accent-mondo-bg: #fffbeb;
+      --accent-monza: #d90429;
+      --accent-monza-dark: #9b001c;
+      --accent-monza-bg: #fff1f2;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg-page: #111215;
+      --bg-card: #1a1c20;
+      --bg-subtle: #24272d;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --border: #2e323b;
+      --accent-brianza: #34d399;
+      --accent-brianza-bg: rgba(16, 185, 129, 0.14);
+      --accent-lombardia: #60a5fa;
+      --accent-lombardia-bg: rgba(59, 130, 246, 0.14);
+      --accent-mondo: #fbbf24;
+      --accent-mondo-bg: rgba(245, 158, 11, 0.14);
+      --accent-monza: #fb7185;
+      --accent-monza-dark: #e11d48;
+      --accent-monza-bg: rgba(225, 29, 72, 0.16);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    /* Header / Masthead */
+    header {
+      border-bottom: 2px solid var(--text-main);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      color: var(--accent-brianza);
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-brianza);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(5, 150, 105, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+    }
+
+    .masthead-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      background: var(--bg-subtle);
+    }
+
+    button.primary {
+      background: var(--text-main);
+      color: var(--bg-page);
+      border-color: var(--text-main);
+    }
+
+    button.primary:hover {
+      opacity: 0.88;
+    }
+
+    /* Controls & Filter Pills */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      font-weight: 600;
+    }
+
+    .filter-btn.active[data-cat="all"] {
+      background: var(--text-main);
+      color: var(--bg-page);
+      border-color: var(--text-main);
+    }
+
+    .filter-btn.active[data-cat="brianza"] {
+      background: var(--accent-brianza);
+      color: #fff;
+      border-color: var(--accent-brianza);
+    }
+
+    .filter-btn.active[data-cat="lombardia"] {
+      background: var(--accent-lombardia);
+      color: #fff;
+      border-color: var(--accent-lombardia);
+    }
+
+    .filter-btn.active[data-cat="mondo"] {
+      background: var(--accent-mondo);
+      color: #fff;
+      border-color: var(--accent-mondo);
+    }
+
+    .filter-btn[data-cat="acmonza"] {
+      border-color: rgba(217, 4, 41, 0.35);
+    }
+
+    .filter-btn.active[data-cat="acmonza"] {
+      background: #d90429;
+      color: #fff;
+      border-color: #d90429;
+    }
+
+    .count-pill {
+      font-size: 0.75rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.18);
+    }
+
+    .right-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1 1 320px;
+      justify-content: flex-end;
+    }
+
+    .source-select {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      max-width: 210px;
+      outline: none;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 220px;
+      max-width: 300px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-box input:focus, .source-select:focus {
+      border-color: var(--text-main);
+    }
+
+    /* Quick Towns Bar for Brianza */
+    .towns-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 18px;
+      font-size: 0.8rem;
+    }
+
+    .towns-label {
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .town-chip {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid transparent;
+    }
+
+    .town-chip.active {
+      background: var(--accent-brianza-bg);
+      color: var(--accent-brianza);
+      border-color: var(--accent-brianza);
+      font-weight: 600;
+    }
+
+    /* AC MONZA HUB */
+    .monza-hub {
+      display: none;
+      margin-bottom: 24px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .monza-hub.visible {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .monza-banner {
+      background: linear-gradient(135deg, #d90429 0%, #8d021f 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 10px 28px rgba(217, 4, 41, 0.22);
+    }
+
+    .monza-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .monza-crest {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #d90429;
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(255,255,255,0.8);
+      flex-shrink: 0;
+    }
+
+    .monza-banner h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.65rem;
+      line-height: 1.15;
+    }
+
+    .monza-banner p {
+      font-size: 0.86rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .monza-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .monza-ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .monza-ext-link:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Topic chips for AC Monza news */
+    .monza-topics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .monza-topic-btn {
+      padding: 6px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .monza-topic-btn.active {
+      background: #d90429;
+      color: #fff;
+      border-color: #d90429;
+    }
+
+    /* Status Banner */
+    .status-bar {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* News Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge.brianza { background: var(--accent-brianza-bg); color: var(--accent-brianza); }
+    .badge.lombardia { background: var(--accent-lombardia-bg); color: var(--accent-lombardia); }
+    .badge.mondo { background: var(--accent-mondo-bg); color: var(--accent-mondo); }
+    .badge.acmonza { background: var(--accent-monza-bg); color: var(--accent-monza); }
+
+    .time {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .card h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .card h2 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card h2 a:hover {
+      text-decoration: underline;
+    }
+
+    .summary {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      gap: 8px;
+    }
+
+    .source-name {
+      font-weight: 600;
+      max-width: 210px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .read-link {
+      color: var(--text-main);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .read-link:hover {
+      text-decoration: underline;
+    }
+
+    /* RSS Settings Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      padding: 24px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .feed-group {
+      margin-top: 14px;
+    }
+
+    .feed-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .feed-group label span {
+      font-weight: 400;
+      text-transform: none;
+      color: var(--text-muted);
+    }
+
+    .feed-group textarea {
+      width: 100%;
+      min-height: 82px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="top-bar">
+        <span class="live-badge"><span class="pulse"></span> AGGREGATORE MULTI-FONTE RSS &amp; SPECIALE AC MONZA</span>
+        <span id="todayDate"></span>
+      </div>
+      <div class="masthead-row">
+        <div>
+          <h1>Cronaca Quotidiana</h1>
+          <p class="subtitle">Rassegna live da Brianza, Lombardia, Mondo + News &amp; Link Ufficiali AC Monza</p>
+        </div>
+        <div class="header-actions">
+          <button id="refreshBtn" class="primary">↻ Aggiorna ora</button>
+          <button id="settingsBtn">⚙ Fonti RSS (<span id="feedCountLabel">0</span>)</button>
+          <button id="themeBtn">◐ Tema</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="filters">
+        <button class="filter-btn active" data-cat="all">Tutte <span class="count-pill" id="count-all">0</span></button>
+        <button class="filter-btn" data-cat="acmonza">⚽ AC Monza <span class="count-pill" id="count-acmonza">0</span></button>
+        <button class="filter-btn" data-cat="brianza">Brianza <span class="count-pill" id="count-brianza">0</span></button>
+        <button class="filter-btn" data-cat="lombardia">Lombardia <span class="count-pill" id="count-lombardia">0</span></button>
+        <button class="filter-btn" data-cat="mondo">Mondo <span class="count-pill" id="count-mondo">0</span></button>
+      </div>
+      <div class="right-controls">
+        <select id="sourceFilter" class="source-select" aria-label="Filtra per testata">
+          <option value="all">Tutte le testate</option>
+        </select>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="Cerca notizia, comune, giocatore..." />
+        </div>
+      </div>
+    </section>
+
+    <div class="towns-bar" id="townsBar">
+      <span class="towns-label">Focus Brianza:</span>
+      <button class="town-chip active" data-town="">Tutta la Brianza</button>
+      <button class="town-chip" data-town="Monza">Monza</button>
+      <button class="town-chip" data-town="Seregno">Seregno</button>
+      <button class="town-chip" data-town="Lissone">Lissone</button>
+      <button class="town-chip" data-town="Desio">Desio</button>
+      <button class="town-chip" data-town="Cesano Maderno">Cesano Maderno</button>
+      <button class="town-chip" data-town="Vimercate">Vimercate</button>
+      <button class="town-chip" data-town="Carate">Carate</button>
+      <button class="town-chip" data-town="Meda">Meda</button>
+      <button class="town-chip" data-town="Brugherio">Brugherio</button>
+    </div>
+
+    <!-- SEZIONE DEDICATA AC MONZA -->
+    <section class="monza-hub" id="monzaHub">
+      <div class="monza-banner">
+        <div class="monza-title-wrap">
+          <div class="monza-crest">ACM</div>
+          <div>
+            <h2>AC Monza — Rassegna &amp; Dati Live</h2>
+            <p>U-Power Stadium • Aggiornamenti da TuttoMonza, Monza-News, Il Monza Siamo Noi e portali ufficiali</p>
+          </div>
+        </div>
+        <div class="monza-quick-links">
+          <a class="monza-ext-link" href="https://www.tuttomonza.it/" target="_blank" rel="noopener noreferrer">📰 TuttoMonza.it ↗</a>
+          <a class="monza-ext-link" href="https://www.acmonza.com/it/" target="_blank" rel="noopener noreferrer">🏟 Sito Ufficiale ↗</a>
+          <a class="monza-ext-link" href="https://www.legaseriea.it/it/serie-a/classifica" target="_blank" rel="noopener noreferrer">🏆 Classifica Live ↗</a>
+          <a class="monza-ext-link" href="https://www.legaseriea.it/it/serie-a/calendario-e-risultati" target="_blank" rel="noopener noreferrer">📅 Calendario ↗</a>
+          <a class="monza-ext-link" href="https://www.transfermarkt.it/ac-monza/startseite/verein/2919" target="_blank" rel="noopener noreferrer">📊 Rosa &amp; Statistiche ↗</a>
+        </div>
+      </div>
+
+      <div class="monza-topics" id="monzaTopics">
+        <span class="towns-label">Filtra notizie Monza:</span>
+        <button class="monza-topic-btn active" data-keyword="">Tutte le news</button>
+        <button class="monza-topic-btn" data-keyword="classifica">Classifica</button>
+        <button class="monza-topic-btn" data-keyword="calendario">Calendario &amp; Orari</button>
+        <button class="monza-topic-btn" data-keyword="probabili formazioni">Probabili Formazioni</button>
+        <button class="monza-topic-btn" data-keyword="pagelle">Pagelle &amp; Risultati</button>
+        <button class="monza-topic-btn" data-keyword="mercato">Calciomercato</button>
+        <button class="monza-topic-btn" data-keyword="conferenza">Conferenze &amp; Mister</button>
+      </div>
+    </section>
+
+    <div class="status-bar">
+      <span id="statusText">Caricamento notizie dai feed RSS in corso...</span>
+      <span id="lastUpdated"></span>
+    </div>
+
+    <main class="grid" id="newsGrid"></main>
+  </div>
+
+  <!-- Modale Configurazione Multi-Feed RSS -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h3>Personalizza Sorgenti RSS (1 URL per riga)</h3>
+      <p style="font-size: 0.86rem; color: var(--text-muted);">
+        Inserisci più feed RSS per ciascuna categoria (uno per riga). L'aggregatore li interroga in parallelo ed elimina i duplicati.
+      </p>
+      <div class="feed-group">
+        <label for="rssAcMonza">Feed RSS AC Monza <span>(TuttoMonza, Monza-News, Il Monza Siamo Noi, ForzaMonza)</span></label>
+        <textarea id="rssAcMonza" rows="4"></textarea>
+      </div>
+      <div class="feed-group">
+        <label for="rssBrianza">Feed RSS Brianza <span>(Testate locali + Comuni brianzoli)</span></label>
+        <textarea id="rssBrianza" rows="5"></textarea>
+      </div>
+      <div class="feed-group">
+        <label for="rssLombardia">Feed RSS Lombardia <span>(ANSA, Il Giorno, Corriere, cronaca regionale)</span></label>
+        <textarea id="rssLombardia" rows="3"></textarea>
+      </div>
+      <div class="feed-group">
+        <label for="rssMondo">Feed RSS Mondo <span>(ANSA, RaiNews, Repubblica, Esteri)</span></label>
+        <textarea id="rssMondo" rows="3"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button id="resetFeedsBtn">Ripristina predefiniti</button>
+        <button id="closeModalBtn">Annulla</button>
+        <button id="saveFeedsBtn" class="primary">Salva e aggiorna</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_FEEDS = {
+      acmonza: [
+        'https://www.tuttomonza.it/rss',
+        'https://www.monza-news.it/feed/',
+        'https://ilmonzasiamonoi.it/feed/',
+        'https://www.forzamonza.it/feed/',
+        'https://news.google.com/rss/search?q=site:tuttomonza.it+OR+site:monza-news.it+OR+site:ilmonzasiamonoi.it+OR+site:forzamonza.it&hl=it&gl=IT&ceid=IT:it',
+        'https://news.google.com/rss/search?q=%22AC+Monza%22+OR+%22Monza+calcio%22&hl=it&gl=IT&ceid=IT:it'
+      ],
+      brianza: [
+        'https://www.mbnews.it/feed/',
+        'https://primamonza.it/feed/',
+        'https://www.ilcittadinomb.it/feed/',
+        'https://www.monzatoday.it/rss/',
+        'https://news.google.com/rss/search?q=cronaca+Monza+Brianza&hl=it&gl=IT&ceid=IT:it',
+        'https://news.google.com/rss/search?q=site:ilcittadinomb.it+OR+site:mbnews.it+OR+site:monzatoday.it+OR+site:primamonza.it&hl=it&gl=IT&ceid=IT:it',
+        'https://news.google.com/rss/search?q=cronaca+(Seregno+OR+Lissone+OR+Desio+OR+Cesano+Maderno+OR+Meda+OR+Seveso)&hl=it&gl=IT&ceid=IT:it',
+        'https://news.google.com/rss/search?q=cronaca+(Vimercate+OR+Carate+Brianza+OR+Brugherio+OR+Giussano+OR+Muggi%C3%B2+OR+Arcore)&hl=it&gl=IT&ceid=IT:it',
+        'https://news.google.com/rss/search?q=cronaca+Brianza+(Cant%C3%B9+OR+Mariano+Comense+OR+Erba+OR+Merate+OR+Casatenovo)&hl=it&gl=IT&ceid=IT:it'
+      ],
+      lombardia: [
+        'https://www.ansa.it/lombardia/notizie/lombardia_rss.xml',
+        'https://www.ilgiorno.it/rss',
+        'https://news.google.com/rss/search?q=cronaca+Lombardia+(Milano+OR+Bergamo+OR+Brescia+OR+Como+OR+Varese+OR+Lecco)&hl=it&gl=IT&ceid=IT:it',
+        'https://news.google.com/rss/search?q=site:milano.corriere.it+OR+site:milano.repubblica.it+cronaca&hl=it&gl=IT&ceid=IT:it'
+      ],
+      mondo: [
+        'https://www.ansa.it/sito/notizie/mondo/mondo_rss.xml',
+        'https://www.rainews.it/rss/esteri',
+        'https://www.repubblica.it/rss/esteri/rss2.0.xml',
+        'https://www.ilpost.it/esteri/feed/'
+      ]
+    };
+
+    const STORAGE_KEY_FEEDS = 'cronaca_multirss_feeds_v4';
+    const STORAGE_KEY_CACHE = 'cronaca_multirss_cache_v4';
+    const STORAGE_KEY_THEME = 'cronaca_theme_v1';
+
+    let feeds = JSON.parse(localStorage.getItem(STORAGE_KEY_FEEDS)) || JSON.parse(JSON.stringify(DEFAULT_FEEDS));
+    let articles = [];
+    let currentFilter = 'all';
+    let currentSource = 'all';
+    let searchQuery = '';
+
+    // Data odierna nell'intestazione
+    document.getElementById('todayDate').textContent = new Date().toLocaleDateString('it-IT', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    }).toUpperCase();
+
+    function updateFeedCounterLabel() {
+      const total = ['acmonza', 'brianza', 'lombardia', 'mondo']
+        .reduce((acc, k) => acc + (feeds[k]?.length || 0), 0);
+      document.getElementById('feedCountLabel').textContent = total;
+    }
+    updateFeedCounterLabel();
+
+    // Gestione tema Chiaro/Scuro
+    if (localStorage.getItem(STORAGE_KEY_THEME) === 'dark') {
+      document.body.classList.add('dark');
+    }
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEY_THEME, document.body.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html || '';
+      return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function extractCleanSource(rawTitle, feedSource, category) {
+      const parts = rawTitle.split(' - ');
+      if (parts.length > 1) {
+        const candidate = parts[parts.length - 1].trim();
+        if (candidate.length > 2 && candidate.length < 45) {
+          return {
+            cleanTitle: parts.slice(0, -1).join(' - ').trim(),
+            cleanSource: candidate
+          };
+        }
+      }
+      const fallbackSource = (feedSource || '').replace(/^"|"$/g, '').split(' - ')[0].trim();
+      return {
+        cleanTitle: rawTitle,
+        cleanSource: fallbackSource && !fallbackSource.toLowerCase().includes('google news')
+          ? fallbackSource
+          : (category === 'acmonza' ? 'AC Monza News' : category.toUpperCase())
+      };
+    }
+
+    function formatRelativeTime(dateStr) {
+      const date = new Date(dateStr);
+      if (isNaN(date.getTime())) return 'Oggi';
+      const diffMins = Math.floor((Date.now() - date.getTime()) / 60000);
+      if (diffMins < 1) return 'Adesso';
+      if (diffMins < 60) return `${diffMins} min fa`;
+      const diffHours = Math.floor(diffMins / 60);
+      if (diffHours < 24) return `${diffHours} ore fa`;
+      return date.toLocaleDateString('it-IT', { day: '2-digit', month: 'short' });
+    }
+
+    async function fetchSingleFeed(url, category) {
+      const limit = (category === 'brianza' || category === 'acmonza') ? 8 : 7;
+
+      try {
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(url)}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
+            return data.items.slice(0, limit).map(item => {
+              const rawTitle = stripHtml(item.title);
+              const { cleanTitle, cleanSource } = extractCleanSource(rawTitle, data.feed?.title, category);
+              return {
+                title: cleanTitle,
+                summary: stripHtml(item.description || item.content) || 'Clicca per leggere l’articolo completo sulla testata originale.',
+                link: item.link,
+                pubDate: item.pubDate,
+                source: cleanSource,
+                category
+              };
+            });
+          }
+        }
+      } catch (e) { /* fallback XML */ }
+
+      const proxyRes = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
+      if (!proxyRes.ok) throw new Error('Proxy non raggiungibile');
+      const proxyData = await proxyRes.json();
+      const xml = new DOMParser().parseFromString(proxyData.contents, 'text/xml');
+      const channelTitle = xml.querySelector('channel > title')?.textContent || category.toUpperCase();
+      const items = Array.from(xml.querySelectorAll('item')).slice(0, limit);
+
+      return items.map(item => {
+        const rawTitle = stripHtml(item.querySelector('title')?.textContent);
+        const explicitSource = item.querySelector('source')?.textContent;
+        const { cleanTitle, cleanSource } = extractCleanSource(rawTitle, explicitSource || channelTitle, category);
+        return {
+          title: cleanTitle,
+          summary: stripHtml(item.querySelector('description')?.textContent) || 'Clicca per leggere l’articolo completo sulla testata originale.',
+          link: item.querySelector('link')?.textContent?.trim() || '#',
+          pubDate: item.querySelector('pubDate')?.textContent || new Date().toISOString(),
+          source: cleanSource,
+          category
+        };
+      });
+    }
+
+    function deduplicateArticles(list) {
+      const seenLinks = new Set();
+      const seenSignatures = new Set();
+      return list.filter(item => {
+        if (!item.title) return false;
+        const normLink = (item.link || '').split('?')[0].toLowerCase();
+        const sig = item.title.toLowerCase().replace(/[^a-z0-9àèéìòù]/g, '').slice(0, 48);
+        if ((normLink && seenLinks.has(normLink)) || seenSignatures.has(sig)) {
+          return false;
+        }
+        if (normLink) seenLinks.add(normLink);
+        seenSignatures.add(sig);
+        return true;
+      });
+    }
+
+    async function loadAllFeeds() {
+      const statusText = document.getElementById('statusText');
+      statusText.textContent = 'Aggiornamento in parallelo di tutte le fonti RSS (incluso AC Monza)...';
+
+      const tasks = [];
+      ['acmonza', 'brianza', 'lombardia', 'mondo'].forEach(cat => {
+        (feeds[cat] || []).forEach(url => {
+          if (url && url.trim()) {
+            tasks.push(fetchSingleFeed(url.trim(), cat));
+          }
+        });
+      });
+
+      const results = await Promise.allSettled(tasks);
+
+      let loaded = [];
+      let okFeeds = 0;
+      results.forEach(r => {
+        if (r.status === 'fulfilled' && r.value.length > 0) {
+          loaded = loaded.concat(r.value);
+          okFeeds++;
+        }
+      });
+
+      if (loaded.length > 0) {
+        loaded.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+        articles = deduplicateArticles(loaded);
+        localStorage.setItem(STORAGE_KEY_CACHE, JSON.stringify(articles));
+        statusText.textContent = `Aggiornati ${articles.length} articoli unici da ${okFeeds}/${tasks.length} sorgenti RSS attive.`;
+      } else {
+        const cached = JSON.parse(localStorage.getItem(STORAGE_KEY_CACHE) || '[]');
+        if (cached.length > 0) {
+          articles = cached;
+          statusText.textContent = 'Connessione ai feed lenta: mostrati gli ultimi articoli salvati in cache.';
+        } else {
+          statusText.textContent = 'Impossibile recuperare i feed RSS al momento. Riprova tra poco.';
+        }
+      }
+
+      document.getElementById('lastUpdated').textContent =
+        `Ultimo controllo: ${new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}`;
+      updateCounts();
+      populateSourceDropdown();
+      renderArticles();
+    }
+
+    function updateCounts() {
+      document.getElementById('count-all').textContent = articles.length;
+      document.getElementById('count-acmonza').textContent = articles.filter(a => a.category === 'acmonza').length;
+      document.getElementById('count-brianza').textContent = articles.filter(a => a.category === 'brianza').length;
+      document.getElementById('count-lombardia').textContent = articles.filter(a => a.category === 'lombardia').length;
+      document.getElementById('count-mondo').textContent = articles.filter(a => a.category === 'mondo').length;
+    }
+
+    function populateSourceDropdown() {
+      const select = document.getElementById('sourceFilter');
+      const relevant = currentFilter === 'all'
+        ? articles
+        : articles.filter(a => a.category === currentFilter);
+      const sources = Array.from(new Set(relevant.map(a => a.source).filter(Boolean))).sort();
+
+      select.innerHTML = `<option value="all">Tutte le testate (${sources.length})</option>` +
+        sources.map(s => `<option value="${s}">${s}</option>`).join('');
+      if (!sources.includes(currentSource)) {
+        currentSource = 'all';
+      }
+      select.value = currentSource;
+    }
+
+    function badgeLabel(cat) {
+      if (cat === 'acmonza') return 'AC Monza';
+      return cat;
+    }
+
+    function renderArticles() {
+      const grid = document.getElementById('newsGrid');
+      const filtered = articles.filter(art => {
+        const matchesCat = currentFilter === 'all' || art.category === currentFilter;
+        const matchesSource = currentSource === 'all' || art.source === currentSource;
+        const q = searchQuery.toLowerCase();
+        const matchesSearch = !q ||
+          art.title.toLowerCase().includes(q) ||
+          art.summary.toLowerCase().includes(q) ||
+          art.source.toLowerCase().includes(q);
+        return matchesCat && matchesSource && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Nessuna notizia trovata per i filtri selezionati.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(art => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge ${art.category}">${badgeLabel(art.category)}</span>
+              <span class="time">${formatRelativeTime(art.pubDate)}</span>
+            </div>
+            <h2><a href="${art.link}" target="_blank" rel="noopener noreferrer">${art.title}</a></h2>
+            <p class="summary">${art.summary}</p>
+          </div>
+          <div class="card-footer">
+            <span class="source-name" title="${art.source}">${art.source}</span>
+            <a class="read-link" href="${art.link}" target="_blank" rel="noopener noreferrer">Leggi →</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Eventi filtri categoria
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.cat;
+        currentSource = 'all';
+
+        const monzaHub = document.getElementById('monzaHub');
+        const townsBar = document.getElementById('townsBar');
+        if (currentFilter === 'acmonza') {
+          monzaHub.classList.add('visible');
+          townsBar.style.display = 'none';
+        } else {
+          monzaHub.classList.remove('visible');
+          townsBar.style.display = 'flex';
+        }
+
+        populateSourceDropdown();
+        renderArticles();
+      });
+    });
+
+    // Filtro rapido comuni della Brianza
+    document.querySelectorAll('.town-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.town-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const town = chip.dataset.town;
+        searchQuery = town;
+        document.getElementById('searchInput').value = town;
+        if (town && currentFilter !== 'brianza' && currentFilter !== 'all') {
+          document.querySelector('.filter-btn[data-cat="brianza"]').click();
+        } else {
+          renderArticles();
+        }
+      });
+    });
+
+    // Filtri tematici rapidi dentro AC Monza
+    document.querySelectorAll('.monza-topic-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.monza-topic-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const kw = btn.dataset.keyword;
+        searchQuery = kw;
+        document.getElementById('searchInput').value = kw;
+        renderArticles();
+      });
+    });
+
+    document.getElementById('sourceFilter').addEventListener('change', e => {
+      currentSource = e.target.value;
+      renderArticles();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      document.querySelectorAll('.town-chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.town.toLowerCase() === searchQuery.trim().toLowerCase());
+      });
+      document.querySelectorAll('.monza-topic-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.keyword.toLowerCase() === searchQuery.trim().toLowerCase());
+      });
+      renderArticles();
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', loadAllFeeds);
+
+    // Modale impostazioni multi-RSS
+    const modal = document.getElementById('settingsModal');
+    document.getElementById('settingsBtn').addEventListener('click', () => {
+      document.getElementById('rssAcMonza').value = (feeds.acmonza || []).join('\n');
+      document.getElementById('rssBrianza').value = (feeds.brianza || []).join('\n');
+      document.getElementById('rssLombardia').value = (feeds.lombardia || []).join('\n');
+      document.getElementById('rssMondo').value = (feeds.mondo || []).join('\n');
+      modal.classList.add('open');
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
+
+    document.getElementById('resetFeedsBtn').addEventListener('click', () => {
+      feeds = JSON.parse(JSON.stringify(DEFAULT_FEEDS));
+      document.getElementById('rssAcMonza').value = feeds.acmonza.join('\n');
+      document.getElementById('rssBrianza').value = feeds.brianza.join('\n');
+      document.getElementById('rssLombardia').value = feeds.lombardia.join('\n');
+      document.getElementById('rssMondo').value = feeds.mondo.join('\n');
+    });
+
+    function parseLines(text, fallback) {
+      const lines = text.split('\n').map(l => l.trim()).filter(l => l.startsWith('http'));
+      return lines.length > 0 ? lines : fallback;
+    }
+
+    document.getElementById('saveFeedsBtn').addEventListener('click', () => {
+      feeds = {
+        acmonza: parseLines(document.getElementById('rssAcMonza').value, DEFAULT_FEEDS.acmonza),
+        brianza: parseLines(document.getElementById('rssBrianza').value, DEFAULT_FEEDS.brianza),
+        lombardia: parseLines(document.getElementById('rssLombardia').value, DEFAULT_FEEDS.lombardia),
+        mondo: parseLines(document.getElementById('rssMondo').value, DEFAULT_FEEDS.mondo)
+      };
+      localStorage.setItem(STORAGE_KEY_FEEDS, JSON.stringify(feeds));
+      updateFeedCounterLabel();
+      modal.classList.remove('open');
+      loadAllFeeds();
+    });
+
+    // Avvio automatico all'apertura della pagina
+    loadAllFeeds();
+  </script>
+</body>
+</html>
