@@ -1229,26 +1229,40 @@
     if (!res.ok) throw new Error('File non ancora generato');
     const data = await res.json();
 
-    const monzaRow = (data.standings || []).find(r => r.isMonza);
-    const finished = (data.matches || []).filter(m => m.status === 'FINISHED');
-    const upcoming = (data.matches || []).filter(m => m.status !== 'FINISHED').slice(0, 3);
-    const lastMatch = finished[finished.length - 1];
+    const totalTable = (data.standingsByType && data.standingsByType.TOTAL) || data.standings || [];
+    const homeTable = (data.standingsByType && data.standingsByType.HOME) || [];
+    const awayTable = (data.standingsByType && data.standingsByType.AWAY) || [];
+    const matches = data.matches || [];
+    const scorers = data.scorers || [];
 
-    box.innerHTML = `
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:12px;">
-        <strong>🏆 Serie A — Dati aggiornati al ${data.updatedAt}</strong>
-        ${monzaRow ? `<span style="color:var(--accent-monza); font-weight:700;">Monza: ${monzaRow.pos}° posto • ${monzaRow.pt} pt (${monzaRow.g}G: ${monzaRow.v}V ${monzaRow.n}N ${monzaRow.p}P)</span>` : ''}
-      </div>
-      ${lastMatch ? `<p style="font-size:0.86rem; margin-bottom:10px;"><strong>Ultima gara (${lastMatch.matchday}ª):</strong> ${lastMatch.home} ${lastMatch.homeScore} – ${lastMatch.awayScore} ${lastMatch.away}</p>` : ''}
-      ${upcoming.length ? `<p style="font-size:0.86rem; margin-bottom:12px;"><strong>Prossime:</strong> ${upcoming.map(u => `${u.matchday}ª ${u.home}-${u.away} (${new Date(u.date).toLocaleDateString('it-IT', { day:'2-digit', month:'2-digit' })})`).join(' • ')}</p>` : ''}
+    const monzaRow = totalTable.find(r => r.isMonza);
+    const liveMatch = matches.find(m => m.status === 'IN_PLAY' || m.status === 'PAUSED' || m.status === 'LIVE');
+    const finished = matches.filter(m => m.status === 'FINISHED');
+    const upcoming = matches.filter(m => m.status !== 'FINISHED' && m.status !== 'CANCELLED' && m.status !== 'IN_PLAY' && m.status !== 'PAUSED');
+    const lastMatch = finished[finished.length - 1];
+    const nextMatch = upcoming[0];
+
+    const formBadges = (data.form || []).map(f => {
+      const color = f === 'V' ? '#059669' : f === 'N' ? '#d97706' : '#d90429';
+      return `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:${color};color:#fff;font-size:0.72rem;font-weight:700;">${f}</span>`;
+    }).join(' ');
+
+    const formatMatchDate = (iso) => {
+      if (!iso) return 'Da definire';
+      return new Date(iso).toLocaleString('it-IT', {
+        weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
+      });
+    };
+
+    const renderTable = (rows) => `
       <table style="width:100%; border-collapse:collapse; font-size:0.82rem;">
         <thead>
           <tr style="border-bottom:1px solid var(--border); text-align:left;">
-            <th style="padding:6px;">#</th><th style="padding:6px;">Squadra</th><th style="padding:6px;">PT</th><th style="padding:6px;">G</th><th style="padding:6px;">V</th><th style="padding:6px;">N</th><th style="padding:6px;">P</th><th style="padding:6px;">DR</th>
+            <th style="padding:6px;">#</th><th style="padding:6px;">Squadra</th><th style="padding:6px;">PT</th><th style="padding:6px;">G</th><th style="padding:6px;">V</th><th style="padding:6px;">N</th><th style="padding:6px;">P</th><th style="padding:6px;">GF</th><th style="padding:6px;">GS</th><th style="padding:6px;">DR</th>
           </tr>
         </thead>
         <tbody>
-          ${(data.standings || []).map(r => `
+          ${rows.map(r => `
             <tr style="border-bottom:1px solid var(--border); ${r.isMonza ? 'background:var(--accent-monza-bg); font-weight:700;' : ''}">
               <td style="padding:6px;">${r.pos}</td>
               <td style="padding:6px;">${r.team}</td>
@@ -1257,12 +1271,127 @@
               <td style="padding:6px;">${r.v}</td>
               <td style="padding:6px;">${r.n}</td>
               <td style="padding:6px;">${r.p}</td>
+              <td style="padding:6px;">${r.gf ?? '-'}</td>
+              <td style="padding:6px;">${r.gs ?? '-'}</td>
               <td style="padding:6px;">${r.dr > 0 ? '+' + r.dr : r.dr}</td>
             </tr>
           `).join('')}
         </tbody>
-      </table>
+      </table>`;
+
+    const renderScorers = () => {
+      if (!scorers.length) return `<p style="font-size:0.85rem;color:var(--text-muted);">Nessun dato marcatori disponibile al momento.</p>`;
+      return `
+        <table style="width:100%; border-collapse:collapse; font-size:0.82rem;">
+          <thead>
+            <tr style="border-bottom:1px solid var(--border); text-align:left;">
+              <th style="padding:6px;">#</th><th style="padding:6px;">Giocatore</th><th style="padding:6px;">Squadra</th><th style="padding:6px;">Gol</th><th style="padding:6px;">Rig.</th><th style="padding:6px;">Assist</th><th style="padding:6px;">Pres.</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${scorers.map((s, i) => `
+              <tr style="border-bottom:1px solid var(--border); ${s.isMonza ? 'background:var(--accent-monza-bg); font-weight:700;' : ''}">
+                <td style="padding:6px;">${i + 1}</td>
+                <td style="padding:6px;">${s.name}</td>
+                <td style="padding:6px;">${s.team}</td>
+                <td style="padding:6px;"><strong>${s.goals}</strong></td>
+                <td style="padding:6px;">${s.penalties}</td>
+                <td style="padding:6px;">${s.assists}</td>
+                <td style="padding:6px;">${s.played}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>`;
+    };
+
+    const renderMatchesList = () => `
+      <div style="display:grid; gap:8px;">
+        ${matches.slice().reverse().slice(0, 12).map(m => {
+          const isLive = m.status === 'IN_PLAY' || m.status === 'PAUSED' || m.status === 'LIVE';
+          const isFin = m.status === 'FINISHED';
+          return `
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:${isLive ? 'var(--accent-monza-bg)' : 'var(--bg-page)'};font-size:0.83rem;">
+              <div>
+                <span style="font-weight:700;color:var(--text-muted);margin-right:8px;">${m.matchday}ª</span>
+                <strong>${m.home}</strong> ${isFin || isLive ? `<strong>${m.homeScore ?? 0} – ${m.awayScore ?? 0}</strong>` : 'vs'} <strong>${m.away}</strong>
+                ${isFin && m.htHome !== null ? `<span style="color:var(--text-muted);font-size:0.76rem;margin-left:6px;">(PT ${m.htHome}-${m.htAway})</span>` : ''}
+                ${m.referee ? `<span style="color:var(--text-muted);font-size:0.76rem;margin-left:8px;">• Arb. ${m.referee}</span>` : ''}
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                ${isLive ? `<span style="background:#d90429;color:#fff;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;">● LIVE</span>` : ''}
+                <span style="color:var(--text-muted);font-size:0.78rem;">${formatMatchDate(m.date)}</span>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>`;
+
+    box.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+        <strong>🏆 Serie A &amp; Statistiche AC Monza</strong>
+        <span style="font-size:0.78rem;color:var(--text-muted);">Aggiornato al ${data.updatedAt}</span>
+      </div>
+
+      ${liveMatch ? `
+        <div style="margin-bottom:14px;padding:12px 14px;border-radius:12px;background:#d90429;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div><strong>● PARTITA IN CORSO (${liveMatch.matchday}ª giornata)</strong></div>
+          <div style="font-size:1.05rem;font-weight:800;">${liveMatch.home} ${liveMatch.homeScore ?? 0} – ${liveMatch.awayScore ?? 0} ${liveMatch.away}</div>
+          ${liveMatch.htHome !== null ? `<span style="font-size:0.8rem;opacity:0.9;">PT: ${liveMatch.htHome}-${liveMatch.htAway}</span>` : ''}
+        </div>
+      ` : ''}
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px;">
+        <div style="padding:12px;border-radius:12px;background:var(--bg-subtle);">
+          <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Posizione &amp; Media</div>
+          ${monzaRow ? `
+            <div style="font-size:1.15rem;font-weight:800;color:var(--accent-monza);margin-top:4px;">${monzaRow.pos}° posto • ${monzaRow.pt} pt</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">${monzaRow.g}G: ${monzaRow.v}V ${monzaRow.n}N ${monzaRow.p}P • GF ${monzaRow.gf ?? '-'} / GS ${monzaRow.gs ?? '-'}</div>
+          ` : '<div style="font-size:0.85rem;">-</div>'}
+        </div>
+        <div style="padding:12px;border-radius:12px;background:var(--bg-subtle);">
+          <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Forma (ultime 5)</div>
+          <div style="display:flex;gap:5px;margin-top:7px;">${formBadges || '<span style="font-size:0.82rem;">N/D</span>'}</div>
+        </div>
+        <div style="padding:12px;border-radius:12px;background:var(--bg-subtle);">
+          <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Prossimo Match</div>
+          ${nextMatch ? `
+            <div style="font-size:0.92rem;font-weight:700;margin-top:4px;">${nextMatch.home} – ${nextMatch.away}</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">${nextMatch.matchday}ª giorn. • ${formatMatchDate(nextMatch.date)}</div>
+          ` : '<div style="font-size:0.82rem;margin-top:4px;">Nessuna gara in programma</div>'}
+        </div>
+        <div style="padding:12px;border-radius:12px;background:var(--bg-subtle);">
+          <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Ultima Gara</div>
+          ${lastMatch ? `
+            <div style="font-size:0.92rem;font-weight:700;margin-top:4px;">${lastMatch.home} ${lastMatch.homeScore} – ${lastMatch.awayScore} ${lastMatch.away}</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">${lastMatch.matchday}ª giorn.${lastMatch.htHome !== null ? ` • PT ${lastMatch.htHome}-${lastMatch.htAway}` : ''}</div>
+          ` : '<div style="font-size:0.82rem;margin-top:4px;">-</div>'}
+        </div>
+      </div>
+
+      <div id="monzaSubTabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+        <button class="monza-topic-btn active" data-tab="total">Classifica Totale</button>
+        <button class="monza-topic-btn" data-tab="home">In Casa</button>
+        <button class="monza-topic-btn" data-tab="away">In Trasferta</button>
+        <button class="monza-topic-btn" data-tab="matches">Calendario &amp; Risultati</button>
+        <button class="monza-topic-btn" data-tab="scorers">Marcatori Serie A</button>
+      </div>
+
+      <div id="monzaTabContent" style="overflow-x:auto;">${renderTable(totalTable)}</div>
     `;
+
+    const tabContent = box.querySelector('#monzaTabContent');
+    box.querySelectorAll('#monzaSubTabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        box.querySelectorAll('#monzaSubTabs button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const t = btn.dataset.tab;
+        if (t === 'total') tabContent.innerHTML = renderTable(totalTable);
+        else if (t === 'home') tabContent.innerHTML = renderTable(homeTable.length ? homeTable : totalTable);
+        else if (t === 'away') tabContent.innerHTML = renderTable(awayTable.length ? awayTable : totalTable);
+        else if (t === 'matches') tabContent.innerHTML = renderMatchesList();
+        else if (t === 'scorers') tabContent.innerHTML = renderScorers();
+      });
+    });
   } catch (e) {
     box.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted);">Dati football-data.org non ancora generati: lancia il workflow da GitHub Actions dopo aver impostato il secret <code>FOOTBALL_DATA_API_KEY</code>.</p>`;
   }
