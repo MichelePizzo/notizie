@@ -1,5 +1,5 @@
 {
-  "updatedAt": "17/12/2026 11:38",
+  "updatedAt": "17/12/2026 11:43",
   "standings": [
     {
       "pos": 1,
@@ -12,7 +12,6 @@
       "gf": 34,
       "gs": 13,
       "dr": 21,
-      "form": null,
       "isMonza": false
     },
     {
@@ -26,7 +25,6 @@
       "gf": 43,
       "gs": 24,
       "dr": 19,
-      "form": null,
       "isMonza": false
     },
     {
@@ -40,7 +38,6 @@
       "gf": 31,
       "gs": 15,
       "dr": 16,
-      "form": null,
       "isMonza": false
     },
     {
@@ -54,7 +51,6 @@
       "gf": 41,
       "gs": 14,
       "dr": 27,
-      "form": null,
       "isMonza": false
     },
     {
@@ -68,7 +64,6 @@
       "gf": 25,
       "gs": 13,
       "dr": 12,
-      "form": null,
       "isMonza": false
     },
     {
@@ -82,7 +77,6 @@
       "gf": 35,
       "gs": 26,
       "dr": 9,
-      "form": null,
       "isMonza": false
     },
     {
@@ -96,7 +90,6 @@
       "gf": 24,
       "gs": 17,
       "dr": 7,
-      "form": null,
       "isMonza": false
     },
     {
@@ -110,7 +103,6 @@
       "gf": 19,
       "gs": 17,
       "dr": 2,
-      "form": null,
       "isMonza": false
     },
     {
@@ -124,7 +116,6 @@
       "gf": 28,
       "gs": 27,
       "dr": 1,
-      "form": null,
       "isMonza": false
     },
     {
@@ -138,7 +129,6 @@
       "gf": 20,
       "gs": 16,
       "dr": 4,
-      "form": null,
       "isMonza": false
     },
     {
@@ -152,7 +142,6 @@
       "gf": 15,
       "gs": 25,
       "dr": -10,
-      "form": null,
       "isMonza": false
     },
     {
@@ -166,7 +155,6 @@
       "gf": 11,
       "gs": 21,
       "dr": -10,
-      "form": null,
       "isMonza": false
     },
     {
@@ -180,7 +168,6 @@
       "gf": 21,
       "gs": 25,
       "dr": -4,
-      "form": null,
       "isMonza": false
     },
     {
@@ -194,7 +181,6 @@
       "gf": 24,
       "gs": 30,
       "dr": -6,
-      "form": null,
       "isMonza": true
     },
     {
@@ -208,7 +194,6 @@
       "gf": 14,
       "gs": 28,
       "dr": -14,
-      "form": null,
       "isMonza": false
     },
     {
@@ -222,7 +207,6 @@
       "gf": 20,
       "gs": 31,
       "dr": -11,
-      "form": null,
       "isMonza": false
     },
     {
@@ -236,7 +220,6 @@
       "gf": 18,
       "gs": 33,
       "dr": -15,
-      "form": null,
       "isMonza": false
     },
     {
@@ -250,7 +233,6 @@
       "gf": 11,
       "gs": 26,
       "dr": -15,
-      "form": null,
       "isMonza": false
     },
     {
@@ -264,7 +246,6 @@
       "gf": 10,
       "gs": 26,
       "dr": -16,
-      "form": null,
       "isMonza": false
     },
     {
@@ -278,7 +259,6 @@
       "gf": 16,
       "gs": 33,
       "dr": -17,
-      "form": null,
       "isMonza": false
     }
   ],
@@ -295,7 +275,6 @@
         "gf": 34,
         "gs": 13,
         "dr": 21,
-        "form": null,
         "isMonza": false
       },
       {
@@ -309,7 +288,6 @@
         "gf": 43,
         "gs": 24,
         "dr": 19,
-        "form": null,
         "isMonza": false
       },
       {
@@ -323,7 +301,6 @@
         "gf": 31,
         "gs": 15,
         "dr": 16,
-        "form": null,
         "isMonza": false
       },
       {
@@ -337,7 +314,6 @@
         "gf": 41,
         "gs": 14,
         "dr": 27,
-        "form": null,
         "isMonza": false
       },
       {
@@ -351,7 +327,6 @@
         "gf": 25,
         "gs": 13,
         "dr": 12,
-        "form": null,
         "isMonza": false
       },
       {
@@ -365,7 +340,6 @@
         "gf": 35,
         "gs": 26,
         "dr": 9,
-        "form": null,
         "isMonza": false
       },
       {
@@ -379,7 +353,6 @@
         "gf": 24,
         "gs": 17,
         "dr": 7,
-        "form": null,
         "isMonza": false
       },
       {
@@ -393,7 +366,6 @@
         "gf": 19,
         "gs": 17,
         "dr": 2,
-        "form": null,
         "isMonza": false
       },
       {
@@ -407,7 +379,6 @@
         "gf": 28,
         "gs": 27,
         "dr": 1,
-        "form": null,
         "isMonza": false
       },
       {
@@ -421,7 +392,6 @@
         "gf": 20,
         "gs": 16,
         "dr": 4,
-        "form": null,
         "isMonza": false
       },
       {
@@ -435,7 +405,6 @@
         "gf": 15,
         "gs": 25,
         "dr": -10,
-        "form": null,
         "isMonza": false
       },
       {
@@ -449,7 +418,6 @@
         "gf": 11,
         "gs": 21,
         "dr": -10,
-        "form": null,
         "isMonza": false
       },
       {
@@ -463,7 +431,6 @@
         "gf": 21,
         "gs": 25,
         "dr": -4,
-        "form": null,
         "isMonza": false
       },
       {
@@ -477,7 +444,6 @@
         "gf": 24,
         "gs": 30,
         "dr": -6,
-        "form": null,
         "isMonza": true
       },
       {
@@ -491,7 +457,6 @@
         "gf": 14,
         "gs": 28,
         "dr": -14,
-        "form": null,
         "isMonza": false
       },
       {
@@ -505,7 +470,6 @@
         "gf": 20,
         "gs": 31,
         "dr": -11,
-        "form": null,
         "isMonza": false
       },
       {
@@ -519,7 +483,6 @@
         "gf": 18,
         "gs": 33,
         "dr": -15,
-        "form": null,
         "isMonza": false
       },
       {
@@ -533,7 +496,6 @@
         "gf": 11,
         "gs": 26,
         "dr": -15,
-        "form": null,
         "isMonza": false
       },
       {
@@ -547,7 +509,6 @@
         "gf": 10,
         "gs": 26,
         "dr": -16,
-        "form": null,
         "isMonza": false
       },
       {
@@ -561,7 +522,6 @@
         "gf": 16,
         "gs": 33,
         "dr": -17,
-        "form": null,
         "isMonza": false
       }
     ],
@@ -580,8 +540,8 @@
       "name": "Donyell Malen",
       "team": "Roma",
       "goals": 14,
-      "assists": 3,
       "penalties": 0,
+      "assists": 3,
       "played": 14,
       "isMonza": false
     },
@@ -589,8 +549,8 @@
       "name": "Gustavo Varela",
       "team": "Monza",
       "goals": 12,
-      "assists": 1,
       "penalties": 3,
+      "assists": 1,
       "played": 14,
       "isMonza": true
     },
@@ -598,8 +558,8 @@
       "name": "Nikola Krstović",
       "team": "Atalanta",
       "goals": 10,
-      "assists": 2,
       "penalties": 0,
+      "assists": 2,
       "played": 15,
       "isMonza": false
     },
@@ -607,8 +567,8 @@
       "name": "Marcus Thuram-Ulien",
       "team": "Inter",
       "goals": 9,
-      "assists": 3,
       "penalties": 0,
+      "assists": 3,
       "played": 15,
       "isMonza": false
     },
@@ -616,8 +576,8 @@
       "name": "Francesco Esposito",
       "team": "Inter",
       "goals": 8,
-      "assists": 1,
       "penalties": 0,
+      "assists": 1,
       "played": 15,
       "isMonza": false
     },
@@ -625,17 +585,17 @@
       "name": "Antonio Raimondo",
       "team": "Frosinone",
       "goals": 8,
-      "assists": 0,
       "penalties": 0,
+      "assists": 0,
       "played": 13,
       "isMonza": false
     },
     {
-      "name": "Anastasios Douvikas",
-      "team": "Como 1907",
+      "name": "Tijjani Noslin",
+      "team": "Lazio",
       "goals": 7,
-      "assists": 1,
       "penalties": 0,
+      "assists": 5,
       "played": 15,
       "isMonza": false
     },
@@ -643,26 +603,17 @@
       "name": "Lautaro Martínez",
       "team": "Inter",
       "goals": 7,
-      "assists": 3,
       "penalties": 0,
+      "assists": 3,
       "played": 10,
       "isMonza": false
     },
     {
-      "name": "Tijjani Noslin",
-      "team": "Lazio",
+      "name": "Anastasios Douvikas",
+      "team": "Como 1907",
       "goals": 7,
-      "assists": 5,
       "penalties": 0,
-      "played": 15,
-      "isMonza": false
-    },
-    {
-      "name": "Alphadjo Cisse",
-      "team": "Milan",
-      "goals": 6,
-      "assists": 0,
-      "penalties": 0,
+      "assists": 1,
       "played": 15,
       "isMonza": false
     },
@@ -670,44 +621,98 @@
       "name": "Adrien Rabiot",
       "team": "Milan",
       "goals": 6,
+      "penalties": 0,
       "assists": 6,
-      "penalties": 0,
       "played": 12,
-      "isMonza": false
-    },
-    {
-      "name": "Che Adams",
-      "team": "Torino",
-      "goals": 6,
-      "assists": 0,
-      "penalties": 0,
-      "played": 13,
-      "isMonza": false
-    },
-    {
-      "name": "Milutin Osmajić",
-      "team": "Genoa",
-      "goals": 6,
-      "assists": 1,
-      "penalties": 0,
-      "played": 14,
-      "isMonza": false
-    },
-    {
-      "name": "Mateo Pellegrino",
-      "team": "Fiorentina",
-      "goals": 6,
-      "assists": 0,
-      "penalties": 0,
-      "played": 15,
       "isMonza": false
     },
     {
       "name": "Christian Pulisic",
       "team": "Milan",
       "goals": 6,
-      "assists": 1,
       "penalties": 0,
+      "assists": 1,
+      "played": 15,
+      "isMonza": false
+    },
+    {
+      "name": "Milutin Osmajić",
+      "team": "Genoa",
+      "goals": 6,
+      "penalties": 0,
+      "assists": 1,
+      "played": 14,
+      "isMonza": false
+    },
+    {
+      "name": "Alphadjo Cisse",
+      "team": "Milan",
+      "goals": 6,
+      "penalties": 0,
+      "assists": 0,
+      "played": 15,
+      "isMonza": false
+    },
+    {
+      "name": "Che Adams",
+      "team": "Torino",
+      "goals": 6,
+      "penalties": 0,
+      "assists": 0,
+      "played": 13,
+      "isMonza": false
+    },
+    {
+      "name": "Mateo Pellegrino",
+      "team": "Fiorentina",
+      "goals": 6,
+      "penalties": 0,
+      "assists": 0,
+      "played": 15,
+      "isMonza": false
+    },
+    {
+      "name": "Matias Soule",
+      "team": "Roma",
+      "goals": 5,
+      "penalties": 0,
+      "assists": 3,
+      "played": 15,
+      "isMonza": false
+    },
+    {
+      "name": "Giacomo Calò",
+      "team": "Frosinone",
+      "goals": 5,
+      "penalties": 1,
+      "assists": 2,
+      "played": 15,
+      "isMonza": false
+    },
+    {
+      "name": "Daniel Maldini",
+      "team": "Cagliari",
+      "goals": 5,
+      "penalties": 1,
+      "assists": 1,
+      "played": 15,
+      "isMonza": false
+    },
+    {
+      "name": "Rodrigo Mora",
+      "team": "Roma",
+      "goals": 5,
+      "penalties": 0,
+      "assists": 1,
+      "played": 15,
+      "isMonza": false
+    },
+    {
+      "name": "Davide Frattesi",
+      "team": "Lazio",
+      "goals": 5,
+      "penalties": 0,
+      "assists": 0,
       "played": 15,
       "isMonza": false
     }
@@ -724,7 +729,6 @@
       "awayScore": 1,
       "htHome": 1,
       "htAway": 1,
-      "winner": "HOME_TEAM",
       "referee": "Livio Marinelli"
     },
     {
@@ -738,7 +742,6 @@
       "awayScore": 3,
       "htHome": 1,
       "htAway": 3,
-      "winner": "AWAY_TEAM",
       "referee": "Claudio Allegretta"
     },
     {
@@ -752,7 +755,6 @@
       "awayScore": 1,
       "htHome": 0,
       "htAway": 1,
-      "winner": "DRAW",
       "referee": "Federico La Penna"
     },
     {
@@ -766,7 +768,6 @@
       "awayScore": 2,
       "htHome": 3,
       "htAway": 1,
-      "winner": "HOME_TEAM",
       "referee": "Valerio Crezzini"
     },
     {
@@ -780,7 +781,6 @@
       "awayScore": 1,
       "htHome": 0,
       "htAway": 0,
-      "winner": "HOME_TEAM",
       "referee": "Daniele Perenzoni"
     },
     {
@@ -794,7 +794,6 @@
       "awayScore": 1,
       "htHome": 2,
       "htAway": 0,
-      "winner": "HOME_TEAM",
       "referee": "Giuseppe Collu"
     },
     {
@@ -808,7 +807,6 @@
       "awayScore": 0,
       "htHome": 1,
       "htAway": 0,
-      "winner": "HOME_TEAM",
       "referee": "Andrea Calzavara"
     },
     {
@@ -822,7 +820,6 @@
       "awayScore": 2,
       "htHome": 1,
       "htAway": 0,
-      "winner": "HOME_TEAM",
       "referee": "Andrea Zanotti"
     },
     {
@@ -836,7 +833,6 @@
       "awayScore": 4,
       "htHome": 1,
       "htAway": 1,
-      "winner": "AWAY_TEAM",
       "referee": "Giovanni Ayroldi"
     },
     {
@@ -850,7 +846,6 @@
       "awayScore": 1,
       "htHome": 1,
       "htAway": 1,
-      "winner": "HOME_TEAM",
       "referee": "Andrea Zanotti"
     },
     {
@@ -864,7 +859,6 @@
       "awayScore": 1,
       "htHome": 0,
       "htAway": 0,
-      "winner": "AWAY_TEAM",
       "referee": "Claudio Allegretta"
     },
     {
@@ -878,7 +872,6 @@
       "awayScore": 0,
       "htHome": 1,
       "htAway": 0,
-      "winner": "HOME_TEAM",
       "referee": "Daniele Doveri"
     },
     {
@@ -892,7 +885,6 @@
       "awayScore": 0,
       "htHome": 3,
       "htAway": 0,
-      "winner": "HOME_TEAM",
       "referee": "Giuseppe Collu"
     },
     {
@@ -906,7 +898,6 @@
       "awayScore": 0,
       "htHome": 1,
       "htAway": 0,
-      "winner": "HOME_TEAM",
       "referee": "Edoardo Mazzoni"
     },
     {
@@ -920,7 +911,6 @@
       "awayScore": 2,
       "htHome": 1,
       "htAway": 0,
-      "winner": "AWAY_TEAM",
       "referee": "Matteo Marchetti"
     },
     {
@@ -934,7 +924,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -948,7 +937,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -962,7 +950,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -976,7 +963,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -990,7 +976,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1004,7 +989,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1018,7 +1002,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1032,7 +1015,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1046,7 +1028,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1060,7 +1041,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1074,7 +1054,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1088,7 +1067,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1102,7 +1080,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1116,7 +1093,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1130,7 +1106,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1144,7 +1119,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1158,7 +1132,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1172,7 +1145,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1186,7 +1158,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1200,7 +1171,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1214,7 +1184,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1228,7 +1197,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     },
     {
@@ -1242,7 +1210,6 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "winner": null,
       "referee": null
     }
   ]
