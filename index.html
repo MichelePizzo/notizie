@@ -63,7 +63,6 @@
       padding: 24px 20px 60px;
     }
 
-    /* Header / Masthead */
     header {
       border-bottom: 2px solid var(--text-main);
       padding-bottom: 18px;
@@ -144,9 +143,7 @@
       transition: all 0.2s ease;
     }
 
-    button:hover {
-      background: var(--bg-subtle);
-    }
+    button:hover { background: var(--bg-subtle); }
 
     button.primary {
       background: var(--text-main);
@@ -154,11 +151,8 @@
       border-color: var(--text-main);
     }
 
-    button.primary:hover {
-      opacity: 0.88;
-    }
+    button.primary:hover { opacity: 0.88; }
 
-    /* Controls & Filter Pills */
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -227,7 +221,6 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      flex: 1 1 320px;
       justify-content: flex-end;
     }
 
@@ -238,32 +231,12 @@
       background: var(--bg-card);
       color: var(--text-main);
       font-size: 0.85rem;
-      max-width: 210px;
+      max-width: 240px;
       outline: none;
     }
 
-    .search-box {
-      position: relative;
-      flex: 1 1 220px;
-      max-width: 300px;
-    }
+    .source-select:focus { border-color: var(--text-main); }
 
-    .search-box input {
-      width: 100%;
-      padding: 9px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-main);
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .search-box input:focus, .source-select:focus {
-      border-color: var(--text-main);
-    }
-
-    /* Quick Towns Bar for Brianza */
     .towns-bar {
       display: flex;
       flex-wrap: wrap;
@@ -294,16 +267,13 @@
       font-weight: 600;
     }
 
-    /* AC MONZA HUB */
     .monza-hub {
       display: none;
       margin-bottom: 24px;
       animation: fadeIn 0.25s ease;
     }
 
-    .monza-hub.visible {
-      display: block;
-    }
+    .monza-hub.visible { display: block; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
@@ -378,11 +348,8 @@
       transition: background 0.2s ease;
     }
 
-    .monza-ext-link:hover {
-      background: rgba(255, 255, 255, 0.28);
-    }
+    .monza-ext-link:hover { background: rgba(255, 255, 255, 0.28); }
 
-    /* Topic chips for AC Monza news */
     .monza-topics {
       display: flex;
       flex-wrap: wrap;
@@ -406,7 +373,6 @@
       border-color: #d90429;
     }
 
-    /* Status Banner */
     .status-bar {
       font-size: 0.83rem;
       color: var(--text-muted);
@@ -421,7 +387,6 @@
       gap: 8px;
     }
 
-    /* Progress Bar */
     .progress-wrap {
       width: 100%;
       height: 4px;
@@ -432,9 +397,7 @@
       display: none;
     }
 
-    .progress-wrap.active {
-      display: block;
-    }
+    .progress-wrap.active { display: block; }
 
     .progress-bar {
       height: 100%;
@@ -443,7 +406,6 @@
       transition: width 0.25s ease;
     }
 
-    /* Skeleton Loader */
     .skeleton {
       background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--border) 50%, var(--bg-subtle) 75%);
       background-size: 200% 100%;
@@ -463,7 +425,6 @@
     .skel-line { width: 100%; height: 13px; margin-bottom: 7px; }
     .skel-line.short { width: 75%; }
 
-    /* News Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
@@ -482,9 +443,7 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-    }
+    .card:hover { transform: translateY(-2px); }
 
     .card-top {
       display: flex;
@@ -526,9 +485,7 @@
       text-decoration: none;
     }
 
-    .card h2 a:hover {
-      text-decoration: underline;
-    }
+    .card h2 a:hover { text-decoration: underline; }
 
     .summary {
       font-size: 0.9rem;
@@ -566,11 +523,8 @@
       white-space: nowrap;
     }
 
-    .read-link:hover {
-      text-decoration: underline;
-    }
+    .read-link:hover { text-decoration: underline; }
 
-    /* RSS Settings Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -601,9 +555,7 @@
       margin-bottom: 6px;
     }
 
-    .feed-group {
-      margin-top: 14px;
-    }
+    .feed-group { margin-top: 14px; }
 
     .feed-group label {
       display: flex;
@@ -662,7 +614,7 @@
       <div class="masthead-row">
         <div>
           <h1>Cronaca Quotidiana</h1>
-          <p class="subtitle">Rassegna live da Brianza, Lombardia, Mondo + News &amp; Link Ufficiali AC Monza</p>
+          <p class="subtitle">Rassegna live da Brianza, Lombardia, Mondo + News &amp; Dati AC Monza</p>
         </div>
         <div class="header-actions">
           <button id="refreshBtn" class="primary">↻ Aggiorna ora</button>
@@ -684,9 +636,6 @@
         <select id="sourceFilter" class="source-select" aria-label="Filtra per testata">
           <option value="all">Tutte le testate</option>
         </select>
-        <div class="search-box">
-          <input type="search" id="searchInput" placeholder="Cerca notizia, comune, giocatore..." />
-        </div>
       </div>
     </section>
 
@@ -704,14 +653,13 @@
       <button class="town-chip" data-town="Brugherio">Brugherio</button>
     </div>
 
-    <!-- SEZIONE DEDICATA AC MONZA -->
     <section class="monza-hub" id="monzaHub">
       <div class="monza-banner">
         <div class="monza-title-wrap">
           <div class="monza-crest">ACM</div>
           <div>
             <h2>AC Monza — Rassegna &amp; Dati Live</h2>
-            <p>U-Power Stadium • Aggiornamenti da TuttoMonza, Monza-News, Il Monza Siamo Noi e portali ufficiali</p>
+            <p>U-Power Stadium • Aggiornamenti calcistici da TuttoMonza, Monza-News, Il Monza Siamo Noi e portali ufficiali</p>
           </div>
         </div>
         <div class="monza-quick-links">
@@ -735,8 +683,8 @@
       </div>
 
       <div id="monzaLiveBox" style="margin-top:16px; background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:16px; overflow-x:auto;">
-  <p style="font-size:0.85rem; color:var(--text-muted);">Caricamento classifica e partite AC Monza...</p>
-</div>
+        <p style="font-size:0.85rem; color:var(--text-muted);">Caricamento classifica e partite AC Monza...</p>
+      </div>
     </section>
 
     <div class="status-bar">
@@ -751,7 +699,6 @@
     <main class="grid" id="newsGrid"></main>
   </div>
 
-  <!-- Modale Configurazione Multi-Feed RSS -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <h3>Personalizza Sorgenti RSS (1 URL per riga)</h3>
@@ -759,7 +706,7 @@
         Inserisci più feed RSS per ciascuna categoria (uno per riga). L'aggregatore li interroga in parallelo ed elimina i duplicati.
       </p>
       <div class="feed-group">
-        <label for="rssAcMonza">Feed RSS AC Monza <span>(TuttoMonza, Monza-News, Il Monza Siamo Noi, ForzaMonza)</span></label>
+        <label for="rssAcMonza">Feed RSS AC Monza <span>(TuttoMonza, Monza-News calcio, Il Monza Siamo Noi, ForzaMonza)</span></label>
         <textarea id="rssAcMonza" rows="4"></textarea>
       </div>
       <div class="feed-group">
@@ -786,10 +733,10 @@
     const DEFAULT_FEEDS = {
       acmonza: [
         'https://www.tuttomonza.it/rss',
-        'https://www.monza-news.it/feed/',
+        'https://news.google.com/rss/search?q=site:monza-news.it+(monza+OR+calcio+OR+serie+OR+gol+OR+mercato)&hl=it&gl=IT&ceid=IT:it',
         'https://ilmonzasiamonoi.it/feed/',
         'https://www.forzamonza.it/feed/',
-        'https://news.google.com/rss/search?q=site:tuttomonza.it+OR+site:monza-news.it+OR+site:ilmonzasiamonoi.it+OR+site:forzamonza.it&hl=it&gl=IT&ceid=IT:it',
+        'https://news.google.com/rss/search?q=site:tuttomonza.it+OR+site:ilmonzasiamonoi.it+OR+site:forzamonza.it&hl=it&gl=IT&ceid=IT:it',
         'https://news.google.com/rss/search?q=%22AC+Monza%22+OR+%22Monza+calcio%22&hl=it&gl=IT&ceid=IT:it'
       ],
       brianza: [
@@ -817,17 +764,16 @@
       ]
     };
 
-    const STORAGE_KEY_FEEDS = 'cronaca_multirss_feeds_v4';
-    const STORAGE_KEY_CACHE = 'cronaca_multirss_cache_v4';
+    const STORAGE_KEY_FEEDS = 'cronaca_multirss_feeds_v5';
+    const STORAGE_KEY_CACHE = 'cronaca_multirss_cache_v5';
     const STORAGE_KEY_THEME = 'cronaca_theme_v1';
 
     let feeds = JSON.parse(localStorage.getItem(STORAGE_KEY_FEEDS)) || JSON.parse(JSON.stringify(DEFAULT_FEEDS));
     let articles = [];
     let currentFilter = 'all';
     let currentSource = 'all';
-    let searchQuery = '';
+    let currentKeyword = '';
 
-    // Data odierna nell'intestazione
     document.getElementById('todayDate').textContent = new Date().toLocaleDateString('it-IT', {
       weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
     }).toUpperCase();
@@ -839,7 +785,6 @@
     }
     updateFeedCounterLabel();
 
-    // Gestione tema Chiaro/Scuro
     if (localStorage.getItem(STORAGE_KEY_THEME) === 'dark') {
       document.body.classList.add('dark');
     }
@@ -914,6 +859,18 @@
       }
     }
 
+    const MONZA_INCLUDE_REGEX = /\b(monza|biancoross\w*|brianzol\w*|u-?power\s*stadium|serie\s*[ab]|coppa\s*italia|gol|rigore|formazion\w*|probabil\w*|pagell\w*|mister|allenator\w*|convocat\w*|calciomercato|mercato|ritiro|amichevol\w*|trasfert\w*|arbitr\w*|tifos\w*|curva\s*pier\w*)\b/i;
+    const MONZA_EXCLUDE_REGEX = /\b(consiglio\s*comunale|giunta|sindaco|assessore|elezion\w*|truff\w*|incidente|malore|arrest\w*|polizia|carabinieri|vigili\s*del\s*fuoco|meteo|sciopero|farmaci\w*|ospedale|autodromo|formula\s*1|f1|gran\s*premio|basket|pallacanestro|volley|pallavolo|ciclismo)\b/i;
+
+    function isRelevantMonzaArticle(title, summary) {
+      const text = `${title || ''} ${summary || ''}`.trim();
+      if (!text) return false;
+      if (MONZA_EXCLUDE_REGEX.test(text) && !/\b(ac\s*monza|monza\s*calcio|u-?power\s*stadium|calciomercato|pagelle|formazioni)\b/i.test(text)) {
+        return false;
+      }
+      return MONZA_INCLUDE_REGEX.test(text);
+    }
+
     async function fetchSingleFeed(url, category) {
       const limit = (category === 'brianza' || category === 'acmonza') ? 8 : 7;
 
@@ -923,18 +880,23 @@
         if (res.ok) {
           const data = await res.json();
           if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
-            return data.items.slice(0, limit).map(item => {
+            const mapped = data.items.map(item => {
               const rawTitle = stripHtml(item.title);
               const { cleanTitle, cleanSource } = extractCleanSource(rawTitle, data.feed?.title, category);
+              const summary = stripHtml(item.description || item.content) || 'Clicca per leggere l’articolo completo.';
               return {
                 title: cleanTitle,
-                summary: stripHtml(item.description || item.content) || 'Clicca per leggere l’articolo completo.',
+                summary,
                 link: item.link,
                 pubDate: item.pubDate,
                 source: cleanSource,
                 category
               };
             });
+            const filtered = category === 'acmonza'
+              ? mapped.filter(a => isRelevantMonzaArticle(a.title, a.summary))
+              : mapped;
+            return filtered.slice(0, limit);
           }
         }
       } catch (e) { /* passa al fallback */ }
@@ -945,21 +907,24 @@
       const proxyData = await proxyRes.json();
       const xml = new DOMParser().parseFromString(proxyData.contents, 'text/xml');
       const channelTitle = xml.querySelector('channel > title')?.textContent || category.toUpperCase();
-      const items = Array.from(xml.querySelectorAll('item')).slice(0, limit);
-
-      return items.map(item => {
+      const mapped = Array.from(xml.querySelectorAll('item')).map(item => {
         const rawTitle = stripHtml(item.querySelector('title')?.textContent);
         const explicitSource = item.querySelector('source')?.textContent;
         const { cleanTitle, cleanSource } = extractCleanSource(rawTitle, explicitSource || channelTitle, category);
+        const summary = stripHtml(item.querySelector('description')?.textContent) || 'Clicca per leggere l’articolo completo.';
         return {
           title: cleanTitle,
-          summary: stripHtml(item.querySelector('description')?.textContent) || 'Clicca per leggere l’articolo completo.',
+          summary,
           link: item.querySelector('link')?.textContent?.trim() || '#',
           pubDate: item.querySelector('pubDate')?.textContent || new Date().toISOString(),
           source: cleanSource,
           category
         };
       });
+      const filtered = category === 'acmonza'
+        ? mapped.filter(a => isRelevantMonzaArticle(a.title, a.summary))
+        : mapped;
+      return filtered.slice(0, limit);
     }
 
     function deduplicateArticles(list) {
@@ -983,7 +948,6 @@
       const progressWrap = document.getElementById('progressWrap');
       const progressBar = document.getElementById('progressBar');
 
-      // 1. Mostra subito la cache se presente, altrimenti gli skeleton
       const cached = JSON.parse(localStorage.getItem(STORAGE_KEY_CACHE) || '[]');
       if (cached.length > 0 && articles.length === 0) {
         articles = cached;
@@ -1008,7 +972,6 @@
       let okFeeds = 0;
       let liveArticles = [];
 
-      // 2. Aggiornamento progressivo mano a mano che ogni feed risponde
       await Promise.allSettled(
         tasks.map(async ({ url, cat }) => {
           try {
@@ -1032,7 +995,6 @@
         })
       );
 
-      // 3. Salva la nuova cache e nascondi la barra
       if (liveArticles.length > 0) {
         localStorage.setItem(STORAGE_KEY_CACHE, JSON.stringify(articles));
         statusText.textContent = `Aggiornati ${articles.length} articoli unici da ${okFeeds}/${tasks.length} sorgenti RSS.`;
@@ -1080,12 +1042,12 @@
       const filtered = articles.filter(art => {
         const matchesCat = currentFilter === 'all' || art.category === currentFilter;
         const matchesSource = currentSource === 'all' || art.source === currentSource;
-        const q = searchQuery.toLowerCase();
-        const matchesSearch = !q ||
+        const q = currentKeyword.toLowerCase();
+        const matchesKeyword = !q ||
           art.title.toLowerCase().includes(q) ||
           art.summary.toLowerCase().includes(q) ||
           art.source.toLowerCase().includes(q);
-        return matchesCat && matchesSource && matchesSearch;
+        return matchesCat && matchesSource && matchesKeyword;
       });
 
       if (filtered.length === 0) {
@@ -1111,13 +1073,16 @@
       `).join('');
     }
 
-    // Eventi filtri categoria
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentFilter = btn.dataset.cat;
         currentSource = 'all';
+        currentKeyword = '';
+
+        document.querySelectorAll('.town-chip').forEach(c => c.classList.toggle('active', c.dataset.town === ''));
+        document.querySelectorAll('.monza-topic-btn').forEach(b => b.classList.toggle('active', b.dataset.keyword === ''));
 
         const monzaHub = document.getElementById('monzaHub');
         const townsBar = document.getElementById('townsBar');
@@ -1134,15 +1099,12 @@
       });
     });
 
-    // Filtro rapido comuni della Brianza
     document.querySelectorAll('.town-chip').forEach(chip => {
       chip.addEventListener('click', () => {
         document.querySelectorAll('.town-chip').forEach(c => c.classList.remove('active'));
         chip.classList.add('active');
-        const town = chip.dataset.town;
-        searchQuery = town;
-        document.getElementById('searchInput').value = town;
-        if (town && currentFilter !== 'brianza' && currentFilter !== 'all') {
+        currentKeyword = chip.dataset.town;
+        if (currentKeyword && currentFilter !== 'brianza' && currentFilter !== 'all') {
           document.querySelector('.filter-btn[data-cat="brianza"]').click();
         } else {
           renderArticles();
@@ -1150,14 +1112,11 @@
       });
     });
 
-    // Filtri tematici rapidi dentro AC Monza
     document.querySelectorAll('.monza-topic-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.monza-topic-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const kw = btn.dataset.keyword;
-        searchQuery = kw;
-        document.getElementById('searchInput').value = kw;
+        currentKeyword = btn.dataset.keyword;
         renderArticles();
       });
     });
@@ -1167,20 +1126,8 @@
       renderArticles();
     });
 
-    document.getElementById('searchInput').addEventListener('input', e => {
-      searchQuery = e.target.value;
-      document.querySelectorAll('.town-chip').forEach(c => {
-        c.classList.toggle('active', c.dataset.town.toLowerCase() === searchQuery.trim().toLowerCase());
-      });
-      document.querySelectorAll('.monza-topic-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.keyword.toLowerCase() === searchQuery.trim().toLowerCase());
-      });
-      renderArticles();
-    });
-
     document.getElementById('refreshBtn').addEventListener('click', loadAllFeeds);
 
-    // Modale impostazioni multi-RSS
     const modal = document.getElementById('settingsModal');
     document.getElementById('settingsBtn').addEventListener('click', () => {
       document.getElementById('rssAcMonza').value = (feeds.acmonza || []).join('\n');
@@ -1218,252 +1165,250 @@
       loadAllFeeds();
     });
 
-    // Avvio automatico all'apertura della pagina
-    loadAllFeeds();
-    
     async function loadMonzaFootballData() {
-  const box = document.getElementById('monzaLiveBox');
-  if (!box) return;
-  try {
-    const res = await fetch('./data/monza.json?t=' + Date.now());
-    if (!res.ok) throw new Error('File non ancora generato');
-    const data = await res.json();
+      const box = document.getElementById('monzaLiveBox');
+      if (!box) return;
+      try {
+        const res = await fetch('./data/monza.json?t=' + Date.now());
+        if (!res.ok) throw new Error('File non ancora generato');
+        const data = await res.json();
 
-    const totalTable = (data.standingsByType && data.standingsByType.TOTAL) || data.standings || [];
-    const homeTable = (data.standingsByType && data.standingsByType.HOME) || [];
-    const awayTable = (data.standingsByType && data.standingsByType.AWAY) || [];
+        const totalTable = (data.standingsByType && data.standingsByType.TOTAL) || data.standings || [];
+        const homeTable = (data.standingsByType && data.standingsByType.HOME) || [];
+        const awayTable = (data.standingsByType && data.standingsByType.AWAY) || [];
 
-    const hasDistinctHome = homeTable.length > 0 && JSON.stringify(homeTable) !== JSON.stringify(totalTable);
-    const hasDistinctAway = awayTable.length > 0 && JSON.stringify(awayTable) !== JSON.stringify(totalTable);
+        const hasDistinctHome = homeTable.length > 0 && JSON.stringify(homeTable) !== JSON.stringify(totalTable);
+        const hasDistinctAway = awayTable.length > 0 && JSON.stringify(awayTable) !== JSON.stringify(totalTable);
 
-    const matches = (data.matches || []).slice().sort((a, b) => {
-      const mdA = a.matchday ?? 999;
-      const mdB = b.matchday ?? 999;
-      if (mdA !== mdB) return mdA - mdB;
-      return (a.date || '').localeCompare(b.date || '');
-    });
-
-    const scorers = (data.scorers || []).filter(s => s && s.name && typeof s.goals === 'number');
-    const formList = Array.isArray(data.form) ? data.form.filter(f => ['V', 'N', 'P'].includes(f)) : [];
-
-    const monzaRow = totalTable.find(r => r.isMonza);
-    const liveMatch = matches.find(m => ['IN_PLAY', 'PAUSED', 'LIVE'].includes(m.status));
-    const finished = matches.filter(m => m.status === 'FINISHED' && m.homeScore !== null && m.awayScore !== null);
-    const upcoming = matches.filter(m => !['FINISHED', 'CANCELLED', 'POSTPONED', 'IN_PLAY', 'PAUSED', 'LIVE'].includes(m.status));
-    const lastMatch = finished.length ? finished[finished.length - 1] : null;
-    const nextMatch = upcoming.length ? upcoming[0] : null;
-
-    const formatMatchDate = (iso) => {
-      if (!iso) return '';
-      const d = new Date(iso);
-      if (isNaN(d.getTime())) return '';
-      return d.toLocaleString('it-IT', {
-        weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
-      });
-    };
-
-    const renderTable = (rows) => {
-      if (!rows || !rows.length) return '';
-      return `
-        <table style="width:100%; border-collapse:collapse; font-size:0.82rem;">
-          <thead>
-            <tr style="border-bottom:1px solid var(--border); text-align:left;">
-              <th style="padding:6px;">#</th>
-              <th style="padding:6px;">Squadra</th>
-              <th style="padding:6px;">PT</th>
-              <th style="padding:6px;">G</th>
-              <th style="padding:6px;">V</th>
-              <th style="padding:6px;">N</th>
-              <th style="padding:6px;">P</th>
-              <th style="padding:6px;">GF</th>
-              <th style="padding:6px;">GS</th>
-              <th style="padding:6px;">DR</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rows.map(r => `
-              <tr style="border-bottom:1px solid var(--border); ${r.isMonza ? 'background:var(--accent-monza-bg); font-weight:700;' : ''}">
-                <td style="padding:6px;">${r.pos ?? '-'}</td>
-                <td style="padding:6px;">${r.team}</td>
-                <td style="padding:6px;"><strong>${r.pt ?? '-'}</strong></td>
-                <td style="padding:6px;">${r.g ?? '-'}</td>
-                <td style="padding:6px;">${r.v ?? '-'}</td>
-                <td style="padding:6px;">${r.n ?? '-'}</td>
-                <td style="padding:6px;">${r.p ?? '-'}</td>
-                <td style="padding:6px;">${r.gf ?? '-'}</td>
-                <td style="padding:6px;">${r.gs ?? '-'}</td>
-                <td style="padding:6px;">${typeof r.dr === 'number' ? (r.dr > 0 ? '+' + r.dr : r.dr) : '-'}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>`;
-    };
-
-    const renderScorers = () => {
-      if (!scorers.length) return '';
-      return `
-        <table style="width:100%; border-collapse:collapse; font-size:0.82rem;">
-          <thead>
-            <tr style="border-bottom:1px solid var(--border); text-align:left;">
-              <th style="padding:6px;">#</th>
-              <th style="padding:6px;">Giocatore</th>
-              <th style="padding:6px;">Squadra</th>
-              <th style="padding:6px;">Gol</th>
-              <th style="padding:6px;">Rig.</th>
-              <th style="padding:6px;">Assist</th>
-              <th style="padding:6px;">Pres.</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${scorers.map((s, i) => `
-              <tr style="border-bottom:1px solid var(--border); ${s.isMonza ? 'background:var(--accent-monza-bg); font-weight:700;' : ''}">
-                <td style="padding:6px;">${i + 1}</td>
-                <td style="padding:6px;">${s.name}</td>
-                <td style="padding:6px;">${s.team}</td>
-                <td style="padding:6px;"><strong>${s.goals}</strong></td>
-                <td style="padding:6px;">${s.penalties}</td>
-                <td style="padding:6px;">${s.assists}</td>
-                <td style="padding:6px;">${s.played}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>`;
-    };
-
-    const statusBadge = (status) => {
-      if (['IN_PLAY', 'PAUSED', 'LIVE'].includes(status)) {
-        return `<span style="background:#d90429;color:#fff;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;">● LIVE</span>`;
-      }
-      if (status === 'FINISHED') {
-        return `<span style="background:var(--bg-subtle);color:var(--text-muted);padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:600;">FT</span>`;
-      }
-      return `<span style="background:var(--accent-lombardia-bg);color:var(--accent-lombardia);padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:600;">IN PROGRAMMA</span>`;
-    };
-
-    const renderMatchesList = () => {
-      if (!matches.length) return '';
-      return `
-        <div style="display:grid; gap:8px;">
-          ${matches.map(m => {
-            const isLive = ['IN_PLAY', 'PAUSED', 'LIVE'].includes(m.status);
-            const isFin = m.status === 'FINISHED' && m.homeScore !== null && m.awayScore !== null;
-            const dt = formatMatchDate(m.date);
-            return `
-              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:${isLive ? 'var(--accent-monza-bg)' : 'var(--bg-page)'};font-size:0.83rem;">
-                <div>
-                  ${m.matchday ? `<span style="font-weight:700;color:var(--text-muted);margin-right:8px;">${m.matchday}ª</span>` : ''}
-                  <strong>${m.home}</strong>
-                  ${isFin || isLive ? `<strong>${m.homeScore ?? 0} – ${m.awayScore ?? 0}</strong>` : 'vs'}
-                  <strong>${m.away}</strong>
-                  ${isFin && m.htHome !== null && m.htAway !== null ? `<span style="color:var(--text-muted);font-size:0.76rem;margin-left:6px;">(PT ${m.htHome}-${m.htAway})</span>` : ''}
-                  ${m.referee ? `<span style="color:var(--text-muted);font-size:0.76rem;margin-left:8px;">• Arb. ${m.referee}</span>` : ''}
-                </div>
-                <div style="display:flex;align-items:center;gap:8px;">
-                  ${statusBadge(m.status)}
-                  ${dt ? `<span style="color:var(--text-muted);font-size:0.78rem;">${dt}</span>` : ''}
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>`;
-    };
-
-    const kpiCards = [];
-    if (monzaRow) {
-      kpiCards.push(`
-        <div style="padding:12px;border-radius:12px;background:var(--bg-subtle);">
-          <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Posizione &amp; Media</div>
-          <div style="font-size:1.15rem;font-weight:800;color:var(--accent-monza);margin-top:4px;">${monzaRow.pos}° posto • ${monzaRow.pt} pt</div>
-          <div style="font-size:0.8rem;color:var(--text-muted);">${monzaRow.g}G: ${monzaRow.v}V ${monzaRow.n}N ${monzaRow.p}P • GF ${monzaRow.gf ?? '-'} / GS ${monzaRow.gs ?? '-'}</div>
-        </div>
-      `);
-    }
-    if (formList.length > 0) {
-      const formBadges = formList.map(f => {
-        const color = f === 'V' ? '#059669' : f === 'N' ? '#d97706' : '#d90429';
-        return `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:${color};color:#fff;font-size:0.72rem;font-weight:700;">${f}</span>`;
-      }).join(' ');
-      kpiCards.push(`
-        <div style="padding:12px;border-radius:12px;background:var(--bg-subtle);">
-          <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Forma (ultime ${formList.length})</div>
-          <div style="display:flex;gap:5px;margin-top:7px;">${formBadges}</div>
-        </div>
-      `);
-    }
-    if (nextMatch) {
-      const nextDt = formatMatchDate(nextMatch.date);
-      kpiCards.push(`
-        <div style="padding:12px;border-radius:12px;background:var(--bg-subtle);">
-          <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Prossimo Match</div>
-          <div style="font-size:0.92rem;font-weight:700;margin-top:4px;">${nextMatch.home} – ${nextMatch.away}</div>
-          <div style="font-size:0.78rem;color:var(--text-muted);">${nextMatch.matchday ? nextMatch.matchday + 'ª giorn.' : ''}${nextDt ? (nextMatch.matchday ? ' • ' : '') + nextDt : ''}</div>
-        </div>
-      `);
-    }
-    if (lastMatch) {
-      kpiCards.push(`
-        <div style="padding:12px;border-radius:12px;background:var(--bg-subtle);">
-          <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Ultima Gara</div>
-          <div style="font-size:0.92rem;font-weight:700;margin-top:4px;">${lastMatch.home} ${lastMatch.homeScore} – ${lastMatch.awayScore} ${lastMatch.away}</div>
-          <div style="font-size:0.78rem;color:var(--text-muted);">${lastMatch.matchday ? lastMatch.matchday + 'ª giorn.' : ''}${lastMatch.htHome !== null && lastMatch.htAway !== null ? ` • PT ${lastMatch.htHome}-${lastMatch.htAway}` : ''}</div>
-        </div>
-      `);
-    }
-
-    const tabs = [];
-    if (totalTable.length > 0) tabs.push({ id: 'total', label: 'Classifica', render: () => renderTable(totalTable) });
-    if (hasDistinctHome) tabs.push({ id: 'home', label: 'In Casa', render: () => renderTable(homeTable) });
-    if (hasDistinctAway) tabs.push({ id: 'away', label: 'In Trasferta', render: () => renderTable(awayTable) });
-    if (matches.length > 0) tabs.push({ id: 'matches', label: 'Calendario & Risultati', render: () => renderMatchesList() });
-    if (scorers.length > 0) tabs.push({ id: 'scorers', label: 'Marcatori', render: () => renderScorers() });
-
-    const defaultTab = tabs[0] || null;
-
-    box.innerHTML = `
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
-        <strong>🏆 Serie A &amp; AC Monza</strong>
-        ${data.updatedAt ? `<span style="font-size:0.78rem;color:var(--text-muted);">Aggiornato al ${data.updatedAt}</span>` : ''}
-      </div>
-
-      ${liveMatch ? `
-        <div style="margin-bottom:14px;padding:12px 14px;border-radius:12px;background:#d90429;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-          <div><strong>● PARTITA IN CORSO${liveMatch.matchday ? ` (${liveMatch.matchday}ª giornata)` : ''}</strong></div>
-          <div style="font-size:1.05rem;font-weight:800;">${liveMatch.home} ${liveMatch.homeScore ?? 0} – ${liveMatch.awayScore ?? 0} ${liveMatch.away}</div>
-          ${liveMatch.htHome !== null && liveMatch.htAway !== null ? `<span style="font-size:0.8rem;opacity:0.9;">PT: ${liveMatch.htHome}-${liveMatch.htAway}</span>` : ''}
-        </div>
-      ` : ''}
-
-      ${kpiCards.length ? `
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:16px;">
-          ${kpiCards.join('')}
-        </div>
-      ` : ''}
-
-      ${tabs.length ? `
-        <div id="monzaSubTabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
-          ${tabs.map((t, idx) => `<button class="monza-topic-btn ${idx === 0 ? 'active' : ''}" data-tab="${t.id}">${t.label}</button>`).join('')}
-        </div>
-        <div id="monzaTabContent" style="overflow-x:auto;">${defaultTab.render()}</div>
-      ` : ''}
-    `;
-
-    if (tabs.length) {
-      const tabContent = box.querySelector('#monzaTabContent');
-      box.querySelectorAll('#monzaSubTabs button').forEach(btn => {
-        btn.addEventListener('click', () => {
-          box.querySelectorAll('#monzaSubTabs button').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const chosen = tabs.find(t => t.id === btn.dataset.tab);
-          if (chosen) tabContent.innerHTML = chosen.render();
+        const matches = (data.matches || []).slice().sort((a, b) => {
+          const mdA = a.matchday ?? 999;
+          const mdB = b.matchday ?? 999;
+          if (mdA !== mdB) return mdA - mdB;
+          return (a.date || '').localeCompare(b.date || '');
         });
-      });
+
+        const scorers = (data.scorers || []).filter(s => s && s.name && typeof s.goals === 'number');
+        const formList = Array.isArray(data.form) ? data.form.filter(f => ['V', 'N', 'P'].includes(f)) : [];
+
+        const monzaRow = totalTable.find(r => r.isMonza);
+        const liveMatch = matches.find(m => ['IN_PLAY', 'PAUSED', 'LIVE'].includes(m.status));
+        const finished = matches.filter(m => m.status === 'FINISHED' && m.homeScore !== null && m.awayScore !== null);
+        const upcoming = matches.filter(m => !['FINISHED', 'CANCELLED', 'POSTPONED', 'IN_PLAY', 'PAUSED', 'LIVE'].includes(m.status));
+        const lastMatch = finished.length ? finished[finished.length - 1] : null;
+        const nextMatch = upcoming.length ? upcoming[0] : null;
+
+        const formatMatchDate = (iso) => {
+          if (!iso) return '';
+          const d = new Date(iso);
+          if (isNaN(d.getTime())) return '';
+          return d.toLocaleString('it-IT', {
+            weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
+          });
+        };
+
+        const renderTable = (rows) => {
+          if (!rows || !rows.length) return '';
+          return `
+            <table style="width:100%; border-collapse:collapse; font-size:0.82rem;">
+              <thead>
+                <tr style="border-bottom:1px solid var(--border); text-align:left;">
+                  <th style="padding:6px;">#</th>
+                  <th style="padding:6px;">Squadra</th>
+                  <th style="padding:6px;">PT</th>
+                  <th style="padding:6px;">G</th>
+                  <th style="padding:6px;">V</th>
+                  <th style="padding:6px;">N</th>
+                  <th style="padding:6px;">P</th>
+                  <th style="padding:6px;">GF</th>
+                  <th style="padding:6px;">GS</th>
+                  <th style="padding:6px;">DR</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(r => `
+                  <tr style="border-bottom:1px solid var(--border); ${r.isMonza ? 'background:var(--accent-monza-bg); font-weight:700;' : ''}">
+                    <td style="padding:6px;">${r.pos ?? '-'}</td>
+                    <td style="padding:6px;">${r.team}</td>
+                    <td style="padding:6px;"><strong>${r.pt ?? '-'}</strong></td>
+                    <td style="padding:6px;">${r.g ?? '-'}</td>
+                    <td style="padding:6px;">${r.v ?? '-'}</td>
+                    <td style="padding:6px;">${r.n ?? '-'}</td>
+                    <td style="padding:6px;">${r.p ?? '-'}</td>
+                    <td style="padding:6px;">${r.gf ?? '-'}</td>
+                    <td style="padding:6px;">${r.gs ?? '-'}</td>
+                    <td style="padding:6px;">${typeof r.dr === 'number' ? (r.dr > 0 ? '+' + r.dr : r.dr) : '-'}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>`;
+        };
+
+        const renderScorers = () => {
+          if (!scorers.length) return '';
+          return `
+            <table style="width:100%; border-collapse:collapse; font-size:0.82rem;">
+              <thead>
+                <tr style="border-bottom:1px solid var(--border); text-align:left;">
+                  <th style="padding:6px;">#</th>
+                  <th style="padding:6px;">Giocatore</th>
+                  <th style="padding:6px;">Squadra</th>
+                  <th style="padding:6px;">Gol</th>
+                  <th style="padding:6px;">Rig.</th>
+                  <th style="padding:6px;">Assist</th>
+                  <th style="padding:6px;">Pres.</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${scorers.map((s, i) => `
+                  <tr style="border-bottom:1px solid var(--border); ${s.isMonza ? 'background:var(--accent-monza-bg); font-weight:700;' : ''}">
+                    <td style="padding:6px;">${i + 1}</td>
+                    <td style="padding:6px;">${s.name}</td>
+                    <td style="padding:6px;">${s.team}</td>
+                    <td style="padding:6px;"><strong>${s.goals}</strong></td>
+                    <td style="padding:6px;">${s.penalties}</td>
+                    <td style="padding:6px;">${s.assists}</td>
+                    <td style="padding:6px;">${s.played}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>`;
+        };
+
+        const statusBadge = (status) => {
+          if (['IN_PLAY', 'PAUSED', 'LIVE'].includes(status)) {
+            return `<span style="background:#d90429;color:#fff;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;">● LIVE</span>`;
+          }
+          if (status === 'FINISHED') {
+            return `<span style="background:var(--bg-subtle);color:var(--text-muted);padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:600;">FT</span>`;
+          }
+          return `<span style="background:var(--accent-lombardia-bg);color:var(--accent-lombardia);padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:600;">IN PROGRAMMA</span>`;
+        };
+
+        const renderMatchesList = () => {
+          if (!matches.length) return '';
+          return `
+            <div style="display:grid; gap:8px;">
+              ${matches.map(m => {
+                const isLive = ['IN_PLAY', 'PAUSED', 'LIVE'].includes(m.status);
+                const isFin = m.status === 'FINISHED' && m.homeScore !== null && m.awayScore !== null;
+                const dt = formatMatchDate(m.date);
+                return `
+                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:${isLive ? 'var(--accent-monza-bg)' : 'var(--bg-page)'};font-size:0.83rem;">
+                    <div>
+                      ${m.matchday ? `<span style="font-weight:700;color:var(--text-muted);margin-right:8px;">${m.matchday}ª</span>` : ''}
+                      <strong>${m.home}</strong>
+                      ${isFin || isLive ? `<strong>${m.homeScore ?? 0} – ${m.awayScore ?? 0}</strong>` : 'vs'}
+                      <strong>${m.away}</strong>
+                      ${isFin && m.htHome !== null && m.htAway !== null ? `<span style="color:var(--text-muted);font-size:0.76rem;margin-left:6px;">(PT ${m.htHome}-${m.htAway})</span>` : ''}
+                      ${m.referee ? `<span style="color:var(--text-muted);font-size:0.76rem;margin-left:8px;">• Arb. ${m.referee}</span>` : ''}
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      ${statusBadge(m.status)}
+                      ${dt ? `<span style="color:var(--text-muted);font-size:0.78rem;">${dt}</span>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>`;
+        };
+
+        const kpiCards = [];
+        if (monzaRow) {
+          kpiCards.push(`
+            <div style="padding:12px;border-radius:12px;background:var(--bg-subtle);">
+              <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Posizione &amp; Media</div>
+              <div style="font-size:1.15rem;font-weight:800;color:var(--accent-monza);margin-top:4px;">${monzaRow.pos}° posto • ${monzaRow.pt} pt</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);">${monzaRow.g}G: ${monzaRow.v}V ${monzaRow.n}N ${monzaRow.p}P • GF ${monzaRow.gf ?? '-'} / GS ${monzaRow.gs ?? '-'}</div>
+            </div>
+          `);
+        }
+        if (formList.length > 0) {
+          const formBadges = formList.map(f => {
+            const color = f === 'V' ? '#059669' : f === 'N' ? '#d97706' : '#d90429';
+            return `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:${color};color:#fff;font-size:0.72rem;font-weight:700;">${f}</span>`;
+          }).join(' ');
+          kpiCards.push(`
+            <div style="padding:12px;border-radius:12px;background:var(--bg-subtle);">
+              <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Forma (ultime ${formList.length})</div>
+              <div style="display:flex;gap:5px;margin-top:7px;">${formBadges}</div>
+            </div>
+          `);
+        }
+        if (nextMatch) {
+          const nextDt = formatMatchDate(nextMatch.date);
+          kpiCards.push(`
+            <div style="padding:12px;border-radius:12px;background:var(--bg-subtle);">
+              <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Prossimo Match</div>
+              <div style="font-size:0.92rem;font-weight:700;margin-top:4px;">${nextMatch.home} – ${nextMatch.away}</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">${nextMatch.matchday ? nextMatch.matchday + 'ª giorn.' : ''}${nextDt ? (nextMatch.matchday ? ' • ' : '') + nextDt : ''}</div>
+            </div>
+          `);
+        }
+        if (lastMatch) {
+          kpiCards.push(`
+            <div style="padding:12px;border-radius:12px;background:var(--bg-subtle);">
+              <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Ultima Gara</div>
+              <div style="font-size:0.92rem;font-weight:700;margin-top:4px;">${lastMatch.home} ${lastMatch.homeScore} – ${lastMatch.awayScore} ${lastMatch.away}</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">${lastMatch.matchday ? lastMatch.matchday + 'ª giorn.' : ''}${lastMatch.htHome !== null && lastMatch.htAway !== null ? ` • PT ${lastMatch.htHome}-${lastMatch.htAway}` : ''}</div>
+            </div>
+          `);
+        }
+
+        const tabs = [];
+        if (totalTable.length > 0) tabs.push({ id: 'total', label: 'Classifica', render: () => renderTable(totalTable) });
+        if (hasDistinctHome) tabs.push({ id: 'home', label: 'In Casa', render: () => renderTable(homeTable) });
+        if (hasDistinctAway) tabs.push({ id: 'away', label: 'In Trasferta', render: () => renderTable(awayTable) });
+        if (matches.length > 0) tabs.push({ id: 'matches', label: 'Calendario & Risultati', render: () => renderMatchesList() });
+        if (scorers.length > 0) tabs.push({ id: 'scorers', label: 'Marcatori', render: () => renderScorers() });
+
+        const defaultTab = tabs[0] || null;
+
+        box.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+            <strong>🏆 Serie A &amp; AC Monza</strong>
+            ${data.updatedAt ? `<span style="font-size:0.78rem;color:var(--text-muted);">Aggiornato al ${data.updatedAt}</span>` : ''}
+          </div>
+
+          ${liveMatch ? `
+            <div style="margin-bottom:14px;padding:12px 14px;border-radius:12px;background:#d90429;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+              <div><strong>● PARTITA IN CORSO${liveMatch.matchday ? ` (${liveMatch.matchday}ª giornata)` : ''}</strong></div>
+              <div style="font-size:1.05rem;font-weight:800;">${liveMatch.home} ${liveMatch.homeScore ?? 0} – ${liveMatch.awayScore ?? 0} ${liveMatch.away}</div>
+              ${liveMatch.htHome !== null && liveMatch.htAway !== null ? `<span style="font-size:0.8rem;opacity:0.9;">PT: ${liveMatch.htHome}-${liveMatch.htAway}</span>` : ''}
+            </div>
+          ` : ''}
+
+          ${kpiCards.length ? `
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:16px;">
+              ${kpiCards.join('')}
+            </div>
+          ` : ''}
+
+          ${tabs.length ? `
+            <div id="monzaSubTabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+              ${tabs.map((t, idx) => `<button class="monza-topic-btn ${idx === 0 ? 'active' : ''}" data-tab="${t.id}">${t.label}</button>`).join('')}
+            </div>
+            <div id="monzaTabContent" style="overflow-x:auto;">${defaultTab.render()}</div>
+          ` : ''}
+        `;
+
+        if (tabs.length) {
+          const tabContent = box.querySelector('#monzaTabContent');
+          box.querySelectorAll('#monzaSubTabs button').forEach(btn => {
+            btn.addEventListener('click', () => {
+              box.querySelectorAll('#monzaSubTabs button').forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+              const chosen = tabs.find(t => t.id === btn.dataset.tab);
+              if (chosen) tabContent.innerHTML = chosen.render();
+            });
+          });
+        }
+      } catch (e) {
+        box.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted);">Dati football-data.org non ancora generati: lancia il workflow da GitHub Actions dopo aver impostato il secret <code>FOOTBALL_DATA_API_KEY</code>.</p>`;
+      }
     }
-  } catch (e) {
-    box.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted);">Dati football-data.org non ancora generati: lancia il workflow da GitHub Actions dopo aver impostato il secret <code>FOOTBALL_DATA_API_KEY</code>.</p>`;
-  }
-}
-loadMonzaFootballData();
+
+    loadAllFeeds();
+    loadMonzaFootballData();
   </script>
-<!-- AUTO_BUILD: 17/12/2026 alle 11:43 -->
 </body>
 </html>
