@@ -733,6 +733,10 @@
         <button class="monza-topic-btn" data-keyword="mercato">Calciomercato</button>
         <button class="monza-topic-btn" data-keyword="conferenza">Conferenze &amp; Mister</button>
       </div>
+
+      <div id="monzaLiveBox" style="margin-top:16px; background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:16px; overflow-x:auto;">
+  <p style="font-size:0.85rem; color:var(--text-muted);">Caricamento classifica e partite AC Monza...</p>
+</div>
     </section>
 
     <div class="status-bar">
@@ -1216,6 +1220,54 @@
 
     // Avvio automatico all'apertura della pagina
     loadAllFeeds();
+    
+    async function loadMonzaFootballData() {
+  const box = document.getElementById('monzaLiveBox');
+  if (!box) return;
+  try {
+    const res = await fetch('./data/monza.json?t=' + Date.now());
+    if (!res.ok) throw new Error('File non ancora generato');
+    const data = await res.json();
+
+    const monzaRow = (data.standings || []).find(r => r.isMonza);
+    const finished = (data.matches || []).filter(m => m.status === 'FINISHED');
+    const upcoming = (data.matches || []).filter(m => m.status !== 'FINISHED').slice(0, 3);
+    const lastMatch = finished[finished.length - 1];
+
+    box.innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:12px;">
+        <strong>🏆 Serie A — Dati aggiornati al ${data.updatedAt}</strong>
+        ${monzaRow ? `<span style="color:var(--accent-monza); font-weight:700;">Monza: ${monzaRow.pos}° posto • ${monzaRow.pt} pt (${monzaRow.g}G: ${monzaRow.v}V ${monzaRow.n}N ${monzaRow.p}P)</span>` : ''}
+      </div>
+      ${lastMatch ? `<p style="font-size:0.86rem; margin-bottom:10px;"><strong>Ultima gara (${lastMatch.matchday}ª):</strong> ${lastMatch.home} ${lastMatch.homeScore} – ${lastMatch.awayScore} ${lastMatch.away}</p>` : ''}
+      ${upcoming.length ? `<p style="font-size:0.86rem; margin-bottom:12px;"><strong>Prossime:</strong> ${upcoming.map(u => `${u.matchday}ª ${u.home}-${u.away} (${new Date(u.date).toLocaleDateString('it-IT', { day:'2-digit', month:'2-digit' })})`).join(' • ')}</p>` : ''}
+      <table style="width:100%; border-collapse:collapse; font-size:0.82rem;">
+        <thead>
+          <tr style="border-bottom:1px solid var(--border); text-align:left;">
+            <th style="padding:6px;">#</th><th style="padding:6px;">Squadra</th><th style="padding:6px;">PT</th><th style="padding:6px;">G</th><th style="padding:6px;">V</th><th style="padding:6px;">N</th><th style="padding:6px;">P</th><th style="padding:6px;">DR</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${(data.standings || []).map(r => `
+            <tr style="border-bottom:1px solid var(--border); ${r.isMonza ? 'background:var(--accent-monza-bg); font-weight:700;' : ''}">
+              <td style="padding:6px;">${r.pos}</td>
+              <td style="padding:6px;">${r.team}</td>
+              <td style="padding:6px;"><strong>${r.pt}</strong></td>
+              <td style="padding:6px;">${r.g}</td>
+              <td style="padding:6px;">${r.v}</td>
+              <td style="padding:6px;">${r.n}</td>
+              <td style="padding:6px;">${r.p}</td>
+              <td style="padding:6px;">${r.dr > 0 ? '+' + r.dr : r.dr}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  } catch (e) {
+    box.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted);">Dati football-data.org non ancora generati: lancia il workflow da GitHub Actions dopo aver impostato il secret <code>FOOTBALL_DATA_API_KEY</code>.</p>`;
+  }
+}
+loadMonzaFootballData();
   </script>
 </body>
 </html>
