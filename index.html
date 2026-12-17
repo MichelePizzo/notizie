@@ -413,13 +413,55 @@
       background: var(--bg-subtle);
       padding: 10px 14px;
       border-radius: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
     }
+
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 4px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .progress-wrap.active {
+      display: block;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-brianza);
+      transition: width 0.25s ease;
+    }
+
+    /* Skeleton Loader */
+    .skeleton {
+      background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--border) 50%, var(--bg-subtle) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 6px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .skel-badge { width: 70px; height: 20px; border-radius: 999px; }
+    .skel-time { width: 55px; height: 14px; }
+    .skel-title { width: 92%; height: 20px; margin: 12px 0 6px; }
+    .skel-title.short { width: 65%; margin-bottom: 12px; }
+    .skel-line { width: 100%; height: 13px; margin-bottom: 7px; }
+    .skel-line.short { width: 75%; }
 
     /* News Grid */
     .grid {
@@ -698,6 +740,10 @@
       <span id="lastUpdated"></span>
     </div>
 
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
     <main class="grid" id="newsGrid"></main>
   </div>
 
@@ -835,11 +881,41 @@
       return date.toLocaleDateString('it-IT', { day: '2-digit', month: 'short' });
     }
 
+    function showSkeletons(count = 6) {
+      const grid = document.getElementById('newsGrid');
+      grid.innerHTML = Array.from({ length: count }).map(() => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="skeleton skel-badge"></div>
+              <div class="skeleton skel-time"></div>
+            </div>
+            <div class="skeleton skel-title"></div>
+            <div class="skeleton skel-title short"></div>
+            <div class="skeleton skel-line"></div>
+            <div class="skeleton skel-line"></div>
+            <div class="skeleton skel-line short"></div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    async function fetchWithTimeout(url, ms = 5000) {
+      const controller = new AbortController();
+      const id = setTimeout(() => controller.abort(), ms);
+      try {
+        return await fetch(url, { signal: controller.signal });
+      } finally {
+        clearTimeout(id);
+      }
+    }
+
     async function fetchSingleFeed(url, category) {
       const limit = (category === 'brianza' || category === 'acmonza') ? 8 : 7;
 
+      // Tentativo 1: rss2json (timeout 5s)
       try {
-        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(url)}`);
+        const res = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(url)}`, 5000);
         if (res.ok) {
           const data = await res.json();
           if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
@@ -848,7 +924,7 @@
               const { cleanTitle, cleanSource } = extractCleanSource(rawTitle, data.feed?.title, category);
               return {
                 title: cleanTitle,
-                summary: stripHtml(item.description || item.content) || 'Clicca per leggere l’articolo completo sulla testata originale.',
+                summary: stripHtml(item.description || item.content) || 'Clicca per leggere l’articolo completo.',
                 link: item.link,
                 pubDate: item.pubDate,
                 source: cleanSource,
@@ -857,9 +933,10 @@
             });
           }
         }
-      } catch (e) { /* fallback XML */ }
+      } catch (e) { /* passa al fallback */ }
 
-      const proxyRes = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
+      // Tentativo 2: allorigins (timeout 5s)
+      const proxyRes = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`, 5000);
       if (!proxyRes.ok) throw new Error('Proxy non raggiungibile');
       const proxyData = await proxyRes.json();
       const xml = new DOMParser().parseFromString(proxyData.contents, 'text/xml');
@@ -872,7 +949,7 @@
         const { cleanTitle, cleanSource } = extractCleanSource(rawTitle, explicitSource || channelTitle, category);
         return {
           title: cleanTitle,
-          summary: stripHtml(item.querySelector('description')?.textContent) || 'Clicca per leggere l’articolo completo sulla testata originale.',
+          summary: stripHtml(item.querySelector('description')?.textContent) || 'Clicca per leggere l’articolo completo.',
           link: item.querySelector('link')?.textContent?.trim() || '#',
           pubDate: item.querySelector('pubDate')?.textContent || new Date().toISOString(),
           source: cleanSource,
@@ -899,48 +976,71 @@
 
     async function loadAllFeeds() {
       const statusText = document.getElementById('statusText');
-      statusText.textContent = 'Aggiornamento in parallelo di tutte le fonti RSS (incluso AC Monza)...';
+      const progressWrap = document.getElementById('progressWrap');
+      const progressBar = document.getElementById('progressBar');
+
+      // 1. Mostra subito la cache se presente, altrimenti gli skeleton
+      const cached = JSON.parse(localStorage.getItem(STORAGE_KEY_CACHE) || '[]');
+      if (cached.length > 0 && articles.length === 0) {
+        articles = cached;
+        updateCounts();
+        populateSourceDropdown();
+        renderArticles();
+      } else if (articles.length === 0) {
+        showSkeletons(6);
+      }
 
       const tasks = [];
       ['acmonza', 'brianza', 'lombardia', 'mondo'].forEach(cat => {
         (feeds[cat] || []).forEach(url => {
-          if (url && url.trim()) {
-            tasks.push(fetchSingleFeed(url.trim(), cat));
-          }
+          if (url && url.trim()) tasks.push({ url: url.trim(), cat });
         });
       });
 
-      const results = await Promise.allSettled(tasks);
+      progressWrap.classList.add('active');
+      progressBar.style.width = '5%';
 
-      let loaded = [];
+      let done = 0;
       let okFeeds = 0;
-      results.forEach(r => {
-        if (r.status === 'fulfilled' && r.value.length > 0) {
-          loaded = loaded.concat(r.value);
-          okFeeds++;
-        }
-      });
+      let liveArticles = [];
 
-      if (loaded.length > 0) {
-        loaded.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
-        articles = deduplicateArticles(loaded);
+      // 2. Aggiornamento progressivo mano a mano che ogni feed risponde
+      await Promise.allSettled(
+        tasks.map(async ({ url, cat }) => {
+          try {
+            const items = await fetchSingleFeed(url, cat);
+            if (items.length > 0) {
+              okFeeds++;
+              liveArticles = liveArticles.concat(items);
+              liveArticles.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+              articles = deduplicateArticles(liveArticles);
+              updateCounts();
+              populateSourceDropdown();
+              renderArticles();
+            }
+          } catch (e) { /* feed ignorato se in timeout */ }
+          finally {
+            done++;
+            const pct = Math.round((done / tasks.length) * 100);
+            progressBar.style.width = `${pct}%`;
+            statusText.textContent = `Aggiornamento in corso: ${done}/${tasks.length} fonti (${articles.length} notizie)...`;
+          }
+        })
+      );
+
+      // 3. Salva la nuova cache e nascondi la barra
+      if (liveArticles.length > 0) {
         localStorage.setItem(STORAGE_KEY_CACHE, JSON.stringify(articles));
-        statusText.textContent = `Aggiornati ${articles.length} articoli unici da ${okFeeds}/${tasks.length} sorgenti RSS attive.`;
+        statusText.textContent = `Aggiornati ${articles.length} articoli unici da ${okFeeds}/${tasks.length} sorgenti RSS.`;
+      } else if (cached.length > 0) {
+        statusText.textContent = 'Rete lenta: mostrati gli ultimi articoli salvati in cache.';
       } else {
-        const cached = JSON.parse(localStorage.getItem(STORAGE_KEY_CACHE) || '[]');
-        if (cached.length > 0) {
-          articles = cached;
-          statusText.textContent = 'Connessione ai feed lenta: mostrati gli ultimi articoli salvati in cache.';
-        } else {
-          statusText.textContent = 'Impossibile recuperare i feed RSS al momento. Riprova tra poco.';
-        }
+        statusText.textContent = 'Impossibile recuperare i feed RSS al momento. Riprova tra poco.';
       }
 
       document.getElementById('lastUpdated').textContent =
         `Ultimo controllo: ${new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}`;
-      updateCounts();
-      populateSourceDropdown();
-      renderArticles();
+      setTimeout(() => progressWrap.classList.remove('active'), 400);
     }
 
     function updateCounts() {
