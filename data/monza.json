@@ -1,5 +1,5 @@
 {
-  "updatedAt": "17/12/2026 11:32",
+  "updatedAt": "17/12/2026 11:38",
   "standings": [
     {
       "pos": 1,
@@ -12,6 +12,7 @@
       "gf": 34,
       "gs": 13,
       "dr": 21,
+      "form": null,
       "isMonza": false
     },
     {
@@ -25,6 +26,7 @@
       "gf": 43,
       "gs": 24,
       "dr": 19,
+      "form": null,
       "isMonza": false
     },
     {
@@ -38,6 +40,7 @@
       "gf": 31,
       "gs": 15,
       "dr": 16,
+      "form": null,
       "isMonza": false
     },
     {
@@ -51,6 +54,7 @@
       "gf": 41,
       "gs": 14,
       "dr": 27,
+      "form": null,
       "isMonza": false
     },
     {
@@ -64,6 +68,7 @@
       "gf": 25,
       "gs": 13,
       "dr": 12,
+      "form": null,
       "isMonza": false
     },
     {
@@ -77,6 +82,7 @@
       "gf": 35,
       "gs": 26,
       "dr": 9,
+      "form": null,
       "isMonza": false
     },
     {
@@ -90,6 +96,7 @@
       "gf": 24,
       "gs": 17,
       "dr": 7,
+      "form": null,
       "isMonza": false
     },
     {
@@ -103,6 +110,7 @@
       "gf": 19,
       "gs": 17,
       "dr": 2,
+      "form": null,
       "isMonza": false
     },
     {
@@ -116,6 +124,7 @@
       "gf": 28,
       "gs": 27,
       "dr": 1,
+      "form": null,
       "isMonza": false
     },
     {
@@ -129,6 +138,7 @@
       "gf": 20,
       "gs": 16,
       "dr": 4,
+      "form": null,
       "isMonza": false
     },
     {
@@ -142,6 +152,7 @@
       "gf": 15,
       "gs": 25,
       "dr": -10,
+      "form": null,
       "isMonza": false
     },
     {
@@ -155,6 +166,7 @@
       "gf": 11,
       "gs": 21,
       "dr": -10,
+      "form": null,
       "isMonza": false
     },
     {
@@ -168,6 +180,7 @@
       "gf": 21,
       "gs": 25,
       "dr": -4,
+      "form": null,
       "isMonza": false
     },
     {
@@ -181,6 +194,7 @@
       "gf": 24,
       "gs": 30,
       "dr": -6,
+      "form": null,
       "isMonza": true
     },
     {
@@ -194,6 +208,7 @@
       "gf": 14,
       "gs": 28,
       "dr": -14,
+      "form": null,
       "isMonza": false
     },
     {
@@ -207,6 +222,7 @@
       "gf": 20,
       "gs": 31,
       "dr": -11,
+      "form": null,
       "isMonza": false
     },
     {
@@ -220,6 +236,7 @@
       "gf": 18,
       "gs": 33,
       "dr": -15,
+      "form": null,
       "isMonza": false
     },
     {
@@ -233,6 +250,7 @@
       "gf": 11,
       "gs": 26,
       "dr": -15,
+      "form": null,
       "isMonza": false
     },
     {
@@ -246,6 +264,7 @@
       "gf": 10,
       "gs": 26,
       "dr": -16,
+      "form": null,
       "isMonza": false
     },
     {
@@ -259,6 +278,437 @@
       "gf": 16,
       "gs": 33,
       "dr": -17,
+      "form": null,
+      "isMonza": false
+    }
+  ],
+  "standingsByType": {
+    "TOTAL": [
+      {
+        "pos": 1,
+        "team": "Lazio",
+        "pt": 39,
+        "g": 15,
+        "v": 12,
+        "n": 3,
+        "p": 0,
+        "gf": 34,
+        "gs": 13,
+        "dr": 21,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 2,
+        "team": "Inter",
+        "pt": 34,
+        "g": 15,
+        "v": 10,
+        "n": 4,
+        "p": 1,
+        "gf": 43,
+        "gs": 24,
+        "dr": 19,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 3,
+        "team": "Milan",
+        "pt": 34,
+        "g": 15,
+        "v": 10,
+        "n": 4,
+        "p": 1,
+        "gf": 31,
+        "gs": 15,
+        "dr": 16,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 4,
+        "team": "Roma",
+        "pt": 33,
+        "g": 15,
+        "v": 10,
+        "n": 3,
+        "p": 2,
+        "gf": 41,
+        "gs": 14,
+        "dr": 27,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 5,
+        "team": "Como 1907",
+        "pt": 32,
+        "g": 15,
+        "v": 10,
+        "n": 2,
+        "p": 3,
+        "gf": 25,
+        "gs": 13,
+        "dr": 12,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 6,
+        "team": "Frosinone",
+        "pt": 27,
+        "g": 15,
+        "v": 8,
+        "n": 3,
+        "p": 4,
+        "gf": 35,
+        "gs": 26,
+        "dr": 9,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 7,
+        "team": "Juventus",
+        "pt": 24,
+        "g": 15,
+        "v": 7,
+        "n": 3,
+        "p": 5,
+        "gf": 24,
+        "gs": 17,
+        "dr": 7,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 8,
+        "team": "Bologna",
+        "pt": 22,
+        "g": 15,
+        "v": 6,
+        "n": 4,
+        "p": 5,
+        "gf": 19,
+        "gs": 17,
+        "dr": 2,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 9,
+        "team": "Atalanta",
+        "pt": 22,
+        "g": 15,
+        "v": 6,
+        "n": 4,
+        "p": 5,
+        "gf": 28,
+        "gs": 27,
+        "dr": 1,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 10,
+        "team": "Napoli",
+        "pt": 20,
+        "g": 15,
+        "v": 5,
+        "n": 5,
+        "p": 5,
+        "gf": 20,
+        "gs": 16,
+        "dr": 4,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 11,
+        "team": "Genoa",
+        "pt": 17,
+        "g": 15,
+        "v": 5,
+        "n": 2,
+        "p": 8,
+        "gf": 15,
+        "gs": 25,
+        "dr": -10,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 12,
+        "team": "Cagliari",
+        "pt": 17,
+        "g": 15,
+        "v": 5,
+        "n": 2,
+        "p": 8,
+        "gf": 11,
+        "gs": 21,
+        "dr": -10,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 13,
+        "team": "Torino",
+        "pt": 16,
+        "g": 15,
+        "v": 4,
+        "n": 4,
+        "p": 7,
+        "gf": 21,
+        "gs": 25,
+        "dr": -4,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 14,
+        "team": "Monza",
+        "pt": 16,
+        "g": 15,
+        "v": 5,
+        "n": 1,
+        "p": 9,
+        "gf": 24,
+        "gs": 30,
+        "dr": -6,
+        "form": null,
+        "isMonza": true
+      },
+      {
+        "pos": 15,
+        "team": "Lecce",
+        "pt": 13,
+        "g": 15,
+        "v": 4,
+        "n": 1,
+        "p": 10,
+        "gf": 14,
+        "gs": 28,
+        "dr": -14,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 16,
+        "team": "Fiorentina",
+        "pt": 12,
+        "g": 15,
+        "v": 3,
+        "n": 3,
+        "p": 9,
+        "gf": 20,
+        "gs": 31,
+        "dr": -11,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 17,
+        "team": "Sassuolo",
+        "pt": 12,
+        "g": 15,
+        "v": 3,
+        "n": 3,
+        "p": 9,
+        "gf": 18,
+        "gs": 33,
+        "dr": -15,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 18,
+        "team": "Parma",
+        "pt": 11,
+        "g": 15,
+        "v": 3,
+        "n": 2,
+        "p": 10,
+        "gf": 11,
+        "gs": 26,
+        "dr": -15,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 19,
+        "team": "Venezia FC",
+        "pt": 11,
+        "g": 15,
+        "v": 3,
+        "n": 2,
+        "p": 10,
+        "gf": 10,
+        "gs": 26,
+        "dr": -16,
+        "form": null,
+        "isMonza": false
+      },
+      {
+        "pos": 20,
+        "team": "Udinese",
+        "pt": 9,
+        "g": 15,
+        "v": 2,
+        "n": 3,
+        "p": 10,
+        "gf": 16,
+        "gs": 33,
+        "dr": -17,
+        "form": null,
+        "isMonza": false
+      }
+    ],
+    "HOME": [],
+    "AWAY": []
+  },
+  "form": [
+    "P",
+    "V",
+    "P",
+    "V",
+    "V"
+  ],
+  "scorers": [
+    {
+      "name": "Donyell Malen",
+      "team": "Roma",
+      "goals": 14,
+      "assists": 3,
+      "penalties": 0,
+      "played": 14,
+      "isMonza": false
+    },
+    {
+      "name": "Gustavo Varela",
+      "team": "Monza",
+      "goals": 12,
+      "assists": 1,
+      "penalties": 3,
+      "played": 14,
+      "isMonza": true
+    },
+    {
+      "name": "Nikola Krstović",
+      "team": "Atalanta",
+      "goals": 10,
+      "assists": 2,
+      "penalties": 0,
+      "played": 15,
+      "isMonza": false
+    },
+    {
+      "name": "Marcus Thuram-Ulien",
+      "team": "Inter",
+      "goals": 9,
+      "assists": 3,
+      "penalties": 0,
+      "played": 15,
+      "isMonza": false
+    },
+    {
+      "name": "Francesco Esposito",
+      "team": "Inter",
+      "goals": 8,
+      "assists": 1,
+      "penalties": 0,
+      "played": 15,
+      "isMonza": false
+    },
+    {
+      "name": "Antonio Raimondo",
+      "team": "Frosinone",
+      "goals": 8,
+      "assists": 0,
+      "penalties": 0,
+      "played": 13,
+      "isMonza": false
+    },
+    {
+      "name": "Anastasios Douvikas",
+      "team": "Como 1907",
+      "goals": 7,
+      "assists": 1,
+      "penalties": 0,
+      "played": 15,
+      "isMonza": false
+    },
+    {
+      "name": "Lautaro Martínez",
+      "team": "Inter",
+      "goals": 7,
+      "assists": 3,
+      "penalties": 0,
+      "played": 10,
+      "isMonza": false
+    },
+    {
+      "name": "Tijjani Noslin",
+      "team": "Lazio",
+      "goals": 7,
+      "assists": 5,
+      "penalties": 0,
+      "played": 15,
+      "isMonza": false
+    },
+    {
+      "name": "Alphadjo Cisse",
+      "team": "Milan",
+      "goals": 6,
+      "assists": 0,
+      "penalties": 0,
+      "played": 15,
+      "isMonza": false
+    },
+    {
+      "name": "Adrien Rabiot",
+      "team": "Milan",
+      "goals": 6,
+      "assists": 6,
+      "penalties": 0,
+      "played": 12,
+      "isMonza": false
+    },
+    {
+      "name": "Che Adams",
+      "team": "Torino",
+      "goals": 6,
+      "assists": 0,
+      "penalties": 0,
+      "played": 13,
+      "isMonza": false
+    },
+    {
+      "name": "Milutin Osmajić",
+      "team": "Genoa",
+      "goals": 6,
+      "assists": 1,
+      "penalties": 0,
+      "played": 14,
+      "isMonza": false
+    },
+    {
+      "name": "Mateo Pellegrino",
+      "team": "Fiorentina",
+      "goals": 6,
+      "assists": 0,
+      "penalties": 0,
+      "played": 15,
+      "isMonza": false
+    },
+    {
+      "name": "Christian Pulisic",
+      "team": "Milan",
+      "goals": 6,
+      "assists": 1,
+      "penalties": 0,
+      "played": 15,
       "isMonza": false
     }
   ],
@@ -269,8 +719,13 @@
       "status": "FINISHED",
       "home": "Inter",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": 4,
-      "awayScore": 1
+      "awayScore": 1,
+      "htHome": 1,
+      "htAway": 1,
+      "winner": "HOME_TEAM",
+      "referee": "Livio Marinelli"
     },
     {
       "matchday": 2,
@@ -278,8 +733,13 @@
       "status": "FINISHED",
       "home": "Monza",
       "away": "Udinese",
+      "homeIsMonza": true,
       "homeScore": 2,
-      "awayScore": 3
+      "awayScore": 3,
+      "htHome": 1,
+      "htAway": 3,
+      "winner": "AWAY_TEAM",
+      "referee": "Claudio Allegretta"
     },
     {
       "matchday": 3,
@@ -287,8 +747,13 @@
       "status": "FINISHED",
       "home": "Parma",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": 1,
-      "awayScore": 1
+      "awayScore": 1,
+      "htHome": 0,
+      "htAway": 1,
+      "winner": "DRAW",
+      "referee": "Federico La Penna"
     },
     {
       "matchday": 4,
@@ -296,8 +761,13 @@
       "status": "FINISHED",
       "home": "Lecce",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": 3,
-      "awayScore": 2
+      "awayScore": 2,
+      "htHome": 3,
+      "htAway": 1,
+      "winner": "HOME_TEAM",
+      "referee": "Valerio Crezzini"
     },
     {
       "matchday": 5,
@@ -305,8 +775,13 @@
       "status": "FINISHED",
       "home": "Monza",
       "away": "Sassuolo",
+      "homeIsMonza": true,
       "homeScore": 2,
-      "awayScore": 1
+      "awayScore": 1,
+      "htHome": 0,
+      "htAway": 0,
+      "winner": "HOME_TEAM",
+      "referee": "Daniele Perenzoni"
     },
     {
       "matchday": 6,
@@ -314,8 +789,13 @@
       "status": "FINISHED",
       "home": "Lazio",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": 3,
-      "awayScore": 1
+      "awayScore": 1,
+      "htHome": 2,
+      "htAway": 0,
+      "winner": "HOME_TEAM",
+      "referee": "Giuseppe Collu"
     },
     {
       "matchday": 7,
@@ -323,8 +803,13 @@
       "status": "FINISHED",
       "home": "Monza",
       "away": "Cagliari",
+      "homeIsMonza": true,
       "homeScore": 4,
-      "awayScore": 0
+      "awayScore": 0,
+      "htHome": 1,
+      "htAway": 0,
+      "winner": "HOME_TEAM",
+      "referee": "Andrea Calzavara"
     },
     {
       "matchday": 8,
@@ -332,8 +817,13 @@
       "status": "FINISHED",
       "home": "Torino",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": 3,
-      "awayScore": 2
+      "awayScore": 2,
+      "htHome": 1,
+      "htAway": 0,
+      "winner": "HOME_TEAM",
+      "referee": "Andrea Zanotti"
     },
     {
       "matchday": 9,
@@ -341,8 +831,13 @@
       "status": "FINISHED",
       "home": "Monza",
       "away": "Napoli",
+      "homeIsMonza": true,
       "homeScore": 1,
-      "awayScore": 4
+      "awayScore": 4,
+      "htHome": 1,
+      "htAway": 1,
+      "winner": "AWAY_TEAM",
+      "referee": "Giovanni Ayroldi"
     },
     {
       "matchday": 10,
@@ -350,8 +845,13 @@
       "status": "FINISHED",
       "home": "Bologna",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": 2,
-      "awayScore": 1
+      "awayScore": 1,
+      "htHome": 1,
+      "htAway": 1,
+      "winner": "HOME_TEAM",
+      "referee": "Andrea Zanotti"
     },
     {
       "matchday": 11,
@@ -359,8 +859,13 @@
       "status": "FINISHED",
       "home": "Monza",
       "away": "Atalanta",
+      "homeIsMonza": true,
       "homeScore": 0,
-      "awayScore": 1
+      "awayScore": 1,
+      "htHome": 0,
+      "htAway": 0,
+      "winner": "AWAY_TEAM",
+      "referee": "Claudio Allegretta"
     },
     {
       "matchday": 12,
@@ -368,8 +873,13 @@
       "status": "FINISHED",
       "home": "Monza",
       "away": "Fiorentina",
+      "homeIsMonza": true,
       "homeScore": 3,
-      "awayScore": 0
+      "awayScore": 0,
+      "htHome": 1,
+      "htAway": 0,
+      "winner": "HOME_TEAM",
+      "referee": "Daniele Doveri"
     },
     {
       "matchday": 13,
@@ -377,8 +887,13 @@
       "status": "FINISHED",
       "home": "Roma",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": 4,
-      "awayScore": 0
+      "awayScore": 0,
+      "htHome": 3,
+      "htAway": 0,
+      "winner": "HOME_TEAM",
+      "referee": "Giuseppe Collu"
     },
     {
       "matchday": 14,
@@ -386,8 +901,13 @@
       "status": "FINISHED",
       "home": "Monza",
       "away": "Como 1907",
+      "homeIsMonza": true,
       "homeScore": 2,
-      "awayScore": 0
+      "awayScore": 0,
+      "htHome": 1,
+      "htAway": 0,
+      "winner": "HOME_TEAM",
+      "referee": "Edoardo Mazzoni"
     },
     {
       "matchday": 15,
@@ -395,8 +915,13 @@
       "status": "FINISHED",
       "home": "Juventus",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": 1,
-      "awayScore": 2
+      "awayScore": 2,
+      "htHome": 1,
+      "htAway": 0,
+      "winner": "AWAY_TEAM",
+      "referee": "Matteo Marchetti"
     },
     {
       "matchday": 16,
@@ -404,8 +929,13 @@
       "status": "TIMED",
       "home": "Venezia FC",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 17,
@@ -413,8 +943,13 @@
       "status": "TIMED",
       "home": "Monza",
       "away": "Milan",
+      "homeIsMonza": true,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 18,
@@ -422,8 +957,13 @@
       "status": "TIMED",
       "home": "Genoa",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 19,
@@ -431,8 +971,13 @@
       "status": "TIMED",
       "home": "Monza",
       "away": "Frosinone",
+      "homeIsMonza": true,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 20,
@@ -440,8 +985,13 @@
       "status": "TIMED",
       "home": "Sassuolo",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 21,
@@ -449,8 +999,13 @@
       "status": "TIMED",
       "home": "Monza",
       "away": "Lazio",
+      "homeIsMonza": true,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 22,
@@ -458,8 +1013,13 @@
       "status": "SCHEDULED",
       "home": "Monza",
       "away": "Roma",
+      "homeIsMonza": true,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 23,
@@ -467,8 +1027,13 @@
       "status": "SCHEDULED",
       "home": "Como 1907",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 24,
@@ -476,8 +1041,13 @@
       "status": "SCHEDULED",
       "home": "Monza",
       "away": "Lecce",
+      "homeIsMonza": true,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 25,
@@ -485,8 +1055,13 @@
       "status": "SCHEDULED",
       "home": "Atalanta",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 26,
@@ -494,8 +1069,13 @@
       "status": "SCHEDULED",
       "home": "Monza",
       "away": "Juventus",
+      "homeIsMonza": true,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 27,
@@ -503,8 +1083,13 @@
       "status": "SCHEDULED",
       "home": "Monza",
       "away": "Genoa",
+      "homeIsMonza": true,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 28,
@@ -512,8 +1097,13 @@
       "status": "SCHEDULED",
       "home": "Frosinone",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 29,
@@ -521,8 +1111,13 @@
       "status": "SCHEDULED",
       "home": "Monza",
       "away": "Bologna",
+      "homeIsMonza": true,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 30,
@@ -530,8 +1125,13 @@
       "status": "SCHEDULED",
       "home": "Milan",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 31,
@@ -539,8 +1139,13 @@
       "status": "SCHEDULED",
       "home": "Udinese",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 32,
@@ -548,8 +1153,13 @@
       "status": "SCHEDULED",
       "home": "Monza",
       "away": "Inter",
+      "homeIsMonza": true,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 33,
@@ -557,8 +1167,13 @@
       "status": "SCHEDULED",
       "home": "Cagliari",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 34,
@@ -566,8 +1181,13 @@
       "status": "SCHEDULED",
       "home": "Monza",
       "away": "Venezia FC",
+      "homeIsMonza": true,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 35,
@@ -575,8 +1195,13 @@
       "status": "SCHEDULED",
       "home": "Napoli",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 36,
@@ -584,8 +1209,13 @@
       "status": "SCHEDULED",
       "home": "Monza",
       "away": "Parma",
+      "homeIsMonza": true,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 37,
@@ -593,8 +1223,13 @@
       "status": "SCHEDULED",
       "home": "Fiorentina",
       "away": "Monza",
+      "homeIsMonza": false,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     },
     {
       "matchday": 38,
@@ -602,8 +1237,13 @@
       "status": "SCHEDULED",
       "home": "Monza",
       "away": "Torino",
+      "homeIsMonza": true,
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "htHome": null,
+      "htAway": null,
+      "winner": null,
+      "referee": null
     }
   ]
 }
