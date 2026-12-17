@@ -1,0 +1,609 @@
+{
+  "updatedAt": "17/12/2026 11:32",
+  "standings": [
+    {
+      "pos": 1,
+      "team": "Lazio",
+      "pt": 39,
+      "g": 15,
+      "v": 12,
+      "n": 3,
+      "p": 0,
+      "gf": 34,
+      "gs": 13,
+      "dr": 21,
+      "isMonza": false
+    },
+    {
+      "pos": 2,
+      "team": "Inter",
+      "pt": 34,
+      "g": 15,
+      "v": 10,
+      "n": 4,
+      "p": 1,
+      "gf": 43,
+      "gs": 24,
+      "dr": 19,
+      "isMonza": false
+    },
+    {
+      "pos": 3,
+      "team": "Milan",
+      "pt": 34,
+      "g": 15,
+      "v": 10,
+      "n": 4,
+      "p": 1,
+      "gf": 31,
+      "gs": 15,
+      "dr": 16,
+      "isMonza": false
+    },
+    {
+      "pos": 4,
+      "team": "Roma",
+      "pt": 33,
+      "g": 15,
+      "v": 10,
+      "n": 3,
+      "p": 2,
+      "gf": 41,
+      "gs": 14,
+      "dr": 27,
+      "isMonza": false
+    },
+    {
+      "pos": 5,
+      "team": "Como 1907",
+      "pt": 32,
+      "g": 15,
+      "v": 10,
+      "n": 2,
+      "p": 3,
+      "gf": 25,
+      "gs": 13,
+      "dr": 12,
+      "isMonza": false
+    },
+    {
+      "pos": 6,
+      "team": "Frosinone",
+      "pt": 27,
+      "g": 15,
+      "v": 8,
+      "n": 3,
+      "p": 4,
+      "gf": 35,
+      "gs": 26,
+      "dr": 9,
+      "isMonza": false
+    },
+    {
+      "pos": 7,
+      "team": "Juventus",
+      "pt": 24,
+      "g": 15,
+      "v": 7,
+      "n": 3,
+      "p": 5,
+      "gf": 24,
+      "gs": 17,
+      "dr": 7,
+      "isMonza": false
+    },
+    {
+      "pos": 8,
+      "team": "Bologna",
+      "pt": 22,
+      "g": 15,
+      "v": 6,
+      "n": 4,
+      "p": 5,
+      "gf": 19,
+      "gs": 17,
+      "dr": 2,
+      "isMonza": false
+    },
+    {
+      "pos": 9,
+      "team": "Atalanta",
+      "pt": 22,
+      "g": 15,
+      "v": 6,
+      "n": 4,
+      "p": 5,
+      "gf": 28,
+      "gs": 27,
+      "dr": 1,
+      "isMonza": false
+    },
+    {
+      "pos": 10,
+      "team": "Napoli",
+      "pt": 20,
+      "g": 15,
+      "v": 5,
+      "n": 5,
+      "p": 5,
+      "gf": 20,
+      "gs": 16,
+      "dr": 4,
+      "isMonza": false
+    },
+    {
+      "pos": 11,
+      "team": "Genoa",
+      "pt": 17,
+      "g": 15,
+      "v": 5,
+      "n": 2,
+      "p": 8,
+      "gf": 15,
+      "gs": 25,
+      "dr": -10,
+      "isMonza": false
+    },
+    {
+      "pos": 12,
+      "team": "Cagliari",
+      "pt": 17,
+      "g": 15,
+      "v": 5,
+      "n": 2,
+      "p": 8,
+      "gf": 11,
+      "gs": 21,
+      "dr": -10,
+      "isMonza": false
+    },
+    {
+      "pos": 13,
+      "team": "Torino",
+      "pt": 16,
+      "g": 15,
+      "v": 4,
+      "n": 4,
+      "p": 7,
+      "gf": 21,
+      "gs": 25,
+      "dr": -4,
+      "isMonza": false
+    },
+    {
+      "pos": 14,
+      "team": "Monza",
+      "pt": 16,
+      "g": 15,
+      "v": 5,
+      "n": 1,
+      "p": 9,
+      "gf": 24,
+      "gs": 30,
+      "dr": -6,
+      "isMonza": true
+    },
+    {
+      "pos": 15,
+      "team": "Lecce",
+      "pt": 13,
+      "g": 15,
+      "v": 4,
+      "n": 1,
+      "p": 10,
+      "gf": 14,
+      "gs": 28,
+      "dr": -14,
+      "isMonza": false
+    },
+    {
+      "pos": 16,
+      "team": "Fiorentina",
+      "pt": 12,
+      "g": 15,
+      "v": 3,
+      "n": 3,
+      "p": 9,
+      "gf": 20,
+      "gs": 31,
+      "dr": -11,
+      "isMonza": false
+    },
+    {
+      "pos": 17,
+      "team": "Sassuolo",
+      "pt": 12,
+      "g": 15,
+      "v": 3,
+      "n": 3,
+      "p": 9,
+      "gf": 18,
+      "gs": 33,
+      "dr": -15,
+      "isMonza": false
+    },
+    {
+      "pos": 18,
+      "team": "Parma",
+      "pt": 11,
+      "g": 15,
+      "v": 3,
+      "n": 2,
+      "p": 10,
+      "gf": 11,
+      "gs": 26,
+      "dr": -15,
+      "isMonza": false
+    },
+    {
+      "pos": 19,
+      "team": "Venezia FC",
+      "pt": 11,
+      "g": 15,
+      "v": 3,
+      "n": 2,
+      "p": 10,
+      "gf": 10,
+      "gs": 26,
+      "dr": -16,
+      "isMonza": false
+    },
+    {
+      "pos": 20,
+      "team": "Udinese",
+      "pt": 9,
+      "g": 15,
+      "v": 2,
+      "n": 3,
+      "p": 10,
+      "gf": 16,
+      "gs": 33,
+      "dr": -17,
+      "isMonza": false
+    }
+  ],
+  "matches": [
+    {
+      "matchday": 1,
+      "date": "2026-08-22T16:30:00Z",
+      "status": "FINISHED",
+      "home": "Inter",
+      "away": "Monza",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "matchday": 2,
+      "date": "2026-08-29T16:30:00Z",
+      "status": "FINISHED",
+      "home": "Monza",
+      "away": "Udinese",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchday": 3,
+      "date": "2026-09-06T13:00:00Z",
+      "status": "FINISHED",
+      "home": "Parma",
+      "away": "Monza",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchday": 4,
+      "date": "2026-09-13T13:00:00Z",
+      "status": "FINISHED",
+      "home": "Lecce",
+      "away": "Monza",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchday": 5,
+      "date": "2026-09-18T18:45:00Z",
+      "status": "FINISHED",
+      "home": "Monza",
+      "away": "Sassuolo",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchday": 6,
+      "date": "2026-10-11T13:00:00Z",
+      "status": "FINISHED",
+      "home": "Lazio",
+      "away": "Monza",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchday": 7,
+      "date": "2026-10-19T16:30:00Z",
+      "status": "FINISHED",
+      "home": "Monza",
+      "away": "Cagliari",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "matchday": 8,
+      "date": "2026-10-23T18:45:00Z",
+      "status": "FINISHED",
+      "home": "Torino",
+      "away": "Monza",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchday": 9,
+      "date": "2026-10-28T19:45:00Z",
+      "status": "FINISHED",
+      "home": "Monza",
+      "away": "Napoli",
+      "homeScore": 1,
+      "awayScore": 4
+    },
+    {
+      "matchday": 10,
+      "date": "2026-10-31T14:00:00Z",
+      "status": "FINISHED",
+      "home": "Bologna",
+      "away": "Monza",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchday": 11,
+      "date": "2026-11-08T14:00:00Z",
+      "status": "FINISHED",
+      "home": "Monza",
+      "away": "Atalanta",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchday": 12,
+      "date": "2026-11-23T19:45:00Z",
+      "status": "FINISHED",
+      "home": "Monza",
+      "away": "Fiorentina",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchday": 13,
+      "date": "2026-11-29T17:00:00Z",
+      "status": "FINISHED",
+      "home": "Roma",
+      "away": "Monza",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "matchday": 14,
+      "date": "2026-12-05T14:00:00Z",
+      "status": "FINISHED",
+      "home": "Monza",
+      "away": "Como 1907",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchday": 15,
+      "date": "2026-12-14T19:45:00Z",
+      "status": "FINISHED",
+      "home": "Juventus",
+      "away": "Monza",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchday": 16,
+      "date": "2026-12-20T14:00:00Z",
+      "status": "TIMED",
+      "home": "Venezia FC",
+      "away": "Monza",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 17,
+      "date": "2027-01-02T19:45:00Z",
+      "status": "TIMED",
+      "home": "Monza",
+      "away": "Milan",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 18,
+      "date": "2027-01-05T17:30:00Z",
+      "status": "TIMED",
+      "home": "Genoa",
+      "away": "Monza",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 19,
+      "date": "2027-01-09T14:00:00Z",
+      "status": "TIMED",
+      "home": "Monza",
+      "away": "Frosinone",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 20,
+      "date": "2027-01-17T14:00:00Z",
+      "status": "TIMED",
+      "home": "Sassuolo",
+      "away": "Monza",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 21,
+      "date": "2027-01-25T19:45:00Z",
+      "status": "TIMED",
+      "home": "Monza",
+      "away": "Lazio",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 22,
+      "date": "2027-01-31T00:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Monza",
+      "away": "Roma",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 23,
+      "date": "2027-02-07T00:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Como 1907",
+      "away": "Monza",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 24,
+      "date": "2027-02-14T00:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Monza",
+      "away": "Lecce",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 25,
+      "date": "2027-02-21T00:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Atalanta",
+      "away": "Monza",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 26,
+      "date": "2027-02-28T00:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Monza",
+      "away": "Juventus",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 27,
+      "date": "2027-03-07T00:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Monza",
+      "away": "Genoa",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 28,
+      "date": "2027-03-14T00:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Frosinone",
+      "away": "Monza",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 29,
+      "date": "2027-03-21T00:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Monza",
+      "away": "Bologna",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 30,
+      "date": "2027-04-04T00:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Milan",
+      "away": "Monza",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 31,
+      "date": "2027-04-11T00:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Udinese",
+      "away": "Monza",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 32,
+      "date": "2027-04-18T00:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Monza",
+      "away": "Inter",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 33,
+      "date": "2027-04-25T00:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Cagliari",
+      "away": "Monza",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 34,
+      "date": "2027-05-02T00:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Monza",
+      "away": "Venezia FC",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 35,
+      "date": "2027-05-09T00:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Napoli",
+      "away": "Monza",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 36,
+      "date": "2027-05-16T00:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Monza",
+      "away": "Parma",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 37,
+      "date": "2027-05-23T00:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Fiorentina",
+      "away": "Monza",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchday": 38,
+      "date": "2027-05-30T00:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Monza",
+      "away": "Torino",
+      "homeScore": null,
+      "awayScore": null
+    }
+  ]
+}
