@@ -53,20 +53,20 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.55;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .container {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 24px 20px 60px;
+      padding: 18px 18px 52px;
     }
 
     header {
       border-bottom: 2px solid var(--text-main);
-      padding-bottom: 18px;
-      margin-bottom: 24px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .top-bar {
@@ -74,16 +74,16 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      font-size: 0.82rem;
+      gap: 8px;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .live-badge {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       font-weight: 600;
       color: var(--accent-brianza);
     }
@@ -94,6 +94,7 @@
       border-radius: 50%;
       background: var(--accent-brianza);
       animation: pulse 1.8s infinite;
+      flex-shrink: 0;
     }
 
     @keyframes pulse {
@@ -106,28 +107,28 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
+      align-items: center;
+      gap: 12px;
     }
 
     h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2rem, 4vw, 2.9rem);
+      font-size: clamp(1.7rem, 3.6vw, 2.65rem);
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.1;
+      line-height: 1.08;
     }
 
     .subtitle {
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .header-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     button {
@@ -136,9 +137,9 @@
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text-main);
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 500;
       transition: all 0.2s ease;
     }
@@ -158,21 +159,21 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .filter-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 15px;
+      padding: 7px 13px;
       font-weight: 600;
     }
 
@@ -211,8 +212,8 @@
     }
 
     .count-pill {
-      font-size: 0.75rem;
-      padding: 1px 7px;
+      font-size: 0.72rem;
+      padding: 1px 6px;
       border-radius: 999px;
       background: rgba(128, 128, 128, 0.18);
     }
@@ -225,12 +226,12 @@
     }
 
     .source-select {
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text-main);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       max-width: 240px;
       outline: none;
     }
@@ -242,22 +243,24 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      margin-bottom: 18px;
-      font-size: 0.8rem;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
     }
 
     .towns-label {
       color: var(--text-muted);
       font-weight: 600;
-      margin-right: 4px;
+      margin-right: 2px;
+      flex-shrink: 0;
     }
 
     .town-chip {
       padding: 4px 10px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       border-radius: 999px;
       background: var(--bg-subtle);
       border: 1px solid transparent;
+      flex-shrink: 0;
     }
 
     .town-chip.active {
@@ -269,7 +272,7 @@
 
     .monza-hub {
       display: none;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
       animation: fadeIn 0.25s ease;
     }
 
@@ -284,30 +287,30 @@
       background: linear-gradient(135deg, #d90429 0%, #8d021f 100%);
       color: #ffffff;
       border-radius: 16px;
-      padding: 22px 24px;
-      margin-bottom: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
       box-shadow: 0 10px 28px rgba(217, 4, 41, 0.22);
     }
 
     .monza-title-wrap {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .monza-crest {
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       border-radius: 12px;
       background: #ffffff;
       color: #d90429;
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -317,12 +320,12 @@
 
     .monza-banner h2 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.65rem;
+      font-size: 1.5rem;
       line-height: 1.15;
     }
 
     .monza-banner p {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       opacity: 0.92;
       margin-top: 2px;
     }
@@ -330,20 +333,20 @@
     .monza-quick-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .monza-ext-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.32);
       color: #ffffff;
       text-decoration: none;
-      padding: 8px 13px;
+      padding: 6px 11px;
       border-radius: 10px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       transition: background 0.2s ease;
     }
@@ -354,13 +357,13 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 6px;
     }
 
     .monza-topic-btn {
-      padding: 6px 13px;
-      font-size: 0.82rem;
+      padding: 6px 12px;
+      font-size: 0.8rem;
       font-weight: 600;
       border-radius: 999px;
       background: var(--bg-card);
@@ -374,26 +377,26 @@
     }
 
     .status-bar {
-      font-size: 0.83rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       background: var(--bg-subtle);
-      padding: 10px 14px;
+      padding: 7px 12px;
       border-radius: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .progress-wrap {
       width: 100%;
-      height: 4px;
+      height: 3px;
       background: var(--border);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       display: none;
     }
 
@@ -427,15 +430,15 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
@@ -450,15 +453,15 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
     }
 
@@ -468,16 +471,16 @@
     .badge.acmonza { background: var(--accent-monza-bg); color: var(--accent-monza); }
 
     .time {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
     .card h2 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.22rem;
+      font-size: 1.18rem;
       font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 10px;
+      line-height: 1.28;
+      margin-bottom: 8px;
     }
 
     .card h2 a {
@@ -488,22 +491,22 @@
     .card h2 a:hover { text-decoration: underline; }
 
     .summary {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: -webkit-box;
-      -webkit-line-clamp: 4;
+      -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
     .card-footer {
       border-top: 1px solid var(--border);
-      padding-top: 12px;
+      padding-top: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       gap: 8px;
     }
@@ -597,15 +600,15 @@
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 48px 20px;
+      padding: 40px 20px;
       color: var(--text-muted);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
     }
 
     footer.site-footer {
-      margin-top: 40px;
-      padding-top: 16px;
+      margin-top: 36px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
       font-size: 0.78rem;
       color: var(--text-muted);
@@ -620,6 +623,104 @@
       color: var(--text-main);
       text-decoration: underline;
       text-underline-offset: 2px;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 12px 12px 44px;
+      }
+
+      header {
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+      }
+
+      .top-bar {
+        margin-bottom: 6px;
+        font-size: 0.72rem;
+      }
+
+      .subtitle {
+        display: none;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .header-actions button {
+        padding: 6px 10px;
+        font-size: 0.76rem;
+        flex: 1 1 auto;
+        text-align: center;
+      }
+
+      .controls {
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .filters {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+
+      .filters::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-btn {
+        flex-shrink: 0;
+        padding: 6px 11px;
+        font-size: 0.78rem;
+      }
+
+      .right-controls {
+        width: 100%;
+      }
+
+      .source-select {
+        max-width: none;
+        width: 100%;
+        padding: 6px 11px;
+        font-size: 0.78rem;
+      }
+
+      .towns-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        margin-bottom: 10px;
+        scrollbar-width: none;
+      }
+
+      .towns-bar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .status-bar {
+        font-size: 0.73rem;
+        padding: 6px 10px;
+        margin-bottom: 6px;
+      }
+
+      .progress-wrap {
+        margin-bottom: 10px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .card {
+        padding: 14px;
+        border-radius: 12px;
+      }
     }
   </style>
 </head>
@@ -636,8 +737,8 @@
           <p class="subtitle">Rassegna live da Brianza, Lombardia, Mondo + News &amp; Dati AC Monza</p>
         </div>
         <div class="header-actions">
-          <button id="refreshBtn" class="primary">↻ Aggiorna ora</button>
-          <button id="settingsBtn">⚙ Fonti RSS (<span id="feedCountLabel">0</span>)</button>
+          <button id="refreshBtn" class="primary">↻ Aggiorna</button>
+          <button id="settingsBtn">⚙ Fonti (<span id="feedCountLabel">0</span>)</button>
           <button id="themeBtn">◐ Tema</button>
         </div>
       </div>
@@ -701,7 +802,7 @@
         <button class="monza-topic-btn" data-keyword="conferenza">Conferenze &amp; Mister</button>
       </div>
 
-      <div id="monzaLiveBox" style="margin-top:16px; background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:16px; overflow-x:auto;">
+      <div id="monzaLiveBox" style="margin-top:14px; background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:16px; overflow-x:auto;">
         <p style="font-size:0.85rem; color:var(--text-muted);">Caricamento classifica e partite AC Monza...</p>
       </div>
     </section>
@@ -716,6 +817,7 @@
     </div>
 
     <main class="grid" id="newsGrid"></main>
+
     <footer class="site-footer">
       <span>
         <strong>Progetto personale non ufficiale</strong> - Aggregatore automatico di feed RSS pubblici: ogni articolo rimanda alla testata originale.
@@ -800,6 +902,20 @@
     let currentFilter = 'all';
     let currentSource = 'all';
     let currentKeyword = '';
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(url) {
+      const trimmed = String(url || '').trim();
+      return /^https?:\/\//i.test(trimmed) ? escapeHtml(trimmed) : '#';
+    }
 
     document.getElementById('todayDate').textContent = new Date().toLocaleDateString('it-IT', {
       weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
@@ -901,7 +1017,6 @@
     async function fetchSingleFeed(url, category) {
       const limit = (category === 'brianza' || category === 'acmonza') ? 8 : 7;
 
-      // Tentativo 1: rss2json (timeout 5s)
       try {
         const res = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(url)}`, 5000);
         if (res.ok) {
@@ -928,7 +1043,6 @@
         }
       } catch (e) { /* passa al fallback */ }
 
-      // Tentativo 2: allorigins (timeout 5s)
       const proxyRes = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`, 5000);
       if (!proxyRes.ok) throw new Error('Proxy non raggiungibile');
       const proxyData = await proxyRes.json();
@@ -968,6 +1082,42 @@
         seenSignatures.add(sig);
         return true;
       });
+    }
+
+    function getSubFilteredArticles({ ignoreCategory = false, ignoreSource = false, ignoreKeyword = false } = {}) {
+      const q = currentKeyword.toLowerCase();
+      return articles.filter(art => {
+        const matchesSource = ignoreSource || currentSource === 'all' || art.source === currentSource;
+        const matchesKeyword = ignoreKeyword || !q ||
+          art.title.toLowerCase().includes(q) ||
+          art.summary.toLowerCase().includes(q) ||
+          art.source.toLowerCase().includes(q);
+        return matchesSource && matchesKeyword && (ignoreCategory || true);
+      });
+    }
+
+    function updateCounts() {
+      const base = getSubFilteredArticles();
+      document.getElementById('count-all').textContent = base.length;
+      document.getElementById('count-acmonza').textContent = base.filter(a => a.category === 'acmonza').length;
+      document.getElementById('count-brianza').textContent = base.filter(a => a.category === 'brianza').length;
+      document.getElementById('count-lombardia').textContent = base.filter(a => a.category === 'lombardia').length;
+      document.getElementById('count-mondo').textContent = base.filter(a => a.category === 'mondo').length;
+    }
+
+    function populateSourceDropdown() {
+      const select = document.getElementById('sourceFilter');
+      const relevant = currentFilter === 'all'
+        ? articles
+        : articles.filter(a => a.category === currentFilter);
+      const sources = Array.from(new Set(relevant.map(a => a.source).filter(Boolean))).sort();
+
+      select.innerHTML = `<option value="all">Tutte le testate (${sources.length})</option>` +
+        sources.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      if (!sources.includes(currentSource)) {
+        currentSource = 'all';
+      }
+      select.value = currentSource;
     }
 
     async function loadAllFeeds() {
@@ -1017,14 +1167,14 @@
             done++;
             const pct = Math.round((done / tasks.length) * 100);
             progressBar.style.width = `${pct}%`;
-            statusText.textContent = `Aggiornamento in corso: ${done}/${tasks.length} fonti (${articles.length} notizie)...`;
+            statusText.textContent = `Aggiornamento: ${done}/${tasks.length} fonti (${articles.length} notizie)`;
           }
         })
       );
 
-      if (liveArticles.length > 0) {
+      if (articles.length > 0) {
         localStorage.setItem(STORAGE_KEY_CACHE, JSON.stringify(articles));
-        statusText.textContent = `Aggiornati ${articles.length} articoli unici da ${okFeeds}/${tasks.length} sorgenti RSS.`;
+        statusText.textContent = `${articles.length} articoli unici da ${okFeeds}/${tasks.length} sorgenti RSS.`;
       } else if (cached.length > 0) {
         statusText.textContent = 'Rete lenta: mostrati gli ultimi articoli salvati in cache.';
       } else {
@@ -1036,40 +1186,18 @@
       setTimeout(() => progressWrap.classList.remove('active'), 400);
     }
 
-    function updateCounts() {
-      document.getElementById('count-all').textContent = articles.length;
-      document.getElementById('count-acmonza').textContent = articles.filter(a => a.category === 'acmonza').length;
-      document.getElementById('count-brianza').textContent = articles.filter(a => a.category === 'brianza').length;
-      document.getElementById('count-lombardia').textContent = articles.filter(a => a.category === 'lombardia').length;
-      document.getElementById('count-mondo').textContent = articles.filter(a => a.category === 'mondo').length;
-    }
-
-    function populateSourceDropdown() {
-      const select = document.getElementById('sourceFilter');
-      const relevant = currentFilter === 'all'
-        ? articles
-        : articles.filter(a => a.category === currentFilter);
-      const sources = Array.from(new Set(relevant.map(a => a.source).filter(Boolean))).sort();
-
-      select.innerHTML = `<option value="all">Tutte le testate (${sources.length})</option>` +
-        sources.map(s => `<option value="${s}">${s}</option>`).join('');
-      if (!sources.includes(currentSource)) {
-        currentSource = 'all';
-      }
-      select.value = currentSource;
-    }
-
     function badgeLabel(cat) {
       if (cat === 'acmonza') return 'AC Monza';
       return cat;
     }
 
     function renderArticles() {
+      updateCounts();
       const grid = document.getElementById('newsGrid');
+      const q = currentKeyword.toLowerCase();
       const filtered = articles.filter(art => {
         const matchesCat = currentFilter === 'all' || art.category === currentFilter;
         const matchesSource = currentSource === 'all' || art.source === currentSource;
-        const q = currentKeyword.toLowerCase();
         const matchesKeyword = !q ||
           art.title.toLowerCase().includes(q) ||
           art.summary.toLowerCase().includes(q) ||
@@ -1082,22 +1210,29 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(art => `
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="badge ${art.category}">${badgeLabel(art.category)}</span>
-              <span class="time">${formatRelativeTime(art.pubDate)}</span>
+      grid.innerHTML = filtered.map(art => {
+        const href = safeUrl(art.link);
+        const safeTitle = escapeHtml(art.title);
+        const safeSummary = escapeHtml(art.summary);
+        const safeSource = escapeHtml(art.source);
+        const safeCat = escapeHtml(art.category);
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge ${safeCat}">${escapeHtml(badgeLabel(art.category))}</span>
+                <span class="time">${escapeHtml(formatRelativeTime(art.pubDate))}</span>
+              </div>
+              <h2><a href="${href}" target="_blank" rel="noopener noreferrer">${safeTitle}</a></h2>
+              <p class="summary">${safeSummary}</p>
             </div>
-            <h2><a href="${art.link}" target="_blank" rel="noopener noreferrer">${art.title}</a></h2>
-            <p class="summary">${art.summary}</p>
-          </div>
-          <div class="card-footer">
-            <span class="source-name" title="${art.source}">${art.source}</span>
-            <a class="read-link" href="${art.link}" target="_blank" rel="noopener noreferrer">Leggi →</a>
-          </div>
-        </article>
-      `).join('');
+            <div class="card-footer">
+              <span class="source-name" title="${safeSource}">${safeSource}</span>
+              <a class="read-link" href="${href}" target="_blank" rel="noopener noreferrer">Leggi →</a>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -1175,7 +1310,7 @@
     });
 
     function parseLines(text, fallback) {
-      const lines = text.split('\n').map(l => l.trim()).filter(l => l.startsWith('http'));
+      const lines = text.split('\n').map(l => l.trim()).filter(l => /^https?:\/\//i.test(l));
       return lines.length > 0 ? lines : fallback;
     }
 
@@ -1254,16 +1389,16 @@
               <tbody>
                 ${rows.map(r => `
                   <tr style="border-bottom:1px solid var(--border); ${r.isMonza ? 'background:var(--accent-monza-bg); font-weight:700;' : ''}">
-                    <td style="padding:6px;">${r.pos ?? '-'}</td>
-                    <td style="padding:6px;">${r.team}</td>
-                    <td style="padding:6px;"><strong>${r.pt ?? '-'}</strong></td>
-                    <td style="padding:6px;">${r.g ?? '-'}</td>
-                    <td style="padding:6px;">${r.v ?? '-'}</td>
-                    <td style="padding:6px;">${r.n ?? '-'}</td>
-                    <td style="padding:6px;">${r.p ?? '-'}</td>
-                    <td style="padding:6px;">${r.gf ?? '-'}</td>
-                    <td style="padding:6px;">${r.gs ?? '-'}</td>
-                    <td style="padding:6px;">${typeof r.dr === 'number' ? (r.dr > 0 ? '+' + r.dr : r.dr) : '-'}</td>
+                    <td style="padding:6px;">${escapeHtml(r.pos ?? '-')}</td>
+                    <td style="padding:6px;">${escapeHtml(r.team)}</td>
+                    <td style="padding:6px;"><strong>${escapeHtml(r.pt ?? '-')}</strong></td>
+                    <td style="padding:6px;">${escapeHtml(r.g ?? '-')}</td>
+                    <td style="padding:6px;">${escapeHtml(r.v ?? '-')}</td>
+                    <td style="padding:6px;">${escapeHtml(r.n ?? '-')}</td>
+                    <td style="padding:6px;">${escapeHtml(r.p ?? '-')}</td>
+                    <td style="padding:6px;">${escapeHtml(r.gf ?? '-')}</td>
+                    <td style="padding:6px;">${escapeHtml(r.gs ?? '-')}</td>
+                    <td style="padding:6px;">${typeof r.dr === 'number' ? escapeHtml(r.dr > 0 ? '+' + r.dr : r.dr) : '-'}</td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -1289,12 +1424,12 @@
                 ${scorers.map((s, i) => `
                   <tr style="border-bottom:1px solid var(--border); ${s.isMonza ? 'background:var(--accent-monza-bg); font-weight:700;' : ''}">
                     <td style="padding:6px;">${i + 1}</td>
-                    <td style="padding:6px;">${s.name}</td>
-                    <td style="padding:6px;">${s.team}</td>
-                    <td style="padding:6px;"><strong>${s.goals}</strong></td>
-                    <td style="padding:6px;">${s.penalties}</td>
-                    <td style="padding:6px;">${s.assists}</td>
-                    <td style="padding:6px;">${s.played}</td>
+                    <td style="padding:6px;">${escapeHtml(s.name)}</td>
+                    <td style="padding:6px;">${escapeHtml(s.team)}</td>
+                    <td style="padding:6px;"><strong>${escapeHtml(s.goals)}</strong></td>
+                    <td style="padding:6px;">${escapeHtml(s.penalties)}</td>
+                    <td style="padding:6px;">${escapeHtml(s.assists)}</td>
+                    <td style="padding:6px;">${escapeHtml(s.played)}</td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -1322,16 +1457,16 @@
                 return `
                   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:${isLive ? 'var(--accent-monza-bg)' : 'var(--bg-page)'};font-size:0.83rem;">
                     <div>
-                      ${m.matchday ? `<span style="font-weight:700;color:var(--text-muted);margin-right:8px;">${m.matchday}ª</span>` : ''}
-                      <strong>${m.home}</strong>
-                      ${isFin || isLive ? `<strong>${m.homeScore ?? 0} – ${m.awayScore ?? 0}</strong>` : 'vs'}
-                      <strong>${m.away}</strong>
-                      ${isFin && m.htHome !== null && m.htAway !== null ? `<span style="color:var(--text-muted);font-size:0.76rem;margin-left:6px;">(PT ${m.htHome}-${m.htAway})</span>` : ''}
-                      ${m.referee ? `<span style="color:var(--text-muted);font-size:0.76rem;margin-left:8px;">• Arb. ${m.referee}</span>` : ''}
+                      ${m.matchday ? `<span style="font-weight:700;color:var(--text-muted);margin-right:8px;">${escapeHtml(m.matchday)}ª</span>` : ''}
+                      <strong>${escapeHtml(m.home)}</strong>
+                      ${isFin || isLive ? `<strong>${escapeHtml(m.homeScore ?? 0)} – ${escapeHtml(m.awayScore ?? 0)}</strong>` : 'vs'}
+                      <strong>${escapeHtml(m.away)}</strong>
+                      ${isFin && m.htHome !== null && m.htAway !== null ? `<span style="color:var(--text-muted);font-size:0.76rem;margin-left:6px;">(PT ${escapeHtml(m.htHome)}-${escapeHtml(m.htAway)})</span>` : ''}
+                      ${m.referee ? `<span style="color:var(--text-muted);font-size:0.76rem;margin-left:8px;">• Arb. ${escapeHtml(m.referee)}</span>` : ''}
                     </div>
                     <div style="display:flex;align-items:center;gap:8px;">
                       ${statusBadge(m.status)}
-                      ${dt ? `<span style="color:var(--text-muted);font-size:0.78rem;">${dt}</span>` : ''}
+                      ${dt ? `<span style="color:var(--text-muted);font-size:0.78rem;">${escapeHtml(dt)}</span>` : ''}
                     </div>
                   </div>
                 `;
@@ -1344,15 +1479,15 @@
           kpiCards.push(`
             <div style="padding:12px;border-radius:12px;background:var(--bg-subtle);">
               <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Posizione &amp; Media</div>
-              <div style="font-size:1.15rem;font-weight:800;color:var(--accent-monza);margin-top:4px;">${monzaRow.pos}° posto • ${monzaRow.pt} pt</div>
-              <div style="font-size:0.8rem;color:var(--text-muted);">${monzaRow.g}G: ${monzaRow.v}V ${monzaRow.n}N ${monzaRow.p}P • GF ${monzaRow.gf ?? '-'} / GS ${monzaRow.gs ?? '-'}</div>
+              <div style="font-size:1.15rem;font-weight:800;color:var(--accent-monza);margin-top:4px;">${escapeHtml(monzaRow.pos)}° posto • ${escapeHtml(monzaRow.pt)} pt</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);">${escapeHtml(monzaRow.g)}G: ${escapeHtml(monzaRow.v)}V ${escapeHtml(monzaRow.n)}N ${escapeHtml(monzaRow.p)}P • GF ${escapeHtml(monzaRow.gf ?? '-')} / GS ${escapeHtml(monzaRow.gs ?? '-')}</div>
             </div>
           `);
         }
         if (formList.length > 0) {
           const formBadges = formList.map(f => {
             const color = f === 'V' ? '#059669' : f === 'N' ? '#d97706' : '#d90429';
-            return `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:${color};color:#fff;font-size:0.72rem;font-weight:700;">${f}</span>`;
+            return `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:${color};color:#fff;font-size:0.72rem;font-weight:700;">${escapeHtml(f)}</span>`;
           }).join(' ');
           kpiCards.push(`
             <div style="padding:12px;border-radius:12px;background:var(--bg-subtle);">
@@ -1366,8 +1501,8 @@
           kpiCards.push(`
             <div style="padding:12px;border-radius:12px;background:var(--bg-subtle);">
               <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Prossimo Match</div>
-              <div style="font-size:0.92rem;font-weight:700;margin-top:4px;">${nextMatch.home} – ${nextMatch.away}</div>
-              <div style="font-size:0.78rem;color:var(--text-muted);">${nextMatch.matchday ? nextMatch.matchday + 'ª giorn.' : ''}${nextDt ? (nextMatch.matchday ? ' • ' : '') + nextDt : ''}</div>
+              <div style="font-size:0.92rem;font-weight:700;margin-top:4px;">${escapeHtml(nextMatch.home)} – ${escapeHtml(nextMatch.away)}</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">${nextMatch.matchday ? escapeHtml(nextMatch.matchday) + 'ª giorn.' : ''}${nextDt ? (nextMatch.matchday ? ' • ' : '') + escapeHtml(nextDt) : ''}</div>
             </div>
           `);
         }
@@ -1375,8 +1510,8 @@
           kpiCards.push(`
             <div style="padding:12px;border-radius:12px;background:var(--bg-subtle);">
               <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Ultima Gara</div>
-              <div style="font-size:0.92rem;font-weight:700;margin-top:4px;">${lastMatch.home} ${lastMatch.homeScore} – ${lastMatch.awayScore} ${lastMatch.away}</div>
-              <div style="font-size:0.78rem;color:var(--text-muted);">${lastMatch.matchday ? lastMatch.matchday + 'ª giorn.' : ''}${lastMatch.htHome !== null && lastMatch.htAway !== null ? ` • PT ${lastMatch.htHome}-${lastMatch.htAway}` : ''}</div>
+              <div style="font-size:0.92rem;font-weight:700;margin-top:4px;">${escapeHtml(lastMatch.home)} ${escapeHtml(lastMatch.homeScore)} – ${escapeHtml(lastMatch.awayScore)} ${escapeHtml(lastMatch.away)}</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">${lastMatch.matchday ? escapeHtml(lastMatch.matchday) + 'ª giorn.' : ''}${lastMatch.htHome !== null && lastMatch.htAway !== null ? ` • PT ${escapeHtml(lastMatch.htHome)}-${escapeHtml(lastMatch.htAway)}` : ''}</div>
             </div>
           `);
         }
@@ -1393,14 +1528,14 @@
         box.innerHTML = `
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
             <strong>🏆 Serie A &amp; AC Monza</strong>
-            ${data.updatedAt ? `<span style="font-size:0.78rem;color:var(--text-muted);">Aggiornato al ${data.updatedAt}</span>` : ''}
+            ${data.updatedAt ? `<span style="font-size:0.78rem;color:var(--text-muted);">Aggiornato al ${escapeHtml(data.updatedAt)}</span>` : ''}
           </div>
 
           ${liveMatch ? `
             <div style="margin-bottom:14px;padding:12px 14px;border-radius:12px;background:#d90429;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-              <div><strong>● PARTITA IN CORSO${liveMatch.matchday ? ` (${liveMatch.matchday}ª giornata)` : ''}</strong></div>
-              <div style="font-size:1.05rem;font-weight:800;">${liveMatch.home} ${liveMatch.homeScore ?? 0} – ${liveMatch.awayScore ?? 0} ${liveMatch.away}</div>
-              ${liveMatch.htHome !== null && liveMatch.htAway !== null ? `<span style="font-size:0.8rem;opacity:0.9;">PT: ${liveMatch.htHome}-${liveMatch.htAway}</span>` : ''}
+              <div><strong>● PARTITA IN CORSO${liveMatch.matchday ? ` (${escapeHtml(liveMatch.matchday)}ª giornata)` : ''}</strong></div>
+              <div style="font-size:1.05rem;font-weight:800;">${escapeHtml(liveMatch.home)} ${escapeHtml(liveMatch.homeScore ?? 0)} – ${escapeHtml(liveMatch.awayScore ?? 0)} ${escapeHtml(liveMatch.away)}</div>
+              ${liveMatch.htHome !== null && liveMatch.htAway !== null ? `<span style="font-size:0.8rem;opacity:0.9;">PT: ${escapeHtml(liveMatch.htHome)}-${escapeHtml(liveMatch.htAway)}</span>` : ''}
             </div>
           ` : ''}
 
@@ -1412,7 +1547,7 @@
 
           ${tabs.length ? `
             <div id="monzaSubTabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
-              ${tabs.map((t, idx) => `<button class="monza-topic-btn ${idx === 0 ? 'active' : ''}" data-tab="${t.id}">${t.label}</button>`).join('')}
+              ${tabs.map((t, idx) => `<button class="monza-topic-btn ${idx === 0 ? 'active' : ''}" data-tab="${escapeHtml(t.id)}">${escapeHtml(t.label)}</button>`).join('')}
             </div>
             <div id="monzaTabContent" style="overflow-x:auto;">${defaultTab.render()}</div>
           ` : ''}
