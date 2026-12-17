@@ -602,6 +602,25 @@
       border: 1px dashed var(--border);
       border-radius: var(--radius);
     }
+
+    footer.site-footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    footer.site-footer a {
+      color: var(--text-main);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
   </style>
 </head>
 <body>
@@ -697,6 +716,14 @@
     </div>
 
     <main class="grid" id="newsGrid"></main>
+    <footer class="site-footer">
+      <span>
+        <strong>Progetto personale non ufficiale</strong> — Aggregatore automatico di feed RSS pubblici: ogni articolo rimanda alla testata originale.
+      </span>
+      <span>
+        Dati calcistici tramite <a href="https://www.football-data.org/" target="_blank" rel="noopener noreferrer">football-data.org</a> • Nessun cookie di profilazione (solo cache locale).
+      </span>
+    </footer>
   </div>
 
   <div class="modal-backdrop" id="settingsModal">
@@ -727,10 +754,6 @@
         <button id="saveFeedsBtn" class="primary">Salva e aggiorna</button>
       </div>
     </div>
-    <footer style="margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:0.78rem;color:var(--text-muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
-  <span>Progetto personale non ufficiale • Aggregatore automatico di feed RSS e link alle testate originali.</span>
-  <span>Dati calcistici tramite football-data.org • Nessun cookie di profilazione.</span>
-</footer>
   </div>
 
   <script>
