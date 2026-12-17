@@ -22,7 +22,7 @@ def fetch_json(endpoint: str) -> dict:
 
 def parse_table(rows: list) -> list:
     parsed = []
-    for row in rows:
+    for row in rows or []:
         team_name = row.get("team", {}).get("name", "")
         parsed.append({
             "pos": row.get("position"),
@@ -35,9 +35,9 @@ def parse_table(rows: list) -> list:
             "gf": row.get("goalsFor"),
             "gs": row.get("goalsAgainst"),
             "dr": row.get("goalDifference"),
-            "form": row.get("form"),
             "isMonza": "monza" in team_name.lower(),
         })
+    parsed.sort(key=lambda x: (x["pos"] if x["pos"] is not None else 999))
     return parsed
 
 def build_monza_data() -> dict | None:
@@ -48,60 +48,68 @@ def build_monza_data() -> dict | None:
     standings_raw = fetch_json("/competitions/SA/standings")
     matches_raw = fetch_json("/competitions/SA/matches")
 
-    # Marcatori (gestito in try/except nel caso l'endpoint non risponda)
     scorers = []
     try:
-        scorers_raw = fetch_json("/competitions/SA/scorers?limit=15")
-        for s in scorers_raw.get("scorers", []):
-            player = s.get("player", {})
-            team = s.get("team", {})
+        scorers_raw = fetch_json("/competitions/SA/scorers?limit=20")
+        for s in scorers_raw.get("scorers", []) or []:
+            player_name = (s.get("player") or {}).get("name", "").strip()
+            goals = s.get("goals")
+            if not player_name or goals is None:
+                continue
+            team = s.get("team") or {}
             team_name = team.get("name", "")
             scorers.append({
-                "name": player.get("name", ""),
+                "name": player_name,
                 "team": team.get("shortName") or team_name,
-                "goals": s.get("goals", 0),
-                "assists": s.get("assists") or 0,
-                "penalties": s.get("penalties") or 0,
-                "played": s.get("playedMatches") or 0,
+                "goals": goals,
+                "penalties": s.get("penalties") if s.get("penalties") is not None else 0,
+                "assists": s.get("assists") if s.get("assists") is not None else 0,
+                "played": s.get("playedMatches") if s.get("playedMatches") is not None else 0,
                 "isMonza": "monza" in team_name.lower(),
             })
+        scorers.sort(key=lambda x: (-x["goals"], -x["assists"], x["name"]))
     except Exception as e:
         print(f"Avviso marcatori: {e}")
 
-    # Classifiche: TOTAL, HOME, AWAY
     standings_map = {"TOTAL": [], "HOME": [], "AWAY": []}
-    for group in standings_raw.get("standings", []):
+    for group in standings_raw.get("standings", []) or []:
         g_type = group.get("type", "")
         if g_type in standings_map:
             standings_map[g_type] = parse_table(group.get("table", []))
 
-    # Partite del Monza con dettagli live, primo tempo e arbitro
     monza_matches = []
-    for m in matches_raw.get("matches", []):
-        home = m.get("homeTeam", {}).get("name", "")
-        away = m.get("awayTeam", {}).get("name", "")
+    for m in matches_raw.get("matches", []) or []:
+        home = (m.get("homeTeam") or {}).get("name", "")
+        away = (m.get("awayTeam") or {}).get("name", "")
         if "monza" in home.lower() or "monza" in away.lower():
-            ft = m.get("score", {}).get("fullTime", {})
-            ht = m.get("score", {}).get("halfTime", {})
-            referees = m.get("referees", [])
+            score = m.get("score") or {}
+            ft = score.get("fullTime") or {}
+            ht = score.get("halfTime") or {}
+            referees = m.get("referees") or []
             ref_name = referees[0].get("name") if referees else None
             monza_matches.append({
                 "matchday": m.get("matchday"),
                 "date": m.get("utcDate"),
-                "status": m.get("status"),  # IN_PLAY, PAUSED, FINISHED, TIMED, SCHEDULED
-                "home": m.get("homeTeam", {}).get("shortName") or home,
-                "away": m.get("awayTeam", {}).get("shortName") or away,
+                "status": m.get("status"),
+                "home": (m.get("homeTeam") or {}).get("shortName") or home,
+                "away": (m.get("awayTeam") or {}).get("shortName") or away,
                 "homeIsMonza": "monza" in home.lower(),
                 "homeScore": ft.get("home"),
                 "awayScore": ft.get("away"),
                 "htHome": ht.get("home"),
                 "htAway": ht.get("away"),
-                "winner": m.get("score", {}).get("winner"),
                 "referee": ref_name,
             })
 
-    # Calcolo forma e statistiche avanzate del Monza dalle gare finite
-    finished = [m for m in monza_matches if m["status"] == "FINISHED"]
+    monza_matches.sort(key=lambda x: (
+        x["matchday"] if x["matchday"] is not None else 999,
+        x["date"] or "",
+    ))
+
+    finished = [
+        m for m in monza_matches
+        if m["status"] == "FINISHED" and m["homeScore"] is not None and m["awayScore"] is not None
+    ]
     recent_form = []
     for m in finished[-5:]:
         if m["homeScore"] == m["awayScore"]:
@@ -136,7 +144,7 @@ def main() -> None:
                 json.dumps(monza_data, ensure_ascii=False, indent=2),
                 encoding="utf-8",
             )
-            print("Aggiornato data/monza.json con statistiche complete.")
+            print("Aggiornato data/monza.json.")
     except Exception as e:
         print(f"Errore aggiornamento football-data.org: {e}")
 
