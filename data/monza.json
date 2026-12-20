@@ -1,5 +1,5 @@
 {
-  "updatedAt": "19/12/2026 13:58",
+  "updatedAt": "20/12/2026 14:05",
   "standings": [
     {
       "pos": 1,
@@ -30,13 +30,13 @@
     {
       "pos": 3,
       "team": "Milan",
-      "pt": 34,
-      "g": 15,
+      "pt": 35,
+      "g": 16,
       "v": 10,
-      "n": 4,
+      "n": 5,
       "p": 1,
-      "gf": 31,
-      "gs": 15,
+      "gf": 32,
+      "gs": 16,
       "dr": 16,
       "isMonza": false
     },
@@ -44,30 +44,43 @@
       "pos": 4,
       "team": "Roma",
       "pt": 33,
-      "g": 15,
+      "g": 16,
       "v": 10,
       "n": 3,
-      "p": 2,
+      "p": 3,
       "gf": 41,
-      "gs": 14,
-      "dr": 27,
+      "gs": 17,
+      "dr": 24,
       "isMonza": false
     },
     {
       "pos": 5,
       "team": "Como 1907",
-      "pt": 32,
-      "g": 15,
+      "pt": 33,
+      "g": 16,
       "v": 10,
-      "n": 2,
+      "n": 3,
       "p": 3,
-      "gf": 25,
-      "gs": 13,
+      "gf": 26,
+      "gs": 14,
       "dr": 12,
       "isMonza": false
     },
     {
       "pos": 6,
+      "team": "Juventus",
+      "pt": 27,
+      "g": 16,
+      "v": 8,
+      "n": 3,
+      "p": 5,
+      "gf": 27,
+      "gs": 17,
+      "dr": 10,
+      "isMonza": false
+    },
+    {
+      "pos": 7,
       "team": "Frosinone",
       "pt": 27,
       "g": 16,
@@ -80,29 +93,16 @@
       "isMonza": false
     },
     {
-      "pos": 7,
-      "team": "Juventus",
-      "pt": 24,
-      "g": 15,
-      "v": 7,
-      "n": 3,
-      "p": 5,
-      "gf": 24,
-      "gs": 17,
-      "dr": 7,
-      "isMonza": false
-    },
-    {
       "pos": 8,
       "team": "Bologna",
-      "pt": 22,
-      "g": 15,
-      "v": 6,
+      "pt": 25,
+      "g": 16,
+      "v": 7,
       "n": 4,
       "p": 5,
-      "gf": 19,
-      "gs": 17,
-      "dr": 2,
+      "gf": 21,
+      "gs": 18,
+      "dr": 3,
       "isMonza": false
     },
     {
@@ -185,6 +185,19 @@
     },
     {
       "pos": 15,
+      "team": "Sassuolo",
+      "pt": 15,
+      "g": 16,
+      "v": 4,
+      "n": 3,
+      "p": 9,
+      "gf": 22,
+      "gs": 34,
+      "dr": -12,
+      "isMonza": false
+    },
+    {
+      "pos": 16,
       "team": "Lecce",
       "pt": 13,
       "g": 16,
@@ -197,46 +210,20 @@
       "isMonza": false
     },
     {
-      "pos": 16,
+      "pos": 17,
       "team": "Fiorentina",
       "pt": 12,
-      "g": 15,
+      "g": 16,
       "v": 3,
       "n": 3,
-      "p": 9,
-      "gf": 20,
-      "gs": 31,
-      "dr": -11,
-      "isMonza": false
-    },
-    {
-      "pos": 17,
-      "team": "Sassuolo",
-      "pt": 12,
-      "g": 15,
-      "v": 3,
-      "n": 3,
-      "p": 9,
-      "gf": 18,
+      "p": 10,
+      "gf": 21,
       "gs": 33,
-      "dr": -15,
+      "dr": -12,
       "isMonza": false
     },
     {
       "pos": 18,
-      "team": "Parma",
-      "pt": 11,
-      "g": 15,
-      "v": 3,
-      "n": 2,
-      "p": 10,
-      "gf": 11,
-      "gs": 26,
-      "dr": -15,
-      "isMonza": false
-    },
-    {
-      "pos": 19,
       "team": "Venezia FC",
       "pt": 11,
       "g": 15,
@@ -246,6 +233,19 @@
       "gf": 10,
       "gs": 26,
       "dr": -16,
+      "isMonza": false
+    },
+    {
+      "pos": 19,
+      "team": "Parma",
+      "pt": 11,
+      "g": 16,
+      "v": 3,
+      "n": 2,
+      "p": 11,
+      "gf": 12,
+      "gs": 30,
+      "dr": -18,
       "isMonza": false
     },
     {
@@ -293,13 +293,13 @@
       {
         "pos": 3,
         "team": "Milan",
-        "pt": 34,
-        "g": 15,
+        "pt": 35,
+        "g": 16,
         "v": 10,
-        "n": 4,
+        "n": 5,
         "p": 1,
-        "gf": 31,
-        "gs": 15,
+        "gf": 32,
+        "gs": 16,
         "dr": 16,
         "isMonza": false
       },
@@ -307,30 +307,43 @@
         "pos": 4,
         "team": "Roma",
         "pt": 33,
-        "g": 15,
+        "g": 16,
         "v": 10,
         "n": 3,
-        "p": 2,
+        "p": 3,
         "gf": 41,
-        "gs": 14,
-        "dr": 27,
+        "gs": 17,
+        "dr": 24,
         "isMonza": false
       },
       {
         "pos": 5,
         "team": "Como 1907",
-        "pt": 32,
-        "g": 15,
+        "pt": 33,
+        "g": 16,
         "v": 10,
-        "n": 2,
+        "n": 3,
         "p": 3,
-        "gf": 25,
-        "gs": 13,
+        "gf": 26,
+        "gs": 14,
         "dr": 12,
         "isMonza": false
       },
       {
         "pos": 6,
+        "team": "Juventus",
+        "pt": 27,
+        "g": 16,
+        "v": 8,
+        "n": 3,
+        "p": 5,
+        "gf": 27,
+        "gs": 17,
+        "dr": 10,
+        "isMonza": false
+      },
+      {
+        "pos": 7,
         "team": "Frosinone",
         "pt": 27,
         "g": 16,
@@ -343,29 +356,16 @@
         "isMonza": false
       },
       {
-        "pos": 7,
-        "team": "Juventus",
-        "pt": 24,
-        "g": 15,
-        "v": 7,
-        "n": 3,
-        "p": 5,
-        "gf": 24,
-        "gs": 17,
-        "dr": 7,
-        "isMonza": false
-      },
-      {
         "pos": 8,
         "team": "Bologna",
-        "pt": 22,
-        "g": 15,
-        "v": 6,
+        "pt": 25,
+        "g": 16,
+        "v": 7,
         "n": 4,
         "p": 5,
-        "gf": 19,
-        "gs": 17,
-        "dr": 2,
+        "gf": 21,
+        "gs": 18,
+        "dr": 3,
         "isMonza": false
       },
       {
@@ -448,6 +448,19 @@
       },
       {
         "pos": 15,
+        "team": "Sassuolo",
+        "pt": 15,
+        "g": 16,
+        "v": 4,
+        "n": 3,
+        "p": 9,
+        "gf": 22,
+        "gs": 34,
+        "dr": -12,
+        "isMonza": false
+      },
+      {
+        "pos": 16,
         "team": "Lecce",
         "pt": 13,
         "g": 16,
@@ -460,46 +473,20 @@
         "isMonza": false
       },
       {
-        "pos": 16,
+        "pos": 17,
         "team": "Fiorentina",
         "pt": 12,
-        "g": 15,
+        "g": 16,
         "v": 3,
         "n": 3,
-        "p": 9,
-        "gf": 20,
-        "gs": 31,
-        "dr": -11,
-        "isMonza": false
-      },
-      {
-        "pos": 17,
-        "team": "Sassuolo",
-        "pt": 12,
-        "g": 15,
-        "v": 3,
-        "n": 3,
-        "p": 9,
-        "gf": 18,
+        "p": 10,
+        "gf": 21,
         "gs": 33,
-        "dr": -15,
+        "dr": -12,
         "isMonza": false
       },
       {
         "pos": 18,
-        "team": "Parma",
-        "pt": 11,
-        "g": 15,
-        "v": 3,
-        "n": 2,
-        "p": 10,
-        "gf": 11,
-        "gs": 26,
-        "dr": -15,
-        "isMonza": false
-      },
-      {
-        "pos": 19,
         "team": "Venezia FC",
         "pt": 11,
         "g": 15,
@@ -509,6 +496,19 @@
         "gf": 10,
         "gs": 26,
         "dr": -16,
+        "isMonza": false
+      },
+      {
+        "pos": 19,
+        "team": "Parma",
+        "pt": 11,
+        "g": 16,
+        "v": 3,
+        "n": 2,
+        "p": 11,
+        "gf": 12,
+        "gs": 30,
+        "dr": -18,
         "isMonza": false
       },
       {
@@ -542,7 +542,7 @@
       "goals": 14,
       "penalties": 0,
       "assists": 3,
-      "played": 14,
+      "played": 15,
       "isMonza": false
     },
     {
@@ -614,7 +614,25 @@
       "goals": 7,
       "penalties": 0,
       "assists": 1,
-      "played": 15,
+      "played": 16,
+      "isMonza": false
+    },
+    {
+      "name": "Christian Pulisic",
+      "team": "Milan",
+      "goals": 7,
+      "penalties": 0,
+      "assists": 1,
+      "played": 16,
+      "isMonza": false
+    },
+    {
+      "name": "Mateo Pellegrino",
+      "team": "Fiorentina",
+      "goals": 7,
+      "penalties": 0,
+      "assists": 0,
+      "played": 16,
       "isMonza": false
     },
     {
@@ -633,15 +651,6 @@
       "penalties": 0,
       "assists": 4,
       "played": 16,
-      "isMonza": false
-    },
-    {
-      "name": "Christian Pulisic",
-      "team": "Milan",
-      "goals": 6,
-      "penalties": 0,
-      "assists": 1,
-      "played": 15,
       "isMonza": false
     },
     {
@@ -668,7 +677,7 @@
       "goals": 6,
       "penalties": 0,
       "assists": 0,
-      "played": 15,
+      "played": 16,
       "isMonza": false
     },
     {
@@ -681,12 +690,12 @@
       "isMonza": false
     },
     {
-      "name": "Mateo Pellegrino",
-      "team": "Fiorentina",
-      "goals": 6,
+      "name": "Nico Paz",
+      "team": "Como 1907",
+      "goals": 5,
       "penalties": 0,
-      "assists": 0,
-      "played": 15,
+      "assists": 5,
+      "played": 16,
       "isMonza": false
     },
     {
@@ -695,16 +704,7 @@
       "goals": 5,
       "penalties": 0,
       "assists": 3,
-      "played": 15,
-      "isMonza": false
-    },
-    {
-      "name": "Daniel Maldini",
-      "team": "Cagliari",
-      "goals": 5,
-      "penalties": 1,
-      "assists": 1,
-      "played": 15,
+      "played": 16,
       "isMonza": false
     },
     {
@@ -713,7 +713,7 @@
       "goals": 5,
       "penalties": 0,
       "assists": 1,
-      "played": 15,
+      "played": 16,
       "isMonza": false
     }
   ],
@@ -924,7 +924,7 @@
       "awayScore": null,
       "htHome": null,
       "htAway": null,
-      "referee": null
+      "referee": "Michael Fabbri"
     },
     {
       "matchday": 17,
