@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Michele & Laura · Wrapped di Natale</title>
+  <!-- Geodati ufficiali amCharts (Italia & Francia) -->
+  <script src="https://cdn.amcharts.com/lib/5/geodata/worldLow.js"></script>
+  <style>
+    :root {
+      /* Palette natalizia minimal: verde abete, rosso bordeaux e oro */
+      --bg-pine-light: #153023;
+      --bg-pine-mid: #0e2218;
+      --bg-pine-dark: #08140e;
+
+      --card-pine-light: #1e4231;
+      --card-pine-mid: #163225;
+      --card-pine-dark: #0f241a;
+
+      --box-pine-light: #12291e;
+      --box-pine-dark: #0b1912;
+
+      --border-light: rgba(248, 223, 163, 0.22);
+      --border-mid: rgba(229, 181, 79, 0.42);
+      --border-strong: rgba(229, 181, 79, 0.72);
+
+      --xmas-red: #9b1c24;
+      --xmas-red-bright: #b8242e;
+      --gold: #e5b54f;
+      --gold-light: #f8dfa3;
+      --text-main: #fdf8f2;
+      --text-soft: #e3ece7;
+      --text-muted: #9eb3a8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 0%, var(--bg-pine-light) 0%, var(--bg-pine-mid) 48%, var(--bg-pine-dark) 100%);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+
+    .wrapped-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      min-height: 610px;
+      background: linear-gradient(180deg, var(--card-pine-light) 0%, var(--card-pine-mid) 55%, var(--card-pine-dark) 100%);
+      border: 1.5px solid var(--border-mid);
+      border-radius: 26px;
+      padding: 24px 24px 26px;
+      box-shadow:
+        0 22px 50px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 var(--border-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1), min-height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wrapped-card.wide-card {
+      max-width: 740px;
+      min-height: auto;
+      padding: 20px 24px 22px;
+    }
+
+    /* Barra di avanzamento superiore */
+    .story-bars {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 3px;
+      margin-bottom: 16px;
+    }
+
+    .bar {
+      height: 4px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar.done {
+      background-color: var(--gold);
+    }
+
+    .bar.active::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--gold-light);
+      animation: barFill 0.8s ease forwards;
+      transform-origin: left;
+    }
+
+    @keyframes barFill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .header-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .couple-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background-color: var(--xmas-red);
+      border: 1px solid var(--border-strong);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .slide-num {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Corpo slide */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Comparsa lenta (1s) e scaglionata */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: slowFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .step-1 { animation-delay: 0.1s; }
+    .step-2 { animation-delay: 0.5s; }
+    .step-3 { animation-delay: 1.0s; }
+    .step-4 { animation-delay: 1.7s; }
+    .step-5 { animation-delay: 2.3s; }
+
+    @keyframes slowFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .slide-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.85rem;
+      font-weight: normal;
+      line-height: 1.25;
+      color: var(--text-main);
+      margin-bottom: 20px;
+    }
+
+    .big-stat-box {
+      background: linear-gradient(180deg, var(--box-pine-light) 0%, var(--box-pine-dark) 100%);
+      border: 1.5px solid var(--border-mid);
+      border-radius: 18px;
+      padding: 28px 20px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 var(--border-light);
+    }
+
+    .big-number {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 3.3rem;
+      font-weight: bold;
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .big-label {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .quote-card {
+      background: linear-gradient(180deg, var(--box-pine-light) 0%, var(--box-pine-dark) 100%);
+      border-left: 4px solid var(--xmas-red-bright);
+      border-top: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-mid);
+      border-bottom: 1px solid var(--border-mid);
+      border-radius: 0 16px 16px 0;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.28rem;
+      line-height: 1.45;
+      color: var(--gold-light);
+    }
+
+    .body-text {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text-soft);
+    }
+
+    /* Mappa minimal dei laghi */
+    .lakes-card {
+      background: linear-gradient(180deg, var(--box-pine-light) 0%, var(--box-pine-dark) 100%);
+      border: 1.5px solid var(--border-mid);
+      border-radius: 18px;
+      padding: 18px 16px 14px;
+      margin-bottom: 14px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 var(--border-light);
+    }
+
+    .lakes-map-wrap {
+      width: 100%;
+      max-width: 290px;
+      margin: 10px auto 6px;
+    }
+
+    .lakes-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .geo-country {
+      fill: rgba(229, 181, 79, 0.13);
+      stroke: rgba(229, 181, 79, 0.55);
+      stroke-width: 1.4;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    .geo-country-fr {
+      fill: rgba(229, 181, 79, 0.08);
+      stroke: rgba(229, 181, 79, 0.42);
+    }
+
+    .map-pin {
+      opacity: 0;
+      transform-origin: center;
+      animation: pinDrop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .pin-1 { animation-delay: 1.2s; }
+    .pin-2 { animation-delay: 1.4s; }
+    .pin-3 { animation-delay: 1.6s; }
+    .pin-4 { animation-delay: 1.8s; }
+    .pin-5 { animation-delay: 2.0s; }
+    .pin-6 { animation-delay: 2.2s; }
+
+    /* Tappe scaglionate (ogni 1.5 secondi) per la mappa dei posti visitati */
+    .places-big-map-wrap {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .places-big-map-wrap .lakes-svg {
+      max-height: 56vh;
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .place-stage {
+      opacity: 0;
+      transform-origin: center;
+      animation: stageAppear 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .ps-stage-1 { animation-delay: 0.8s; }
+    .ps-stage-2 { animation-delay: 2.3s; }
+    .ps-stage-3 { animation-delay: 3.8s; }
+    .ps-stage-4 { animation-delay: 5.3s; }
+    .ps-stage-5 { animation-delay: 6.8s; }
+    .ps-stage-6 { animation-delay: 8.3s; }
+    .ps-stage-7 { animation-delay: 9.8s; }
+    .ps-stage-8 { animation-delay: 11.3s; }
+    .ps-stage-9 { animation-delay: 12.8s; }
+    .ps-stage-10 { animation-delay: 14.3s; }
+    .ps-stage-11 { animation-delay: 15.8s; }
+    .ps-stage-12 { animation-delay: 17.3s; }
+
+    @keyframes stageAppear {
+      0% {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.88);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Alone pulsante sul pin appena comparso */
+    .pin-pulse {
+      opacity: 0;
+      animation: pulseRing 1.8s ease-out forwards;
+    }
+    .pp-pulse-1 { animation-delay: 0.8s; }
+    .pp-pulse-2 { animation-delay: 2.3s; }
+    .pp-pulse-3 { animation-delay: 3.8s; }
+    .pp-pulse-4 { animation-delay: 5.3s; }
+    .pp-pulse-5 { animation-delay: 6.8s; }
+    .pp-pulse-6 { animation-delay: 8.3s; }
+    .pp-pulse-7 { animation-delay: 9.8s; }
+    .pp-pulse-8 { animation-delay: 11.3s; }
+    .pp-pulse-9 { animation-delay: 12.8s; }
+    .pp-pulse-10 { animation-delay: 14.3s; }
+    .pp-pulse-11 { animation-delay: 15.8s; }
+    .pp-pulse-12 { animation-delay: 17.3s; }
+
+    @keyframes pulseRing {
+      0% {
+        opacity: 0.9;
+        r: 4;
+      }
+      100% {
+        opacity: 0;
+        r: 18;
+      }
+    }
+
+    /* Animazione fumo/lava dell'Etna */
+    .etna-smoke {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: etnaPlume 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation-delay: 17.8s;
+    }
+
+    .etna-smoke-2 {
+      animation-delay: 18.6s;
+      animation-duration: 3.8s;
+    }
+
+    .etna-smoke-3 {
+      animation-delay: 19.4s;
+      animation-duration: 4.1s;
+    }
+
+    .etna-smoke-4 {
+      animation-delay: 20.2s;
+      animation-duration: 3.6s;
+    }
+
+    @keyframes etnaPlume {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.45);
+      }
+      20% {
+        opacity: 0.72;
+      }
+      65% {
+        opacity: 0.38;
+        transform: translate(4px, -13px) scale(1.25);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(9px, -24px) scale(1.85);
+      }
+    }
+
+    @keyframes pinDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.6);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Card ad effetto per l'eccezione */
+    .exception-box {
+      background: linear-gradient(180deg, var(--box-pine-light) 0%, var(--box-pine-dark) 100%);
+      border: 2px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 36px 22px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 var(--border-light);
+    }
+
+    .exception-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+      line-height: 1.3;
+      color: var(--gold-light);
+    }
+
+    /* Riepilogo dei due indizi */
+    .recap-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 10px 0 20px;
+    }
+
+    .recap-item {
+      background: linear-gradient(180deg, var(--box-pine-light) 0%, var(--box-pine-dark) 100%);
+      border: 1.5px solid var(--border-mid);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .recap-item span {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .recap-item strong {
+      color: var(--gold-light);
+      font-size: 1.08rem;
+    }
+
+    /* Biglietto finale */
+    .ticket-box {
+      border-radius: 18px;
+      padding: 28px 18px;
+      background: linear-gradient(180deg, var(--xmas-red-bright) 0%, var(--xmas-red) 100%);
+      border: 2px dashed var(--border-strong);
+      text-align: center;
+      margin-bottom: 18px;
+      animation: slowFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .ticket-artist {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.5rem;
+      font-weight: bold;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+      margin: 8px 0 4px;
+    }
+
+    .ticket-sub {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      margin-bottom: 16px;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cd-item {
+      background-color: var(--card-pine-dark);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 7px 10px;
+      min-width: 58px;
+    }
+
+    .cd-item strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-item small {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    /* Navigazione */
+    .nav-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    button.nav-btn {
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    button.btn-prev {
+      background-color: var(--box-pine-dark);
+      color: var(--text-muted);
+      border: 1px solid var(--border-light);
+      flex: 0 0 auto;
+    }
+
+    button.btn-prev:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    button.btn-next {
+      flex: 1;
+      background-color: var(--xmas-red);
+      color: var(--gold-light);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    button.btn-gold {
+      width: 100%;
+      background-color: var(--gold);
+      color: #0b1912;
+      border: 1.5px solid var(--gold-light);
+      padding: 15px 18px;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button.nav-btn:hover:not(:disabled),
+    button.btn-gold:hover {
+      opacity: 0.93;
+      transform: translateY(-1px);
+    }
+    /* ===== Effetti 3D ===== */
+    body { overflow-x: hidden; }
+    #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+    #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+    .wrapped-card { z-index: 1; transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: max-width .45s, transform .2s ease-out; }
+    .slide-body { perspective: 1000px; }
+    .slide-body.flip-next { animation: flipNext .65s cubic-bezier(.22,1,.36,1); }
+    .slide-body.flip-prev { animation: flipPrev .65s cubic-bezier(.22,1,.36,1); }
+    @keyframes flipNext { from { transform: translateX(40px) rotateY(38deg) scale(.94); } to { transform: none; } }
+    @keyframes flipPrev { from { transform: translateX(-40px) rotateY(-38deg) scale(.94); } to { transform: none; } }
+    .map-pin, .place-stage { transform-box: fill-box; }
+
+    .tree { display: block; width: 200px; height: 220px; margin: -8px auto 6px; }
+
+    .gift-btn { display: block; width: 100%; background: none; border: 0; cursor: pointer; color: var(--gold-light); font: 700 .95rem system-ui, sans-serif; padding: 0; }
+    .gift-scene { display: block; height: 210px; perspective: 700px; }
+    .gift { display: block; position: relative; width: 110px; height: 110px; margin: 0 auto; top: 70px; transform-style: preserve-3d; animation: giftSpin 9s linear infinite; }
+    .gift i { position: absolute; inset: 0; background:
+        linear-gradient(90deg, transparent 43%, var(--gold) 43% 57%, transparent 57%),
+        linear-gradient(var(--xmas-red-bright), var(--xmas-red)); border: 1px solid var(--border-strong); }
+    .gift .f1 { transform: translateZ(55px); }
+    .gift .f2 { transform: rotateY(90deg) translateZ(55px); }
+    .gift .f3 { transform: rotateY(180deg) translateZ(55px); }
+    .gift .f4 { transform: rotateY(-90deg) translateZ(55px); }
+    .gift .bottom { transform: rotateX(-90deg) translateZ(55px); }
+    .gift .lid { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3,-.4,.4,1), opacity .5s .4s; }
+    .gift .top { transform: rotateX(90deg) translateZ(63px); inset: -4px; background:
+        linear-gradient(90deg, transparent 43%, var(--gold) 43% 57%, transparent 57%),
+        linear-gradient(transparent 43%, var(--gold) 43% 57%, transparent 57%), var(--xmas-red-bright); }
+    .gift .bow { inset: auto; left: 30px; top: -36px; width: 50px; height: 30px; background: none; border: 6px solid var(--gold); border-radius: 50% 50% 8px 50%; }
+    .gift .bow.b2 { transform: rotateY(90deg); }
+    .gift-btn.opening .lid { transform: translateY(-120px) rotateX(55deg) rotateZ(25deg); opacity: 0; }
+    @keyframes giftSpin { from { transform: rotateX(-22deg) rotateY(0); } to { transform: rotateX(-22deg) rotateY(360deg); } }
+    .ticket-box.flip-in { animation: ticketIn 1.2s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes ticketIn { from { opacity: 0; transform: perspective(800px) rotateY(-360deg) scale(.3); } to { opacity: 1; transform: none; } }
+    .recap-item { animation-name: recapIn; }
+    @keyframes recapIn { from { opacity: 0; transform: perspective(600px) rotateX(-80deg); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .gift, .slide-body { animation: none !important; } }
+    .places-list { display: none; }
+    @media (max-width: 600px) {
+      .places-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; list-style: none; margin-bottom: 12px; font-size: .8rem; color: var(--gold-light); }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrapped-card" id="wrappedCard">
+    <div>
+      <div class="story-bars" id="storyBars"></div>
+      <div class="header-meta">
+        <span class="couple-pill">🎄 Michele & Laura</span>
+        <span class="slide-num" id="slideNum">1</span>
+      </div>
+    </div>
+
+    <div class="slide-body" id="slideBody"></div>
+
+    <div class="nav-controls" id="navControls">
+      <button type="button" class="nav-btn btn-prev" id="prevBtn">←</button>
+      <button type="button" class="nav-btn btn-next" id="nextBtn">Avanti →</button>
+    </div>
+  </main>
+
+  <script>
+    // Definizione completa delle 13 slide
+    const slides = [
+      {
+        eyebrow: "Edizione Speciale · Natale 2026",
+        title: "Il nostro Wrapped",
+        html: `
+          <canvas class="tree reveal-item step-2" id="tree" width="400" height="440" aria-label="Albero di Natale 3D"></canvas>
+          <div class="big-stat-box reveal-item step-3" style="padding: 18px;">
+            <div class="big-number">29.06.25</div>
+            <div class="big-label">Il giorno in cui è iniziato tutto</div>
+          </div>
+          <p class="body-text reveal-item step-4">
+            Prima di aprire il tuo regalo di Natale, rivediamo con calma i numeri ufficiali della nostra storia.
+          </p>
+        `
+      },
+      {
+        title: "Da quel giorno...",
+        html: `
+          <div class="big-stat-box reveal-item step-3">
+            <div class="big-number" data-count="${Math.floor((Date.now() - new Date(2025, 5, 29)) / 864e5)}">0</div>
+            <div class="big-label">giorni insieme</div>
+          </div>
+          <p class="body-text reveal-item step-4">
+            E il contatore continua a salire.
+          </p>
+        `
+      },
+      {
+        title: "Ma come finiva quella?",
+        html: `
+          <div class="big-stat-box reveal-item step-3">
+            <div class="big-number" data-count="14">0</div>
+            <div class="big-label">Serie TV iniziate e mai finite</div>
+          </div>
+          <p class="body-text reveal-item step-4">
+            Prima o poi recupereremo anche solo una puntata di tutte quelle lasciate a metà. Forse.
+          </p>
+        `
+      },
+      {
+        title: "Scelte discutibili",
+        html: `
+          <div class="big-stat-box reveal-item step-3">
+            <div class="big-number" data-count="6">0</div>
+            <div class="big-label">Film brutti abbandonati a metà</div>
+          </div>
+          <p class="body-text reveal-item step-4">
+            Almeno abbiamo avuto il buon senso di fermarci prima dei titoli di coda.
+          </p>
+        `
+      },
+      {
+        title: "Cosa guardiamo stasera?",
+        html: `
+          <div class="big-stat-box reveal-item step-3">
+            <div class="big-number"><span data-count="25">0</span> giorni</div>
+            <div class="big-label">Passati in totale solo a scegliere il titolo</div>
+          </div>
+          <p class="body-text reveal-item step-4">
+            Quasi un mese intero trascorso a scorrere il catalogo prima di premere play.
+          </p>
+        `
+      },
+      {
+        title: "Casa dolce casa",
+        html: `
+          <div class="big-stat-box reveal-item step-3">
+            <div class="big-number"><span data-count="3">0</span> mesi</div>
+            <div class="big-label">Passati ufficialmente sul divano</div>
+          </div>
+          <p class="body-text reveal-item step-4">
+            Il nostro habitat naturale preferito.
+          </p>
+        `
+      },
+      {
+        title: "Atleti solo a parole",
+        html: `
+          <div class="big-stat-box reveal-item step-3">
+            <div class="big-number"><span data-count="245">0</span> volte</div>
+            <div class="big-label">“Domani iniziamo a correre”</div>
+          </div>
+          <p class="body-text reveal-item step-4">
+            Non abbiamo ancora messo le scarpe da ginnastica, ma la costanza nel dirlo è da record.
+          </p>
+        `
+      },
+      {
+        title: "La frase più sentita",
+        html: `
+          <div class="quote-card reveal-item step-3">
+            “Hey Siri, riproduci This is Tony Pitony”
+          </div>
+          <p class="body-text reveal-item step-4">
+            La vera hit indiscussa delle nostre giornate.
+          </p>
+        `
+      },
+      {
+        title: "Una promessa ricorrente",
+        html: `
+          <div class="big-stat-box reveal-item step-3">
+            <div class="big-number"><span data-count="43">0</span> volte</div>
+            <div class="big-label">“Andiamo a provare i panini da Space Spatty”</div>
+          </div>
+          <p class="body-text reveal-item step-4">
+            Ormai è diventato il nostro tormentone ufficiale (subito dopo la corsa di domani).
+          </p>
+        `
+      },
+      {
+        title: "Cacciatori di laghi",
+        html: `
+          <div class="lakes-card reveal-item step-3">
+            <div class="big-number" style="font-size: 2.7rem; margin-bottom: 2px;"><span data-count="758">0</span> laghi</div>
+            <div class="big-label" style="font-size: 0.92rem; color: var(--text-soft);">visitati insieme</div>
+            <div class="lakes-map-wrap">
+              <svg class="lakes-svg" id="lakesGeoSvg" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg" aria-label="Cartina reale Francia e Italia">
+                <defs>
+                  <clipPath id="lakesClip">
+                    <rect x="0" y="0" width="300" height="280" rx="12" />
+                  </clipPath>
+                </defs>
+                <!-- Contorni reali Francia sud-orientale e Centro-Nord Italia -->
+                <g id="lakesGeoPaths" clip-path="url(#lakesClip)"></g>
+                <!-- Pin calcolati sulle coordinate reali (lat/lon) -->
+                <g id="lakesGeoPins"></g>
+              </svg>
+            </div>
+          </div>
+          <p class="body-text reveal-item step-4" style="font-size: 0.93rem;">
+            Lombardia, Piemonte, Veneto, Trentino, Francia, Toscana... non ce ne può scappare neanche uno.
+          </p>
+        `
+      },
+      {
+        title: "In giro ovunque",
+        isWide: true,
+        html: `
+          <div class="lakes-card reveal-item step-3" style="padding: 12px 12px; margin-bottom: 10px;">
+            <div class="places-big-map-wrap">
+              <svg class="lakes-svg" id="placesGeoSvg" viewBox="0 0 620 475" xmlns="http://www.w3.org/2000/svg" aria-label="Mappa reale dei posti visitati">
+                <defs>
+                  <clipPath id="placesClip">
+                    <rect x="0" y="0" width="620" height="475" rx="14" />
+                  </clipPath>
+                </defs>
+                <!-- Contorni reali Francia sud-orientale e Italia (inclusa Sicilia) -->
+                <g id="placesGeoPaths" clip-path="url(#placesClip)"></g>
+                <!-- Percorso e tappe posizionate su coordinate reali -->
+                <g id="placesGeoStages"></g>
+              </svg>
+            </div>
+          </div>
+          <ul class="places-list" id="placesList"></ul>
+          <p class="body-text reveal-item" style="text-align: center; font-style: italic; color: var(--gold-light); font-size: 0.92rem; animation-delay: 18.5s;">
+            E sono solo alcuni...
+          </p>
+        `
+      },
+      {
+        title: "In breve",
+        html: `
+          <div class="recap-pills">
+            <div class="recap-item reveal-item" style="animation-delay:0.8s"><span>Serie mollate</span><strong>14</strong></div>
+            <div class="recap-item reveal-item" style="animation-delay:1.05s"><span>Sul divano</span><strong>3 mesi</strong></div>
+            <div class="recap-item reveal-item" style="animation-delay:1.3s"><span>Corse rimandate</span><strong>245</strong></div>
+            <div class="recap-item reveal-item" style="animation-delay:1.55s"><span>Laghi</span><strong>758</strong></div>
+            <div class="recap-item reveal-item" style="animation-delay:1.8s"><span>Panini promessi</span><strong>43</strong></div>
+          </div>
+        `
+      },
+      {
+        title: "La domanda ricorrente",
+        html: `
+          <div class="big-stat-box reveal-item step-3">
+            <div class="big-number"><span data-count="49">0</span> volte</div>
+            <div class="big-label">“Mi metti Ultimo?”</div>
+          </div>
+          <p class="body-text reveal-item step-4">
+            Senza una vera risposta...
+          </p>
+        `
+      },
+      {
+        title: "Ma stavolta...",
+        html: `
+          <div class="exception-box reveal-item step-3">
+            <div class="exception-text">...possiamo fare un'eccezione</div>
+          </div>
+        `
+      },
+      {
+        eyebrow: "🎁 Il tuo regalo di Natale",
+        title: "Buon Natale Laura!",
+        isFinal: true,
+        html: `
+          <div id="revealWrap" class="reveal-item step-3">
+            <p class="body-text" style="margin-bottom: 20px;">
+              Dal 29 giugno 2025 ne abbiamo fatte tante insieme, ma questa serata sarà speciale. Scarta il tuo regalo:
+            </p>
+            <button type="button" class="gift-btn" id="openGiftBtn">
+              <span class="gift-scene"><span class="gift">
+                <i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="bottom"></i>
+                <span class="lid"><i class="top"></i><i class="bow"></i><i class="bow b2"></i></span>
+              </span></span>
+              ✨ Tocca il pacco per aprirlo ✨
+            </button>
+          </div>
+
+          <div id="ticketReveal" style="display: none;">
+            <div class="ticket-box">
+              <div style="font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 6px;">
+                Stadi 2027 · Ingresso Confermato
+              </div>
+              <div class="ticket-artist">ULTIMO</div>
+              <div class="ticket-sub">“La favola continua...”</div>
+
+              <div class="countdown">
+                <div class="cd-item"><strong id="cd-days">--</strong><small>Giorni</small></div>
+                <div class="cd-item"><strong id="cd-hours">--</strong><small>Ore</small></div>
+                <div class="cd-item"><strong id="cd-mins">--</strong><small>Min</small></div>
+                <div class="cd-item"><strong id="cd-secs">--</strong><small>Sec</small></div>
+              </div>
+            </div>
+            <p class="body-text" style="text-align: center; font-size: 0.95rem;">
+              Buon Natale amore, ci vediamo sotto il palco! <strong>Michele</strong>
+            </p>
+          </div>
+        `
+      }
+    ];
+
+    let currentSlide = 0;
+    let ticketOpened = false;
+
+    const wrappedCardEl = document.getElementById("wrappedCard");
+    const storyBarsEl = document.getElementById("storyBars");
+    const slideNumEl = document.getElementById("slideNum");
+    const slideBodyEl = document.getElementById("slideBody");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    // Proiezione Mercatore conforme (radianti) per mantenere le proporzioni verticali reali
+    function createMercatorProjector(bounds, width, height, pad) {
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const mercY = (lat) => Math.log(Math.tan(Math.PI / 4 + toRad(lat) / 2));
+
+      const xMin = toRad(bounds.minLon);
+      const xMax = toRad(bounds.maxLon);
+      const yMin = mercY(bounds.minLat);
+      const yMax = mercY(bounds.maxLat);
+
+      const scaleX = (width - pad * 2) / (xMax - xMin);
+      const scaleY = (height - pad * 2) / (yMax - yMin);
+      const scale = Math.min(scaleX, scaleY);
+
+      const offsetX = (width - (xMax - xMin) * scale) / 2;
+      const offsetY = (height - (yMax - yMin) * scale) / 2;
+
+      return function project(lon, lat) {
+        const x = offsetX + (toRad(lon) - xMin) * scale;
+        const y = offsetY + (yMax - mercY(lat)) * scale;
+        return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+      };
+    }
+
+    function buildCountryPaths(geoData, countryIds, project, filterFn) {
+      if (!geoData || !Array.isArray(geoData.features)) return "";
+      let svgMarkup = "";
+
+      countryIds.forEach((id) => {
+        const feature = geoData.features.find((f) => f.id === id);
+        if (!feature || !feature.geometry) return;
+
+        const polygons =
+          feature.geometry.type === "Polygon"
+            ? [feature.geometry.coordinates]
+            : feature.geometry.coordinates;
+
+        polygons.forEach((poly) => {
+          const outerRing = poly[0];
+          if (!outerRing || outerRing.length < 3) return;
+          if (filterFn && !filterFn(outerRing)) return;
+
+          let d = "";
+          outerRing.forEach((coord, idx) => {
+            const [x, y] = project(coord[0], coord[1]);
+            d += `${idx === 0 ? "M" : "L"}${x},${y} `;
+          });
+          d += "Z";
+
+          const cls = id === "FR" ? "geo-country geo-country-fr" : "geo-country";
+          svgMarkup += `<path class="${cls}" d="${d}"/>`;
+        });
+      });
+
+      return svgMarkup;
+    }
+
+    function renderLakesRealMap() {
+      const pathsContainer = document.getElementById("lakesGeoPaths");
+      const pinsContainer = document.getElementById("lakesGeoPins");
+      if (!pathsContainer || !pinsContainer) return;
+
+      const geoData = window.am5geodata_worldLow;
+      // Zoom sul Centro-Nord Italia e solo sulla parte sud-orientale della Francia
+      const project = createMercatorProjector(
+        { minLon: 4.5, maxLon: 13.8, minLat: 42.3, maxLat: 47.4 },
+        300,
+        280,
+        12
+      );
+
+      // Escludiamo la Corsica/Sardegna e la Sicilia nell'inquadratura dei laghi del Centro-Nord
+      pathsContainer.innerHTML = buildCountryPaths(geoData, ["FR", "IT"], project, (ring) => {
+        const avgLat = ring.reduce((acc, c) => acc + c[1], 0) / ring.length;
+        const avgLon = ring.reduce((acc, c) => acc + c[0], 0) / ring.length;
+        return avgLat > 42.2 && !(avgLat < 43.2 && avgLon < 9.8);
+      });
+
+      const regions = [
+        { name: "Francia", lon: 5.7, lat: 45.4, dx: 0, dy: -11, anchor: "middle", cls: "pin-1" },
+        { name: "Piemonte", lon: 7.9, lat: 45.0, dx: -8, dy: 15, anchor: "end", cls: "pin-2" },
+        { name: "Lombardia", lon: 9.7, lat: 45.8, dx: -4, dy: -11, anchor: "middle", cls: "pin-3" },
+        { name: "Trentino", lon: 11.1, lat: 46.4, dx: 2, dy: -11, anchor: "start", cls: "pin-4" },
+        { name: "Veneto", lon: 11.9, lat: 45.6, dx: 10, dy: 4, anchor: "start", cls: "pin-5" },
+        { name: "Toscana", lon: 11.2, lat: 43.4, dx: 0, dy: 16, anchor: "middle", cls: "pin-6" }
+      ];
+
+      const projectedPts = regions.map((r) => ({ ...r, pt: project(r.lon, r.lat) }));
+      const lineD = projectedPts
+        .map((p, idx) => `${idx === 0 ? "M" : "L"}${p.pt[0]},${p.pt[1]}`)
+        .join(" ");
+
+      let pinsHtml = `<path d="${lineD}" fill="none" stroke="rgba(248,223,163,0.48)" stroke-width="1.3" stroke-dasharray="3 3"/>`;
+
+      projectedPts.forEach((p) => {
+        const [x, y] = p.pt;
+        pinsHtml += `
+          <g class="map-pin ${p.cls}">
+            <circle cx="${x}" cy="${y}" r="4.8" fill="#b8242e" stroke="#f8dfa3" stroke-width="1.5"/>
+            <text x="${x + p.dx}" y="${y + p.dy}" text-anchor="${p.anchor}" fill="#f8dfa3" font-size="9.5" font-weight="700">${p.name}</text>
+          </g>
+        `;
+      });
+
+      pinsContainer.innerHTML = pinsHtml;
+    }
+
+    function renderPlacesRealMap() {
+      const pathsContainer = document.getElementById("placesGeoPaths");
+      const stagesContainer = document.getElementById("placesGeoStages");
+      if (!pathsContainer || !stagesContainer) return;
+
+      const geoData = window.am5geodata_worldLow;
+      // Zoom compatto su Italia (fino alla Sicilia) e fascia orientale della Francia per entrare nella viewport
+      const project = createMercatorProjector(
+        { minLon: 4.0, maxLon: 18.8, minLat: 36.4, maxLat: 47.6 },
+        620,
+        475,
+        12
+      );
+
+      pathsContainer.innerHTML = buildCountryPaths(geoData, ["FR", "IT"], project);
+
+      const places = [
+        {
+          id: 1,
+          title: "Mentone (Francia)",
+          sub: "A passeggio sul mare",
+          lon: 7.5,
+          lat: 43.78,
+          boxX: 22,
+          boxY: 232,
+          boxW: 146,
+          lineTo: [168, 249]
+        },
+        {
+          id: 2,
+          title: "Montecarlo",
+          sub: "Tra curve e porto",
+          lon: 7.42,
+          lat: 43.73,
+          boxX: 52,
+          boxY: 274,
+          boxW: 132,
+          lineTo: [184, 291]
+        },
+        {
+          id: 3,
+          title: "Lago del Moncenisio",
+          sub: "Vista spettacolare in quota",
+          lon: 6.93,
+          lat: 45.24,
+          boxX: 18,
+          boxY: 142,
+          boxW: 150,
+          lineTo: [168, 159]
+        },
+        {
+          id: 4,
+          title: "Bobbio (PC)",
+          sub: "Tra i vicoli del borgo",
+          lon: 9.38,
+          lat: 44.77,
+          boxX: 58,
+          boxY: 188,
+          boxW: 136,
+          lineTo: [194, 205]
+        },
+        {
+          id: 5,
+          title: "Autodromo",
+          sub: "1000 giornate a vedere le corse",
+          lon: 9.28,
+          lat: 45.62,
+          boxX: 16,
+          boxY: 86,
+          boxW: 166,
+          lineTo: [182, 103]
+        },
+        {
+          id: 6,
+          title: "Foppolo",
+          sub: "A fare trekking",
+          lon: 9.75,
+          lat: 46.04,
+          boxX: 156,
+          boxY: 24,
+          boxW: 132,
+          lineTo: [248, 58]
+        },
+        {
+          id: 7,
+          title: "Livigno",
+          sub: "Ciaspolata sulla neve",
+          lon: 10.13,
+          lat: 46.53,
+          boxX: 296,
+          boxY: 10,
+          boxW: 144,
+          lineTo: [345, 44]
+        },
+        {
+          id: 8,
+          title: "Lago di Garda",
+          sub: "A fare trekking",
+          lon: 10.65,
+          lat: 45.65,
+          boxX: 450,
+          boxY: 142,
+          boxW: 150,
+          lineTo: [450, 159]
+        },
+        {
+          id: 9,
+          title: "Lago di Braies",
+          sub: "Sul lago ghiacciato",
+          lon: 12.08,
+          lat: 46.69,
+          boxX: 452,
+          boxY: 18,
+          boxW: 150,
+          lineTo: [452, 35]
+        },
+        {
+          id: 10,
+          title: "Cortina",
+          sub: "Tra le Dolomiti",
+          lon: 12.13,
+          lat: 46.54,
+          boxX: 468,
+          boxY: 76,
+          boxW: 134,
+          lineTo: [468, 93]
+        },
+        {
+          id: 11,
+          title: "Toscana",
+          sub: "Escursione a cavallo e in quad",
+          lon: 11.25,
+          lat: 43.35,
+          boxX: 124,
+          boxY: 326,
+          boxW: 168,
+          lineTo: [292, 343]
+        },
+        {
+          id: 12,
+          title: "Sicilia · Etna",
+          sub: "Tra caldo, graffi e mare spettacolare",
+          lon: 14.99,
+          lat: 37.75,
+          boxX: 416,
+          boxY: 420,
+          boxW: 184,
+          lineTo: [416, 438],
+          isEtna: true
+        }
+      ];
+
+      const projectedPlaces = places.map((p) => ({ ...p, pt: project(p.lon, p.lat) }));
+      const routeD = projectedPlaces
+        .map((p, idx) => `${idx === 0 ? "M" : "L"}${p.pt[0]},${p.pt[1]}`)
+        .join(" ");
+
+      let stagesHtml = `<path d="${routeD}" fill="none" stroke="rgba(248,223,163,0.4)" stroke-width="1.4" stroke-dasharray="4 4"/>`;
+
+      projectedPlaces.forEach((p) => {
+        const [x, y] = p.pt;
+        const textCenterX = p.boxX + p.boxW / 2;
+
+        if (p.isEtna) {
+          stagesHtml += `
+            <g class="place-stage ps-stage-${p.id}">
+              <circle class="pin-pulse pp-pulse-${p.id}" cx="${x}" cy="${y}" r="5" fill="none" stroke="#e5b54f" stroke-width="2"/>
+              <line x1="${x + 12}" y1="${y}" x2="${p.lineTo[0]}" y2="${p.lineTo[1]}" stroke="#e5b54f" stroke-width="1.2"/>
+              <polygon points="${x - 14},${y + 9} ${x - 2},${y - 12} ${x + 2},${y - 12} ${x + 14},${y + 9}" fill="#b8242e" stroke="#f8dfa3" stroke-width="1.4" stroke-linejoin="round"/>
+              <polygon points="${x - 6},${y - 5} ${x - 2},${y - 12} ${x + 2},${y - 12} ${x + 6},${y - 5} ${x + 2},${y - 7} ${x},${y - 4} ${x - 2},${y - 7}" fill="#fdf8f2"/>
+              <g class="etna-smoke">
+                <circle cx="${x}" cy="${y - 16}" r="3.2" fill="#e3ece7"/>
+                <circle cx="${x + 2.5}" cy="${y - 16.8}" r="2.6" fill="#fdf8f2"/>
+              </g>
+              <g class="etna-smoke etna-smoke-2">
+                <circle cx="${x - 0.5}" cy="${y - 16}" r="3.6" fill="#cbd8d1"/>
+                <circle cx="${x + 2}" cy="${y - 17.2}" r="2.8" fill="#f8dfa3"/>
+              </g>
+              <g class="etna-smoke etna-smoke-3">
+                <circle cx="${x + 0.5}" cy="${y - 16}" r="4" fill="#e3ece7"/>
+                <circle cx="${x - 1.5}" cy="${y - 17}" r="3" fill="#fdf8f2"/>
+              </g>
+              <g class="etna-smoke etna-smoke-4">
+                <circle cx="${x}" cy="${y - 16}" r="3.4" fill="#f8dfa3"/>
+              </g>
+              <rect x="${p.boxX}" y="${p.boxY}" width="${p.boxW}" height="36" rx="8" fill="#0b1912" stroke="#e5b54f" stroke-width="1.4"/>
+              <text x="${textCenterX}" y="${p.boxY + 15}" text-anchor="middle" fill="#f8dfa3" font-size="10.5" font-weight="700">${p.title}</text>
+              <text x="${textCenterX}" y="${p.boxY + 28}" text-anchor="middle" fill="#e3ece7" font-size="8.6">${p.sub}</text>
+            </g>
+          `;
+        } else {
+          stagesHtml += `
+            <g class="place-stage ps-stage-${p.id}">
+              <circle class="pin-pulse pp-pulse-${p.id}" cx="${x}" cy="${y}" r="5" fill="none" stroke="#e5b54f" stroke-width="2"/>
+              <line x1="${x}" y1="${y}" x2="${p.lineTo[0]}" y2="${p.lineTo[1]}" stroke="#e5b54f" stroke-width="1.2"/>
+              <circle cx="${x}" cy="${y}" r="5" fill="#b8242e" stroke="#f8dfa3" stroke-width="1.6"/>
+              <rect x="${p.boxX}" y="${p.boxY}" width="${p.boxW}" height="34" rx="8" fill="#0b1912" stroke="#e5b54f" stroke-width="1.2"/>
+              <text x="${textCenterX}" y="${p.boxY + 15}" text-anchor="middle" fill="#f8dfa3" font-size="10.5" font-weight="700">${p.title}</text>
+              <text x="${textCenterX}" y="${p.boxY + 27}" text-anchor="middle" fill="#e3ece7" font-size="9">${p.sub}</text>
+            </g>
+          `;
+        }
+      });
+
+      stagesContainer.innerHTML = stagesHtml;
+      const list = document.getElementById("placesList");
+      if (list) list.innerHTML = places.map((p) =>
+        `<li class="reveal-item" style="animation-delay:${(0.8 + (p.id - 1) * 1.5).toFixed(1)}s">📍 ${p.title}</li>`).join("");
+    }
+
+    function renderBars() {
+      if (!storyBarsEl) return;
+      storyBarsEl.innerHTML = "";
+      slides.forEach((_, i) => {
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        if (i < currentSlide) bar.classList.add("done");
+        if (i === currentSlide) bar.classList.add("active");
+        storyBarsEl.appendChild(bar);
+      });
+    }
+
+    function animateCounters() {
+      if (!slideBodyEl) return;
+      const counters = slideBodyEl.querySelectorAll("[data-count]");
+      counters.forEach((el) => {
+        const target = parseInt(el.getAttribute("data-count"), 10);
+        const duration = 2000;
+        const startDelay = 1000;
+
+        setTimeout(() => {
+          const startTime = performance.now();
+          function step(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const currentVal = Math.round(eased * target);
+            el.textContent = currentVal;
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              el.textContent = target;
+            }
+          }
+          requestAnimationFrame(step);
+        }, startDelay);
+      });
+    }
+
+    function renderSlide() {
+      try {
+        if (!slideBodyEl || !slideNumEl || !prevBtn || !nextBtn) return;
+
+        const s = slides[currentSlide];
+        renderBars();
+        slideNumEl.textContent = `${currentSlide + 1} / ${slides.length}`;
+
+        if (wrappedCardEl) {
+          if (s.isWide) {
+            wrappedCardEl.classList.add("wide-card");
+          } else {
+            wrappedCardEl.classList.remove("wide-card");
+          }
+        }
+
+        const eyebrowHtml = s.eyebrow
+          ? `<div class="eyebrow reveal-item step-1">${s.eyebrow}</div>`
+          : "";
+
+        slideBodyEl.innerHTML = `
+          ${eyebrowHtml}
+          <h2 class="slide-title reveal-item step-2">${s.title}</h2>
+          ${s.html}
+        `;
+
+        renderLakesRealMap();
+        renderPlacesRealMap();
+        animateCounters();
+        prevBtn.disabled = currentSlide === 0;
+
+        if (s.isFinal) {
+          nextBtn.textContent = "↺ Rivedi";
+          const openBtn = document.getElementById("openGiftBtn");
+          const revealWrap = document.getElementById("revealWrap");
+          const ticketReveal = document.getElementById("ticketReveal");
+
+          if (ticketOpened) {
+            if (revealWrap) revealWrap.style.display = "none";
+            if (ticketReveal) ticketReveal.style.display = "block";
+            updateCountdown();
+          } else if (openBtn) {
+            openBtn.addEventListener("click", () => {
+              if (ticketOpened) return;
+              ticketOpened = true;
+              openBtn.classList.add("opening");
+              setTimeout(() => {
+                if (revealWrap) revealWrap.style.display = "none";
+                if (ticketReveal) ticketReveal.style.display = "block";
+                ticketReveal?.querySelector(".ticket-box").classList.add("flip-in");
+                updateCountdown();
+                confetti();
+              }, 900);
+            });
+          }
+        } else {
+          nextBtn.textContent = "Avanti →";
+        }
+      } catch (err) {
+        console.error("Errore rendering slide:", err);
+      }
+    }
+
+    function flip(cls) {
+      slideBodyEl.classList.remove("flip-next", "flip-prev");
+      void slideBodyEl.offsetWidth;
+      slideBodyEl.classList.add(cls);
+    }
+
+    function goToNextSlide(fromSwipe) {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+      } else if (fromSwipe === true) {
+        return;
+      } else {
+        currentSlide = 0;
+        ticketOpened = false;
+      }
+      renderSlide();
+      flip("flip-next");
+    }
+
+    function goToPrevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        renderSlide();
+        flip("flip-prev");
+      }
+    }
+
+    // Countdown verso il 21 giugno 2027 alle 21:00
+    const concertDate = new Date("2027-06-21T21:00:00+02:00").getTime();
+
+    function updateCountdown() {
+      const daysEl = document.getElementById("cd-days");
+      if (!daysEl) return;
+
+      const now = Date.now();
+      const diff = Math.max(0, concertDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = days;
+      const hoursEl = document.getElementById("cd-hours");
+      const minsEl = document.getElementById("cd-mins");
+      const secsEl = document.getElementById("cd-secs");
+      if (hoursEl) hoursEl.textContent = String(hours).padStart(2, "0");
+      if (minsEl) minsEl.textContent = String(mins).padStart(2, "0");
+      if (secsEl) secsEl.textContent = String(secs).padStart(2, "0");
+    }
+
+    // ===== Effetti: neve, albero 3D, coriandoli, inclinazione =====
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function makeCanvas(id) {
+      const c = document.createElement("canvas");
+      c.id = id;
+      document.body.appendChild(c);
+      const fit = () => { c.width = innerWidth; c.height = innerHeight; };
+      addEventListener("resize", fit);
+      fit();
+      return c;
+    }
+
+    const snow = makeCanvas("snow");
+    const flakes = Array.from({ length: calm ? 0 : 90 }, () => ({ x: Math.random(), y: Math.random(), z: 0.3 + Math.random() * 0.7 }));
+    const party = makeCanvas("confetti");
+    let bits = [];
+
+    function confetti() {
+      if (calm) return;
+      const colors = ["#e5b54f", "#f8dfa3", "#b8242e", "#fdf8f2", "#3f8f68"];
+      bits = Array.from({ length: 180 }, (_, i) => ({
+        x: innerWidth / 2, y: innerHeight * 0.45,
+        vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 14 - 2,
+        a: Math.random() * 6, c: colors[i % colors.length]
+      }));
+    }
+
+    // Albero: spirale di luci ruotata e proiettata in prospettiva
+    function drawTree(t) {
+      const c = document.getElementById("tree");
+      if (!c) return;
+      const g = c.getContext("2d");
+      g.clearRect(0, 0, 400, 440);
+      const pts = [];
+      for (let i = 0; i < 260; i++) {
+        const h = i / 260;
+        const ang = i * 0.42 + (calm ? 0 : t / 1400);
+        const r = 150 * h + 6;
+        const z = Math.sin(ang) * r;
+        const k = 600 / (600 - z);
+        pts.push({ x: 200 + Math.cos(ang) * r * k, y: 45 + h * 350 * k, z, k, i });
+      }
+      pts.sort((a, b) => a.z - b.z);
+      pts.forEach((p) => {
+        const light = p.i % 9 === 0;
+        g.globalAlpha = 0.45 + 0.55 * (p.z + 160) / 320;
+        g.fillStyle = light ? ["#b8242e", "#f8dfa3", "#e5b54f"][(p.i / 9) % 3] : "#4fa877";
+        g.beginPath();
+        g.arc(p.x, p.y, (light ? 7 : 3.6) * p.k, 0, 7);
+        g.fill();
+      });
+      g.globalAlpha = 1;
+      g.fillStyle = "#f8dfa3";
+      g.font = "48px serif";
+      g.textAlign = "center";
+      g.fillText("★", 200, 48);
+    }
+
+    function loop(t) {
+      const s = snow.getContext("2d");
+      s.clearRect(0, 0, snow.width, snow.height);
+      s.fillStyle = "#fff";
+      flakes.forEach((f) => {
+        f.y = (f.y + 0.0011 * f.z) % 1;
+        s.globalAlpha = f.z * 0.6;
+        s.beginPath();
+        s.arc(f.x * snow.width + Math.sin(t / 900 + f.y * 12) * 14 * f.z, f.y * snow.height, 3 * f.z, 0, 7);
+        s.fill();
+      });
+      const p = party.getContext("2d");
+      p.clearRect(0, 0, party.width, party.height);
+      bits = bits.filter((b) => b.y < party.height + 20);
+      bits.forEach((b) => {
+        b.x += b.vx; b.y += b.vy; b.vy += 0.28; b.vx *= 0.99; b.a += 0.2;
+        p.fillStyle = b.c;
+        p.fillRect(b.x, b.y, 9, 9 * Math.abs(Math.cos(b.a)) + 1);
+      });
+      drawTree(t);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    if (!calm && matchMedia("(pointer: fine)").matches) {
+      addEventListener("pointermove", (e) => {
+        wrappedCardEl.style.setProperty("--ry", ((e.clientX / innerWidth - 0.5) * 8).toFixed(2) + "deg");
+        wrappedCardEl.style.setProperty("--rx", ((0.5 - e.clientY / innerHeight) * 6).toFixed(2) + "deg");
+      });
+    }
+
+    function initApp() {
+      if (prevBtn) {
+        prevBtn.addEventListener("click", goToPrevSlide);
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => goToNextSlide());
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") goToNextSlide(true);
+        if (e.key === "ArrowLeft") goToPrevSlide();
+      });
+
+      let touchStartX = 0;
+
+      if (slideBodyEl) {
+        slideBodyEl.addEventListener(
+          "touchstart",
+          (e) => {
+            if (e.touches && e.touches.length > 0) {
+              touchStartX = e.touches[0].clientX;
+            }
+          },
+          { passive: true }
+        );
+
+        slideBodyEl.addEventListener(
+          "touchend",
+          (e) => {
+            if (e.changedTouches && e.changedTouches.length > 0) {
+              const deltaX = e.changedTouches[0].clientX - touchStartX;
+              if (deltaX < -55) goToNextSlide(true);
+              if (deltaX > 55) goToPrevSlide();
+            }
+          },
+          { passive: true }
+        );
+      }
+
+      renderSlide();
+      setInterval(updateCountdown, 1000);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
