@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Quattro frecce</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#14121f;overflow:hidden}
+img,video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+[hidden]{display:none!important}
+nav{position:fixed;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;transition:opacity .3s}
+nav.off{opacity:0;pointer-events:none}
+button{font:700 16px/1 ui-monospace,Menlo,Consolas,monospace;min-height:48px;padding:0 18px;color:#20202c;background:#fff7e8;border:3px solid #20202c;box-shadow:0 0 0 3px #fff7e8;cursor:pointer}
+button:focus-visible{background:#ffb11f;outline:none}
+p{position:fixed;top:16px;left:16px;right:16px;margin:0;text-align:center;font:16px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#fff7e8}
+</style></head><body>
+<img id="gif" src="quattro-frecce.gif" alt="Un ragazzo lascia l'auto con le quattro frecce; l'auto scivola nell'incrocio e lui corre a riprenderla">
+<video id="vid" src="quattro-frecce.mp4" poster="poster.jpg" muted loop playsinline preload="none" x-webkit-airplay="allow" hidden></video>
+<p id="msg" role="status" hidden></p>
+<nav id="nav"><button id="full">Schermo intero</button><button id="tv">Trasmetti alla TV</button></nav>
+<script>
+{
+const $=i=>document.getElementById(i),vid=$('vid'),nav=$('nav'),msg=$('msg'),root=document.documentElement;
+let hide,note;
+const show=()=>{nav.classList.remove('off');clearTimeout(hide);hide=setTimeout(()=>nav.classList.add('off'),4000)};
+const say=t=>{msg.textContent=t;msg.hidden=false;clearTimeout(note);note=setTimeout(()=>msg.hidden=true,7000)};
+for(const e of['pointermove','pointerdown','keydown'])addEventListener(e,show);
+show();
+$('full').onclick=async()=>{
+  const go=root.requestFullscreen||root.webkitRequestFullscreen;
+  if(document.fullscreenElement)return document.exitFullscreen();
+  try{if(!go)throw 0;await go.call(root)}catch{say('Schermo intero non disponibile qui: gira il telefono in orizzontale.')}
+};
+// Una GIF non si può trasmettere da sola: Chromecast e AirPlay vogliono un video, quindi parte la copia MP4.
+$('tv').onclick=async()=>{
+  $('gif').hidden=true;vid.hidden=false;vid.play().catch(()=>{});
+  try{
+    if(vid.webkitShowPlaybackTargetPicker)vid.webkitShowPlaybackTargetPicker();
+    else if(vid.remote)await vid.remote.prompt();
+    else throw 0;
+  }catch(e){if(e?.name!=='NotAllowedError')say('Nessuna TV trovata: usa la duplicazione schermo del telefono o apri questa pagina dal browser della TV.')}
+};
+}
+</script></body></html>
